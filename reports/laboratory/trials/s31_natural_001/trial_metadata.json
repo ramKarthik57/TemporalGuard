@@ -1,0 +1,9 @@
+{
+  "trial_id": "s31_natural_001",
+  "scenario_id": "S31",
+  "mode": "NATURAL_UNSYNCHRONIZED",
+  "op1_create_pol_b_start_ns": 1796048826419600910,
+  "op1_create_pol_b_end_ns": 1796048826546134039,
+  "op2_delete_pol_a_start_ns": 1796048826550865825,
+  "op2_delete_pol_a_end_ns": 1796048826617924854
+}

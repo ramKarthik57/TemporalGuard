@@ -1,0 +1,12 @@
+{
+  "trial_id": "s31_planned_001",
+  "scenario_id": "S31",
+  "mode": "BMRUP_PLANNED_M4",
+  "batch1_create_pol_b_start_ns": 1796049129234800281,
+  "batch1_create_pol_b_end_ns": 1796049129321126248,
+  "barrier_start_ns": 1796049129326701875,
+  "barrier_end_ns": 1796049130347182821,
+  "barrier_duration_ms": 1020,
+  "batch2_delete_pol_a_start_ns": 1796049130352263132,
+  "batch2_delete_pol_a_end_ns": 1796049130413489769
+}

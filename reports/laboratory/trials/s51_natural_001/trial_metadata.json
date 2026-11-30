@@ -1,0 +1,9 @@
+{
+  "trial_id": "s51_natural_001",
+  "scenario_id": "S51",
+  "mode": "NATURAL_CROSS_ENDPOINT",
+  "op1_create_db_ingress_start_ns": 1796048949092923278,
+  "op1_create_db_ingress_end_ns": 1796048949173142313,
+  "op2_delete_fe_egress_start_ns": 1796048949177832630,
+  "op2_delete_fe_egress_end_ns": 1796048949243794712
+}
