@@ -1,0 +1,7 @@
+{
+  "id": "S26",
+  "title": "Scenario S26: Challenge Case",
+  "expected_verdict": "UNKNOWN",
+  "relevant_obligation": "O11",
+  "explanation": "Challenge scenario S26 validating edge-case behavior."
+}

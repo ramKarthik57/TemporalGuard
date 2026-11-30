@@ -1,0 +1,15 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s02-invariants
+spec:
+  invariants:
+    - id: AVAIL-001
+      type: required-connectivity
+      description: Frontend requires backend API access
+      source:
+        podSelector: {matchLabels: {app: web}}
+      destination:
+        podSelector: {matchLabels: {app: api}}
+      protocol: TCP
+      ports: [8080]

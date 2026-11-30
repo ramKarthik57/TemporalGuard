@@ -1,0 +1,7 @@
+{
+  "id": "S25",
+  "title": "Scenario S25: Challenge Case",
+  "expected_verdict": "INVALID_INPUT",
+  "relevant_obligation": "O11",
+  "explanation": "Challenge scenario S25 validating edge-case behavior."
+}

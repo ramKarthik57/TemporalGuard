@@ -1,0 +1,10 @@
+namespaces:
+  - name: default
+    labels: {env: test}
+pods:
+  - name: client
+    namespace: default
+    labels: {role: client}
+  - name: server
+    namespace: default
+    labels: {role: server}

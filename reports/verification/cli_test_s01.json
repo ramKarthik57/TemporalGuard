@@ -1,0 +1,38 @@
+{
+  "status": "UNSAFE_WITHIN_MODEL",
+  "model": "M1_SEQUENTIAL",
+  "scenario_id": "s01",
+  "algorithm": "TG-EXACT",
+  "reason": "INVARIANT_VIOLATION_DETECTED (SEC-001)",
+  "metrics": {
+    "unique_states": 1,
+    "expanded_states": 1,
+    "generated_transitions": 1,
+    "invariant_evaluations": 2,
+    "certified_regions": 0,
+    "runtime_ms": 0.112,
+    "timeout_triggered": false,
+    "state_limit_triggered": false
+  },
+  "assumptions": [],
+  "counterexample": {
+    "invariant_id": "SEC-001",
+    "violating_flow": {
+      "source": "prod/frontend",
+      "destination": "prod/database",
+      "protocol": "TCP",
+      "port": 5432
+    },
+    "model": "M1_SEQUENTIAL",
+    "trace_length": 1,
+    "steps": [
+      {
+        "step": 1,
+        "action": "Action(SUBMIT_DELETE op=1 pol=prod/pol-a)",
+        "egress_decision": true,
+        "ingress_decision": true,
+        "effective_allowed": true
+      }
+    ]
+  }
+}

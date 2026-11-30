@@ -1,0 +1,25 @@
+operations:
+  - id: 1
+    type: CREATE
+    name: default-deny
+    namespace: default
+    spec:
+      podSelector:
+        matchLabels: {app: api}
+      policyTypes: ["Ingress"]
+      ingress: []
+  - id: 2
+    type: CREATE
+    name: allow-web
+    namespace: default
+    spec:
+      podSelector:
+        matchLabels: {app: api}
+      policyTypes: ["Ingress"]
+      ingress:
+        - from:
+            - podSelector:
+                matchLabels: {app: web}
+          ports:
+            - protocol: TCP
+              port: 8080

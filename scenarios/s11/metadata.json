@@ -1,0 +1,7 @@
+{
+  "id": "S11",
+  "title": "Scenario S11: Challenge Case",
+  "expected_verdict": "UNSAFE_WITHIN_MODEL",
+  "relevant_obligation": "O11",
+  "explanation": "Challenge scenario S11 validating edge-case behavior."
+}

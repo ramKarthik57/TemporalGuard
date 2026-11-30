@@ -1,0 +1,10 @@
+namespaces:
+  - name: default
+    labels: {}
+pods:
+  - name: frontend
+    namespace: default
+    labels: {app: web}
+  - name: backend
+    namespace: default
+    labels: {app: api}

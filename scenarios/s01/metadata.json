@@ -1,0 +1,7 @@
+{
+  "id": "S01",
+  "title": "Deletion of Last Isolating Policy Creates Transient Security Violation",
+  "expected_verdict": "UNSAFE_WITHIN_MODEL",
+  "relevant_obligation": "O1, O9",
+  "explanation": "Deleting pol-a returns database to default-allow before pol-b is created, permitting frontend access."
+}

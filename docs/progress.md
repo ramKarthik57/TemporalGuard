@@ -1,35 +1,34 @@
 # TemporalGuard — Progress Tracking
 
 ## Current Stage
-**Stage 3: Formal Architecture & Mathematical Specification** (Completed)  
-**Checkpoint C3: Formal Research Specification Review** (Prepared)
+**Stage 5: Core Semantic & Reference Verification Engine (TG-EXACT)** (Completed)  
+**Milestone C3-R: Reference Verifier Acceptance Review** (Presented)
 
 ---
 
 ## Completed Tasks
-1. Audited hardware, Python 3.14 environment, and WSL2 Linux subsystem.
-2. Initialized Git repository, configured production `.gitignore`, and validated runtime execution of `yaml`, `pytest`, and `hypothesis` in `.venv`.
-3. Applied mandatory research-gap and prior-art corrections to `research/literature_review.md`, `research/prior_art_matrix.csv`, `research/novelty_assessment.md`, and `research/limitations.md`.
-4. Formulated complete mathematical model ($M_0..M_4$, $AG\ I$, directional isolation semantics) in `research/formal_model.md`.
-5. Authored comprehensive architectural specifications:
-   - `docs/architecture.md` (Modular structure, interface contracts, Mermaid dataflow).
-   - `docs/threat_model.md` (Adversary assumptions, forbidden and required invariant definitions).
-   - `docs/scope.md` (Approved East-West TCP scope; explicit exclusion of named ports, external CIDRs, and conntrack).
-   - `docs/support_matrix.md` (Feature support status matrix).
-   - `docs/decisions/` (ADR-001 through ADR-005).
-6. Formulated mathematical specifications for verification algorithms:
-   - `research/algorithm_specification.md` (TG-EXACT, ICEP, IPOR, TG-HYBRID).
-   - `research/correctness_arguments.md` (Proofs for Lemmas 1–2 and Theorems 1–3, covering obligations O1–O11).
-   - `research/complexity_analysis.md` (Complexity analysis across parameters $n, p, e, f, v, d, r$; worst-case bounds).
-   - `research/challenge_scenarios.md` (Formal specification of mandatory challenge scenarios S01–S15).
-   - `research/open_questions.md` (Theoretical inquiries Q1–Q4).
+1. Environment and dependency audit completed; Python 3.14 venv configured with zero host pollution.
+2. Refined formal mathematical specification in `research/formal_model.md` (scoped signatures, unique `PendingEvent` identities, finite model acyclicity proof with strictly decreasing ranking function).
+3. Derived and validated Refined Invariant-Guided Connectivity Envelopes (`TG-ENV-JOINT`) with mathematical proofs (Theorems J1, J2, J3) and independent Cartesian product oracle testing.
+4. Restored 1:1 master prompt proof obligations traceability (O1–O11) in `research/proof_obligations.md`.
+5. Authored `research/mathematical_change_report.md` documenting Stage 4 mathematical refinements.
+6. Implemented complete core immutable data models (`temporalguard.models`).
+7. Implemented safe YAML parser, schema validator, and normalizer (`temporalguard.parser`).
+8. Implemented Kubernetes NetworkPolicy directional semantic engine (`temporalguard.semantics`), including all 18 edge cases.
+9. Implemented independent reference semantic oracle (`IndependentSemanticOracle`) for differential validation.
+10. Implemented operational rollout transition models (`ModelM0`, `ModelM1`, `ModelM2`).
+11. Implemented TG-EXACT reference exhaustive verifier and counterexample replayer (`temporalguard.verification`).
+12. Implemented machine-readable JSON and Graphviz DOT report generators (`temporalguard.reporting`).
+13. Implemented CLI interface (`temporalguard.cli`).
+14. Generated complete reproducible challenge scenario corpus (S01–S30) in `scenarios/`.
+15. Executed complete automated test suite (31 tests across unit, differential, property-based, regression, integration) with 100% pass rate.
 
 ---
 
 ## Active Tasks
-- Presenting Checkpoint C3 Formal Research Specification Review for user evaluation.
+- Presenting Stage 5 Reference Verifier Acceptance Review (C3-R) across all 31 criteria.
 
 ---
 
 ## Pending Approvals
-- **Checkpoint C3: Formal Research Specification Approval** (awaiting user evaluation before commencing Stage 4/5 implementation of `temporalguard.semantics` and `temporalguard.verification.exhaustive`).
+- **Stage 5 Acceptance Review (C3-R)**: Awaiting review before commencing Stage 6 (Integration of Optimized ICEP & IPOR verification engines).

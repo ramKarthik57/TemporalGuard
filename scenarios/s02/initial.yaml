@@ -1,0 +1,9 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: dummy-init
+  namespace: default
+spec:
+  podSelector:
+    matchLabels: {app: unselected}
+  policyTypes: ["Ingress"]

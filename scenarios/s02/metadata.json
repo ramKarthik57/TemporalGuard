@@ -1,0 +1,7 @@
+{
+  "id": "S02",
+  "title": "Creation of First Isolating Policy Blocks Required Connectivity",
+  "expected_verdict": "UNSAFE_WITHIN_MODEL",
+  "relevant_obligation": "O1, O8",
+  "explanation": "Default-deny isolates backend before allow-web is created, causing transient outage."
+}

@@ -1,0 +1,15 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: challenge-invariants
+spec:
+  invariants:
+    - id: CHAL-001
+      type: forbidden-connectivity
+      description: Client must not access server
+      source:
+        podSelector: {matchLabels: {role: client}}
+      destination:
+        podSelector: {matchLabels: {role: server}}
+      protocol: TCP
+      ports: [80]
