@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S59",
+  "name": "Cyclic Dependency Deadlock Avoidance",
+  "category": "DEPENDENCY_PLANNING",
+  "expected_verdict": "ROBUST_SAFE_PLAN_FOUND",
+  "min_barriers": 1,
+  "description": "Detects and prevents deadlock where operation dependencies form cycles or strict chains."
+}

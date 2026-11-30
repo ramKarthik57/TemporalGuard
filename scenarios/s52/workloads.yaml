@@ -1,0 +1,17 @@
+namespaces:
+- name: prod
+  labels:
+    env: prod
+pods:
+- name: frontend
+  namespace: prod
+  labels:
+    role: frontend
+- name: backend
+  namespace: prod
+  labels:
+    role: backend
+- name: database
+  namespace: prod
+  labels:
+    role: database

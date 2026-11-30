@@ -74,10 +74,33 @@ class EnvelopePruningVerifier:
         metrics = SearchMetrics()
         s0 = self._model.get_initial_state()
         visited.add(s0)
-        metrics.states_discovered += 1
+        metrics.states_discovered = 1
+        metrics.states_evaluated = 1
+        metrics.maximum_frontier_size = 1
+
+        # Step 0: Check initial state invariants
+        endpoint_policies = {
+            p.qualified_name: self._model.get_effective_policies(s0, p.qualified_name)
+            for p in self._pods
+        }
+        ok, inv_v, flow_v = evaluate_invariants_for_state(
+            endpoint_policies, self.invariant_flows, self._pods_map, self._namespaces
+        )
+        if not ok and inv_v and flow_v:
+            now_ns = perf_counter_ns()
+            metrics.runtime_ns = now_ns - start_ns
+            ce = CounterexampleTrace(inv_v.invariant_id, flow_v, self._model.model_name, s0, s0, ())
+            return VerificationResult(
+                status=VerificationStatus.UNSAFE_WITHIN_MODEL,
+                model_name=self._model.model_name,
+                scenario_id=self._scenario_id,
+                algorithm=self._algorithm,
+                reason=f"INITIAL_STATE_VIOLATION ({inv_v.invariant_id})",
+                metrics=metrics,
+                counterexample=ce,
+            )
 
         queue.append(s0)
-        metrics.maximum_frontier_size = 1
 
         while queue:
             now_ns = perf_counter_ns()
@@ -102,29 +125,6 @@ class EnvelopePruningVerifier:
             if self._model.is_goal(current_state):
                 metrics.goal_states_observed += 1
 
-            # Invariant check
-            metrics.states_evaluated += 1
-            endpoint_policies = {
-                p.qualified_name: self._model.get_effective_policies(current_state, p.qualified_name)
-                for p in self._pods
-            }
-            ok, inv_v, flow_v = evaluate_invariants_for_state(
-                endpoint_policies, self.invariant_flows, self._pods_map, self._namespaces
-            )
-            if not ok and inv_v and flow_v:
-                now_ns = perf_counter_ns()
-                metrics.runtime_ns = now_ns - start_ns
-                ce = self._reconstruct_counterexample(current_state, parent_map, inv_v.invariant_id, flow_v)
-                return VerificationResult(
-                    status=VerificationStatus.UNSAFE_WITHIN_MODEL,
-                    model_name=self._model.model_name,
-                    scenario_id=self._scenario_id,
-                    algorithm=self._algorithm,
-                    reason=f"INVARIANT_VIOLATION_DETECTED ({inv_v.invariant_id})",
-                    metrics=metrics,
-                    counterexample=ce,
-                )
-
             # Envelope certification
             can_certify, proofs = self._certify_state_envelope(current_state)
             if can_certify:
@@ -145,9 +145,36 @@ class EnvelopePruningVerifier:
 
             for action in enabled_actions:
                 successors = self._model.generate_successors(current_state, action)
-                metrics.transitions_generated += len(successors)
 
                 for succ in successors:
+                    metrics.transitions_generated += 1
+
+                    # Eager invariant check on successor
+                    endpoint_policies = {
+                        p.qualified_name: self._model.get_effective_policies(succ, p.qualified_name)
+                        for p in self._pods
+                    }
+                    metrics.states_evaluated += 1
+                    ok, inv_v, flow_v = evaluate_invariants_for_state(
+                        endpoint_policies, self.invariant_flows, self._pods_map, self._namespaces
+                    )
+                    if not ok and inv_v and flow_v:
+                        if succ not in visited:
+                            metrics.states_discovered += 1
+                        parent_map[succ] = (current_state, action)
+                        now_ns = perf_counter_ns()
+                        metrics.runtime_ns = now_ns - start_ns
+                        ce = self._reconstruct_counterexample(succ, parent_map, inv_v.invariant_id, flow_v)
+                        return VerificationResult(
+                            status=VerificationStatus.UNSAFE_WITHIN_MODEL,
+                            model_name=self._model.model_name,
+                            scenario_id=self._scenario_id,
+                            algorithm=self._algorithm,
+                            reason=f"INVARIANT_VIOLATION_DETECTED ({inv_v.invariant_id})",
+                            metrics=metrics,
+                            counterexample=ce,
+                        )
+
                     if succ in visited:
                         metrics.duplicate_successors += 1
                         continue

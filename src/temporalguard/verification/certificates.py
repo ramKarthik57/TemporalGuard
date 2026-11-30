@@ -25,6 +25,7 @@ class SafetyCertificate:
     state_hash: str
     scenario_id: str
     algorithm: str
+    model_name: str
     certified_invariants: tuple[str, ...]
     flow_proofs: tuple[FlowBoundProof, ...]
     integrity_digest: str
@@ -37,6 +38,7 @@ class SafetyCertificate:
         algorithm: str,
         certified_invariants: Sequence[str],
         flow_proofs: Sequence[FlowBoundProof],
+        model_name: str = "M1_SEQUENTIAL",
     ) -> SafetyCertificate:
         invs_tuple = tuple(sorted(certified_invariants))
         proofs_tuple = tuple(sorted(flow_proofs, key=lambda x: x.flow_key))
@@ -46,6 +48,7 @@ class SafetyCertificate:
         hasher.update(state_hash.encode("utf-8"))
         hasher.update(scenario_id.encode("utf-8"))
         hasher.update(algorithm.encode("utf-8"))
+        hasher.update(model_name.encode("utf-8"))
         for inv in invs_tuple:
             hasher.update(inv.encode("utf-8"))
         for p in proofs_tuple:
@@ -56,6 +59,7 @@ class SafetyCertificate:
             state_hash=state_hash,
             scenario_id=scenario_id,
             algorithm=algorithm,
+            model_name=model_name,
             certified_invariants=invs_tuple,
             flow_proofs=proofs_tuple,
             integrity_digest=digest,
@@ -67,6 +71,7 @@ class SafetyCertificate:
         hasher.update(self.state_hash.encode("utf-8"))
         hasher.update(self.scenario_id.encode("utf-8"))
         hasher.update(self.algorithm.encode("utf-8"))
+        hasher.update(self.model_name.encode("utf-8"))
         for inv in self.certified_invariants:
             hasher.update(inv.encode("utf-8"))
         for p in self.flow_proofs:

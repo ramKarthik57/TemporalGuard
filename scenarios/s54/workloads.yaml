@@ -1,0 +1,13 @@
+namespaces:
+- name: prod
+  labels:
+    env: prod
+pods:
+- name: attacker
+  namespace: prod
+  labels:
+    role: attacker
+- name: target
+  namespace: prod
+  labels:
+    role: target

@@ -1,0 +1,13 @@
+namespaces:
+- name: prod
+  labels:
+    env: prod
+pods:
+- name: client
+  namespace: prod
+  labels:
+    role: client
+- name: server
+  namespace: prod
+  labels:
+    role: server

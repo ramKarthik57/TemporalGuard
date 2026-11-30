@@ -1,0 +1,20 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s70-invariants
+spec:
+  invariants:
+  - id: SEC-70
+    type: forbidden-connectivity
+    description: FE cannot reach BE in s70
+    source:
+      podSelector:
+        matchLabels:
+          tier: fe
+    destination:
+      podSelector:
+        matchLabels:
+          tier: be
+    protocol: TCP
+    ports:
+    - 8080

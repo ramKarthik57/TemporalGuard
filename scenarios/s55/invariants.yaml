@@ -1,0 +1,20 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s55-invariants
+spec:
+  invariants:
+  - id: LIV-55
+    type: required-connectivity
+    description: Client must always reach server
+    source:
+      podSelector:
+        matchLabels:
+          role: client
+    destination:
+      podSelector:
+        matchLabels:
+          role: server
+    protocol: TCP
+    ports:
+    - 80

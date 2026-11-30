@@ -1,0 +1,20 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s54-invariants
+spec:
+  invariants:
+  - id: SEC-54
+    type: forbidden-connectivity
+    description: Attacker must never access target
+    source:
+      podSelector:
+        matchLabels:
+          role: attacker
+    destination:
+      podSelector:
+        matchLabels:
+          role: target
+    protocol: TCP
+    ports:
+    - 80

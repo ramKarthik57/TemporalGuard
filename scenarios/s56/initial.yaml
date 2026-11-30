@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: isolate-good
+  namespace: prod
+spec:
+  podSelector:
+    matchLabels:
+      role: good
+  policyTypes:
+  - Ingress
+  ingress: []

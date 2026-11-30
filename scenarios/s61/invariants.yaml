@@ -1,0 +1,20 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s61-invariants
+spec:
+  invariants:
+  - id: SEC-61
+    type: forbidden-connectivity
+    description: FE cannot reach BE in s61
+    source:
+      podSelector:
+        matchLabels:
+          tier: fe
+    destination:
+      podSelector:
+        matchLabels:
+          tier: be
+    protocol: TCP
+    ports:
+    - 8080

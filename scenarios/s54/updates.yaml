@@ -1,0 +1,31 @@
+operations:
+- id: 1
+  type: CREATE
+  name: lock-2
+  namespace: prod
+  spec:
+    podSelector:
+      matchLabels:
+        role: target
+    policyTypes:
+    - Ingress
+    ingress: []
+- id: 2
+  type: DELETE
+  name: lock-1
+  namespace: prod
+  depends_on:
+  - 1
+- id: 3
+  type: CREATE
+  name: lock-3
+  namespace: prod
+  spec:
+    podSelector:
+      matchLabels:
+        role: target
+    policyTypes:
+    - Ingress
+    ingress: []
+  depends_on:
+  - 2

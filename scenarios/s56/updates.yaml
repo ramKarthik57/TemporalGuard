@@ -1,0 +1,5 @@
+operations:
+- id: 1
+  type: DELETE
+  name: isolate-good
+  namespace: prod

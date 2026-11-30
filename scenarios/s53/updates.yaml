@@ -1,0 +1,12 @@
+operations:
+- id: 1
+  type: CREATE
+  name: pol-b
+  namespace: ns1
+  spec:
+    podSelector:
+      matchLabels:
+        app: b
+    policyTypes:
+    - Ingress
+    ingress: []

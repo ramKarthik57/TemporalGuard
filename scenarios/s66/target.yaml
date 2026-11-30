@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pol-new-66
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      tier: be
+  policyTypes:
+  - Ingress
+  ingress: []

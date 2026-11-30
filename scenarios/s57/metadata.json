@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S57",
+  "name": "Unsafe Initial Configuration Precondition Failure",
+  "category": "UNSAFE_INITIAL",
+  "expected_verdict": "INITIAL_CONFIGURATION_UNSAFE",
+  "min_barriers": -1,
+  "description": "Initial configuration already violates declared invariant."
+}

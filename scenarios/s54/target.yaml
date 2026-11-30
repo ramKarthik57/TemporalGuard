@@ -1,0 +1,12 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: lock-3
+  namespace: prod
+spec:
+  podSelector:
+    matchLabels:
+      role: target
+  policyTypes:
+  - Ingress
+  ingress: []

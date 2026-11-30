@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S54",
+  "name": "Fully Serialized Strict Invariant Transition",
+  "category": "MAX_BARRIER",
+  "expected_verdict": "ROBUST_SAFE_PLAN_FOUND",
+  "min_barriers": 2,
+  "description": "Sequence of 3 operations where every intermediate step requires strict synchronization to avoid policy gaps."
+}

@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S51",
+  "name": "Cross-Endpoint Isolation Handoff",
+  "category": "ISOLATION_HANDOFF",
+  "expected_verdict": "ROBUST_SAFE_PLAN_FOUND",
+  "min_barriers": 1,
+  "description": "Cross-endpoint migration where egress must be isolated before ingress permissions open."
+}

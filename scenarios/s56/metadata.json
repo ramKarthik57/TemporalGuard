@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S56",
+  "name": "Infeasible Invariant Conflict - No Plan Possible",
+  "category": "INFEASIBLE_PLANNING",
+  "expected_verdict": "NO_SAFE_PLAN_WITHIN_MODEL",
+  "min_barriers": -1,
+  "description": "Scenario where target policy permits forbidden traffic, making safe deployment mathematically impossible."
+}

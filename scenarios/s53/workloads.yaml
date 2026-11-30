@@ -1,0 +1,13 @@
+namespaces:
+- name: ns1
+  labels:
+    env: prod
+pods:
+- name: p1
+  namespace: ns1
+  labels:
+    app: a
+- name: p2
+  namespace: ns1
+  labels:
+    app: b

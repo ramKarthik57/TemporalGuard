@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S55",
+  "name": "Required Liveness Connectivity Invariant Planning",
+  "category": "LIVENESS_PLANNING",
+  "expected_verdict": "ROBUST_SAFE_PLAN_FOUND",
+  "min_barriers": 1,
+  "description": "Planning under required-connectivity invariant: client must maintain connectivity to server across rollout."
+}

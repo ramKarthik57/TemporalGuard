@@ -1,0 +1,12 @@
+operations:
+- id: 1
+  type: CREATE
+  name: pol-lock
+  namespace: prod
+  spec:
+    podSelector:
+      matchLabels:
+        role: dst
+    policyTypes:
+    - Ingress
+    ingress: []

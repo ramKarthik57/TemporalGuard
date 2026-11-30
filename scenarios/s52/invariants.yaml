@@ -1,0 +1,20 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s52-invariants
+spec:
+  invariants:
+  - id: SEC-001
+    type: forbidden-connectivity
+    description: Frontend must never access database
+    source:
+      podSelector:
+        matchLabels:
+          role: frontend
+    destination:
+      podSelector:
+        matchLabels:
+          role: database
+    protocol: TCP
+    ports:
+    - 5432

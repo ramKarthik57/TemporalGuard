@@ -4,6 +4,7 @@ from temporalguard.parser.feature_detector import FeatureDetector, UnsupportedFe
 from temporalguard.parser.schema_validator import SchemaValidator, ManifestValidationError
 from temporalguard.parser.normalizer import PolicyNormalizer
 from temporalguard.parser.manifest_loader import ManifestLoader
+from temporalguard.parser.scenario_loader import load_scenario
 
 __all__ = [
     "FeatureDetector",
@@ -12,4 +13,5 @@ __all__ = [
     "ManifestValidationError",
     "PolicyNormalizer",
     "ManifestLoader",
+    "load_scenario",
 ]

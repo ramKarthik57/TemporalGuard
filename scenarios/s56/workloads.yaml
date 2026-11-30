@@ -1,0 +1,13 @@
+namespaces:
+- name: prod
+  labels:
+    env: prod
+pods:
+- name: bad
+  namespace: prod
+  labels:
+    role: bad
+- name: good
+  namespace: prod
+  labels:
+    role: good

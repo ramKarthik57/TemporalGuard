@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S53",
+  "name": "Zero-Barrier Independent Policy Rollout",
+  "category": "ZERO_BARRIER",
+  "expected_verdict": "ROBUST_SAFE_PLAN_FOUND",
+  "min_barriers": 0,
+  "description": "Operations affecting orthogonal non-overlapping selector sets requiring 0 internal barriers."
+}

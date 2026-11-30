@@ -75,6 +75,48 @@ def test_dependency_analyzer_independence_and_visibility():
     assert analyzer.is_action_visible(a1) is True
 
 
+def test_ample_set_c0_c1_c2_c3_conditions():
+    r"""
+    Validates adherence to ample-set conditions:
+    C0 (Emptiness): Ample(s) == empty iff Enabled(s) == empty
+    C1 (Dependency preservation): If Ample(s) != Enabled(s), actions in Ample(s) independent of Enabled \ Ample
+    C2 (Property invisibility): If Ample(s) != Enabled(s), actions in Ample(s) are property-invisible
+    C3 (Cycle proviso): Trivially satisfied by finite model DAG acyclicity ranking function.
+    """
+    ns = Namespace.create("default")
+    namespaces = {"default": ns}
+    web = Pod.create("web", "default", {"app": "web"})
+    api = Pod.create("api", "default", {"app": "api"})
+    db = Pod.create("db", "default", {"app": "db"})
+    pods = [web, api, db]
+
+    inv = SecurityInvariant.create(
+        "SEC-001", "forbidden-connectivity",
+        source_pod_selector=LabelSelector.create({"app": "web"}),
+        dest_pod_selector=LabelSelector.create({"app": "api"}),
+        ports=[80],
+    )
+    inv_set = SecurityInvariantSet.create("test", [inv])
+
+    m2 = ModelM2([], [], pods)
+    verifier = PartialOrderVerifier(m2, inv_set, pods, namespaces, use_invariant_visibility=True)
+
+    # Test C0: Empty enabled -> empty ample
+    assert verifier._compute_ample_set(m2.get_initial_state(), []) == []
+
+    # Test C0: Singleton enabled -> singleton ample
+    a1 = Action(ActionType.COMMIT_ENDPOINT, endpoint="default/db", policy_identity=PolicyIdentity("default", "p1"))
+    assert verifier._compute_ample_set(m2.get_initial_state(), [a1]) == [a1]
+
+    # Test C1 + C2: Two actions, one on unmonitored db (invisible & independent)
+    a_web = Action(ActionType.COMMIT_ENDPOINT, endpoint="default/web", policy_identity=PolicyIdentity("default", "p1"))
+    ample = verifier._compute_ample_set(m2.get_initial_state(), [a_web, a1])
+    # The ample set should pick the independent invisible action on db!
+    assert ample == [a1]
+    assert all(verifier.analyzer.are_actions_independent(a, a_web) for a in ample)
+    assert all(not verifier.analyzer.is_action_visible(a) for a in ample)
+
+
 def test_all_algorithms_on_challenge_scenarios():
     for s_name in ["s01", "s03", "s31"]:
         s_dir = Path("scenarios") / s_name

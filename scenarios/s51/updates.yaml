@@ -1,0 +1,25 @@
+operations:
+- id: 1
+  type: CREATE
+  name: pol-db-ingress-v2
+  namespace: prod
+  spec:
+    podSelector:
+      matchLabels:
+        role: db
+    policyTypes:
+    - Ingress
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            role: backend
+      ports:
+      - protocol: TCP
+        port: 5432
+- id: 2
+  type: DELETE
+  name: pol-db-ingress
+  namespace: prod
+  depends_on:
+  - 1

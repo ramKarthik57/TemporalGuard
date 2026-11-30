@@ -9,7 +9,7 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.303,
+    "runtime_ms": 0.296,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -18,70 +18,70 @@
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.403,
+    "max_frontier": 1,
+    "runtime_ms": 0.424,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.75
+    "speedup": 0.7
   },
   {
     "scenario_id": "S01",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.344,
+    "max_frontier": 1,
+    "runtime_ms": 0.277,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.88
+    "speedup": 1.07
   },
   {
     "scenario_id": "S01",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-POR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.25,
+    "max_frontier": 1,
+    "runtime_ms": 0.17,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.21
+    "speedup": 1.74
   },
   {
     "scenario_id": "S01",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-IPOR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.206,
+    "max_frontier": 1,
+    "runtime_ms": 0.234,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.47
+    "speedup": 1.27
   },
   {
     "scenario_id": "S01",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.307,
+    "max_frontier": 1,
+    "runtime_ms": 0.253,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.99
+    "speedup": 1.17
   },
   {
     "scenario_id": "S01",
@@ -93,7 +93,7 @@
     "transitions_generated": 6,
     "certified_regions": 0,
     "max_frontier": 4,
-    "runtime_ms": 0.642,
+    "runtime_ms": 0.866,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -102,70 +102,70 @@
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 19,
-    "states_expanded": 7,
-    "transitions_generated": 22,
+    "states_discovered": 7,
+    "states_expanded": 2,
+    "transitions_generated": 6,
     "certified_regions": 0,
-    "max_frontier": 13,
-    "runtime_ms": 1.587,
+    "max_frontier": 2,
+    "runtime_ms": 0.72,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.4
+    "speedup": 1.2
   },
   {
     "scenario_id": "S01",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 19,
-    "states_expanded": 7,
-    "transitions_generated": 22,
+    "states_discovered": 7,
+    "states_expanded": 2,
+    "transitions_generated": 6,
     "certified_regions": 0,
-    "max_frontier": 13,
-    "runtime_ms": 1.478,
+    "max_frontier": 2,
+    "runtime_ms": 0.643,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.43
+    "speedup": 1.35
   },
   {
     "scenario_id": "S01",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-POR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 12,
-    "states_expanded": 8,
-    "transitions_generated": 11,
+    "states_discovered": 8,
+    "states_expanded": 4,
+    "transitions_generated": 7,
     "certified_regions": 0,
-    "max_frontier": 5,
-    "runtime_ms": 0.89,
+    "max_frontier": 2,
+    "runtime_ms": 0.721,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.72
+    "speedup": 1.2
   },
   {
     "scenario_id": "S01",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-IPOR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 12,
-    "states_expanded": 8,
-    "transitions_generated": 11,
+    "states_discovered": 8,
+    "states_expanded": 4,
+    "transitions_generated": 7,
     "certified_regions": 0,
-    "max_frontier": 5,
-    "runtime_ms": 1.521,
+    "max_frontier": 2,
+    "runtime_ms": 0.842,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.42
+    "speedup": 1.03
   },
   {
     "scenario_id": "S01",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 12,
-    "states_expanded": 8,
-    "transitions_generated": 11,
+    "states_discovered": 8,
+    "states_expanded": 4,
+    "transitions_generated": 7,
     "certified_regions": 0,
-    "max_frontier": 5,
-    "runtime_ms": 1.483,
+    "max_frontier": 2,
+    "runtime_ms": 1.021,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.43
+    "speedup": 0.85
   },
   {
     "scenario_id": "S02",
@@ -177,7 +177,7 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.211,
+    "runtime_ms": 0.236,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -186,70 +186,70 @@
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.387,
+    "max_frontier": 1,
+    "runtime_ms": 0.229,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.55
+    "speedup": 1.03
   },
   {
     "scenario_id": "S02",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.427,
+    "max_frontier": 1,
+    "runtime_ms": 0.233,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.5
+    "speedup": 1.01
   },
   {
     "scenario_id": "S02",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-POR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.267,
+    "max_frontier": 1,
+    "runtime_ms": 0.129,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.79
+    "speedup": 1.84
   },
   {
     "scenario_id": "S02",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-IPOR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.172,
+    "max_frontier": 1,
+    "runtime_ms": 0.134,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.23
+    "speedup": 1.76
   },
   {
     "scenario_id": "S02",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 2,
-    "transitions_generated": 2,
+    "states_discovered": 2,
+    "states_expanded": 1,
+    "transitions_generated": 1,
     "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.247,
+    "max_frontier": 1,
+    "runtime_ms": 0.296,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.85
+    "speedup": 0.8
   },
   {
     "scenario_id": "S02",
@@ -261,7 +261,7 @@
     "transitions_generated": 5,
     "certified_regions": 0,
     "max_frontier": 3,
-    "runtime_ms": 0.414,
+    "runtime_ms": 0.424,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -270,40 +270,40 @@
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 13,
-    "states_expanded": 6,
-    "transitions_generated": 14,
+    "states_discovered": 6,
+    "states_expanded": 2,
+    "transitions_generated": 5,
     "certified_regions": 0,
-    "max_frontier": 8,
-    "runtime_ms": 1.065,
+    "max_frontier": 2,
+    "runtime_ms": 0.514,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.39
+    "speedup": 0.82
   },
   {
     "scenario_id": "S02",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 13,
-    "states_expanded": 6,
-    "transitions_generated": 14,
+    "states_discovered": 6,
+    "states_expanded": 2,
+    "transitions_generated": 5,
     "certified_regions": 0,
-    "max_frontier": 8,
-    "runtime_ms": 1.115,
+    "max_frontier": 2,
+    "runtime_ms": 0.542,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.37
+    "speedup": 0.78
   },
   {
     "scenario_id": "S02",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-POR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 10,
-    "states_expanded": 7,
-    "transitions_generated": 9,
+    "states_discovered": 7,
+    "states_expanded": 4,
+    "transitions_generated": 6,
     "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 0.664,
+    "max_frontier": 2,
+    "runtime_ms": 0.682,
     "state_reduction_ratio": 0.0,
     "speedup": 0.62
   },
@@ -312,28 +312,28 @@
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-IPOR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 10,
-    "states_expanded": 7,
-    "transitions_generated": 9,
+    "states_discovered": 7,
+    "states_expanded": 4,
+    "transitions_generated": 6,
     "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 0.611,
+    "max_frontier": 2,
+    "runtime_ms": 0.709,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.68
+    "speedup": 0.6
   },
   {
     "scenario_id": "S02",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 10,
-    "states_expanded": 7,
-    "transitions_generated": 9,
+    "states_discovered": 7,
+    "states_expanded": 4,
+    "transitions_generated": 6,
     "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.071,
+    "max_frontier": 2,
+    "runtime_ms": 1.205,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.39
+    "speedup": 0.35
   },
   {
     "scenario_id": "S03",
@@ -345,7 +345,7 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.19,
+    "runtime_ms": 0.257,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -359,9 +359,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.298,
+    "runtime_ms": 0.356,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.64
+    "speedup": 0.72
   },
   {
     "scenario_id": "S03",
@@ -373,9 +373,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.197,
+    "runtime_ms": 0.232,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.96
+    "speedup": 1.11
   },
   {
     "scenario_id": "S03",
@@ -387,9 +387,9 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.125,
+    "runtime_ms": 0.226,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.52
+    "speedup": 1.13
   },
   {
     "scenario_id": "S03",
@@ -401,9 +401,9 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.112,
+    "runtime_ms": 0.152,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.7
+    "speedup": 1.69
   },
   {
     "scenario_id": "S03",
@@ -415,111 +415,27 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.165,
+    "runtime_ms": 0.209,
     "state_reduction_ratio": 0.5,
-    "speedup": 1.15
-  },
-  {
-    "scenario_id": "S03",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-EXACT",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 5,
-    "states_expanded": 5,
-    "transitions_generated": 5,
-    "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.413,
-    "state_reduction_ratio": 0.0,
-    "speedup": 1.0
-  },
-  {
-    "scenario_id": "S03",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-ENV-BASIC",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 1,
-    "states_expanded": 1,
-    "transitions_generated": 0,
-    "certified_regions": 1,
-    "max_frontier": 1,
-    "runtime_ms": 0.158,
-    "state_reduction_ratio": 0.8,
-    "speedup": 2.62
-  },
-  {
-    "scenario_id": "S03",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-ENV-JOINT",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 1,
-    "states_expanded": 1,
-    "transitions_generated": 0,
-    "certified_regions": 1,
-    "max_frontier": 1,
-    "runtime_ms": 0.151,
-    "state_reduction_ratio": 0.8,
-    "speedup": 2.73
-  },
-  {
-    "scenario_id": "S03",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-POR",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 5,
-    "states_expanded": 5,
-    "transitions_generated": 5,
-    "certified_regions": 0,
-    "max_frontier": 2,
-    "runtime_ms": 0.336,
-    "state_reduction_ratio": 0.0,
     "speedup": 1.23
   },
   {
     "scenario_id": "S03",
     "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-IPOR",
+    "algorithm": "TG-EXACT",
     "status": "SAFE_WITHIN_MODEL",
     "states_discovered": 5,
     "states_expanded": 5,
     "transitions_generated": 5,
     "certified_regions": 0,
     "max_frontier": 2,
-    "runtime_ms": 0.322,
-    "state_reduction_ratio": 0.0,
-    "speedup": 1.28
-  },
-  {
-    "scenario_id": "S03",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-HYBRID",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 1,
-    "states_expanded": 1,
-    "transitions_generated": 0,
-    "certified_regions": 1,
-    "max_frontier": 1,
-    "runtime_ms": 0.164,
-    "state_reduction_ratio": 0.8,
-    "speedup": 2.52
-  },
-  {
-    "scenario_id": "S04",
-    "model": "M1_SEQUENTIAL",
-    "algorithm": "TG-EXACT",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 2,
-    "states_expanded": 2,
-    "transitions_generated": 1,
-    "certified_regions": 0,
-    "max_frontier": 1,
-    "runtime_ms": 0.188,
+    "runtime_ms": 0.948,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
   {
-    "scenario_id": "S04",
-    "model": "M1_SEQUENTIAL",
+    "scenario_id": "S03",
+    "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-BASIC",
     "status": "SAFE_WITHIN_MODEL",
     "states_discovered": 1,
@@ -528,8 +444,92 @@
     "certified_regions": 1,
     "max_frontier": 1,
     "runtime_ms": 0.247,
+    "state_reduction_ratio": 0.8,
+    "speedup": 3.84
+  },
+  {
+    "scenario_id": "S03",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-ENV-JOINT",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 1,
+    "states_expanded": 1,
+    "transitions_generated": 0,
+    "certified_regions": 1,
+    "max_frontier": 1,
+    "runtime_ms": 0.369,
+    "state_reduction_ratio": 0.8,
+    "speedup": 2.57
+  },
+  {
+    "scenario_id": "S03",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-POR",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 5,
+    "states_expanded": 5,
+    "transitions_generated": 5,
+    "certified_regions": 0,
+    "max_frontier": 2,
+    "runtime_ms": 0.569,
+    "state_reduction_ratio": 0.0,
+    "speedup": 1.67
+  },
+  {
+    "scenario_id": "S03",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-IPOR",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 5,
+    "states_expanded": 5,
+    "transitions_generated": 5,
+    "certified_regions": 0,
+    "max_frontier": 2,
+    "runtime_ms": 0.37,
+    "state_reduction_ratio": 0.0,
+    "speedup": 2.56
+  },
+  {
+    "scenario_id": "S03",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-HYBRID",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 1,
+    "states_expanded": 1,
+    "transitions_generated": 0,
+    "certified_regions": 1,
+    "max_frontier": 1,
+    "runtime_ms": 0.186,
+    "state_reduction_ratio": 0.8,
+    "speedup": 5.09
+  },
+  {
+    "scenario_id": "S04",
+    "model": "M1_SEQUENTIAL",
+    "algorithm": "TG-EXACT",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 2,
+    "states_expanded": 2,
+    "transitions_generated": 1,
+    "certified_regions": 0,
+    "max_frontier": 1,
+    "runtime_ms": 0.277,
+    "state_reduction_ratio": 0.0,
+    "speedup": 1.0
+  },
+  {
+    "scenario_id": "S04",
+    "model": "M1_SEQUENTIAL",
+    "algorithm": "TG-ENV-BASIC",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 1,
+    "states_expanded": 1,
+    "transitions_generated": 0,
+    "certified_regions": 1,
+    "max_frontier": 1,
+    "runtime_ms": 0.346,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.76
+    "speedup": 0.8
   },
   {
     "scenario_id": "S04",
@@ -541,9 +541,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.218,
+    "runtime_ms": 0.2,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.86
+    "speedup": 1.38
   },
   {
     "scenario_id": "S04",
@@ -555,9 +555,9 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.135,
+    "runtime_ms": 0.187,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.39
+    "speedup": 1.48
   },
   {
     "scenario_id": "S04",
@@ -569,9 +569,9 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.121,
+    "runtime_ms": 0.129,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.55
+    "speedup": 2.15
   },
   {
     "scenario_id": "S04",
@@ -583,9 +583,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.183,
+    "runtime_ms": 0.225,
     "state_reduction_ratio": 0.5,
-    "speedup": 1.03
+    "speedup": 1.23
   },
   {
     "scenario_id": "S04",
@@ -597,7 +597,7 @@
     "transitions_generated": 13,
     "certified_regions": 0,
     "max_frontier": 4,
-    "runtime_ms": 1.624,
+    "runtime_ms": 0.966,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -611,9 +611,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.332,
+    "runtime_ms": 0.188,
     "state_reduction_ratio": 0.8889,
-    "speedup": 4.89
+    "speedup": 5.14
   },
   {
     "scenario_id": "S04",
@@ -625,9 +625,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.243,
+    "runtime_ms": 0.21,
     "state_reduction_ratio": 0.8889,
-    "speedup": 6.67
+    "speedup": 4.6
   },
   {
     "scenario_id": "S04",
@@ -639,9 +639,9 @@
     "transitions_generated": 6,
     "certified_regions": 0,
     "max_frontier": 2,
-    "runtime_ms": 0.728,
+    "runtime_ms": 0.507,
     "state_reduction_ratio": 0.3333,
-    "speedup": 2.23
+    "speedup": 1.9
   },
   {
     "scenario_id": "S04",
@@ -653,9 +653,9 @@
     "transitions_generated": 6,
     "certified_regions": 0,
     "max_frontier": 2,
-    "runtime_ms": 0.502,
+    "runtime_ms": 0.542,
     "state_reduction_ratio": 0.3333,
-    "speedup": 3.23
+    "speedup": 1.78
   },
   {
     "scenario_id": "S04",
@@ -667,9 +667,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.228,
+    "runtime_ms": 0.205,
     "state_reduction_ratio": 0.8889,
-    "speedup": 7.12
+    "speedup": 4.71
   },
   {
     "scenario_id": "S08",
@@ -681,7 +681,7 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.217,
+    "runtime_ms": 0.2,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -695,9 +695,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.34,
+    "runtime_ms": 0.261,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.64
+    "speedup": 0.77
   },
   {
     "scenario_id": "S08",
@@ -709,9 +709,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.233,
+    "runtime_ms": 0.206,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.93
+    "speedup": 0.97
   },
   {
     "scenario_id": "S08",
@@ -723,9 +723,9 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.182,
+    "runtime_ms": 0.139,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.19
+    "speedup": 1.44
   },
   {
     "scenario_id": "S08",
@@ -737,9 +737,9 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.175,
+    "runtime_ms": 0.125,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.24
+    "speedup": 1.6
   },
   {
     "scenario_id": "S08",
@@ -751,9 +751,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.22,
+    "runtime_ms": 0.183,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.99
+    "speedup": 1.1
   },
   {
     "scenario_id": "S08",
@@ -765,7 +765,7 @@
     "transitions_generated": 33,
     "certified_regions": 0,
     "max_frontier": 7,
-    "runtime_ms": 3.471,
+    "runtime_ms": 2.435,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -779,9 +779,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 1.259,
+    "runtime_ms": 0.186,
     "state_reduction_ratio": 0.9412,
-    "speedup": 2.76
+    "speedup": 13.12
   },
   {
     "scenario_id": "S08",
@@ -793,9 +793,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.318,
+    "runtime_ms": 0.175,
     "state_reduction_ratio": 0.9412,
-    "speedup": 10.9
+    "speedup": 13.95
   },
   {
     "scenario_id": "S08",
@@ -807,9 +807,9 @@
     "transitions_generated": 5,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.84,
+    "runtime_ms": 0.559,
     "state_reduction_ratio": 0.6471,
-    "speedup": 4.13
+    "speedup": 4.35
   },
   {
     "scenario_id": "S08",
@@ -821,9 +821,9 @@
     "transitions_generated": 5,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.614,
+    "runtime_ms": 0.484,
     "state_reduction_ratio": 0.6471,
-    "speedup": 5.65
+    "speedup": 5.03
   },
   {
     "scenario_id": "S08",
@@ -835,9 +835,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.223,
+    "runtime_ms": 0.18,
     "state_reduction_ratio": 0.9412,
-    "speedup": 15.56
+    "speedup": 13.5
   },
   {
     "scenario_id": "S31",
@@ -849,7 +849,7 @@
     "transitions_generated": 2,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.272,
+    "runtime_ms": 0.276,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -863,9 +863,9 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.49,
+    "runtime_ms": 0.39,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.55
+    "speedup": 0.71
   },
   {
     "scenario_id": "S31",
@@ -877,9 +877,9 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.336,
+    "runtime_ms": 0.417,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.81
+    "speedup": 0.66
   },
   {
     "scenario_id": "S31",
@@ -891,9 +891,9 @@
     "transitions_generated": 2,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.199,
+    "runtime_ms": 0.194,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.36
+    "speedup": 1.42
   },
   {
     "scenario_id": "S31",
@@ -905,9 +905,9 @@
     "transitions_generated": 2,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.183,
+    "runtime_ms": 0.181,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.48
+    "speedup": 1.53
   },
   {
     "scenario_id": "S31",
@@ -919,9 +919,9 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.344,
+    "runtime_ms": 0.334,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.79
+    "speedup": 0.83
   },
   {
     "scenario_id": "S31",
@@ -933,7 +933,7 @@
     "transitions_generated": 11,
     "certified_regions": 0,
     "max_frontier": 8,
-    "runtime_ms": 0.877,
+    "runtime_ms": 0.916,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -942,70 +942,70 @@
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 29,
-    "states_expanded": 12,
-    "transitions_generated": 37,
-    "certified_regions": 2,
-    "max_frontier": 18,
-    "runtime_ms": 2.704,
+    "states_discovered": 12,
+    "states_expanded": 3,
+    "transitions_generated": 11,
+    "certified_regions": 0,
+    "max_frontier": 4,
+    "runtime_ms": 1.042,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.32
+    "speedup": 0.88
   },
   {
     "scenario_id": "S31",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 29,
-    "states_expanded": 12,
-    "transitions_generated": 37,
-    "certified_regions": 2,
-    "max_frontier": 18,
-    "runtime_ms": 2.654,
+    "states_discovered": 12,
+    "states_expanded": 3,
+    "transitions_generated": 11,
+    "certified_regions": 0,
+    "max_frontier": 4,
+    "runtime_ms": 1.383,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.33
+    "speedup": 0.66
   },
   {
     "scenario_id": "S31",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-POR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 14,
-    "states_expanded": 11,
-    "transitions_generated": 15,
+    "states_discovered": 11,
+    "states_expanded": 7,
+    "transitions_generated": 10,
     "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.174,
-    "state_reduction_ratio": 0.0,
-    "speedup": 0.75
+    "max_frontier": 2,
+    "runtime_ms": 2.247,
+    "state_reduction_ratio": 0.0833,
+    "speedup": 0.41
   },
   {
     "scenario_id": "S31",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-IPOR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 14,
-    "states_expanded": 11,
-    "transitions_generated": 15,
+    "states_discovered": 11,
+    "states_expanded": 7,
+    "transitions_generated": 10,
     "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.773,
-    "state_reduction_ratio": 0.0,
-    "speedup": 0.49
+    "max_frontier": 2,
+    "runtime_ms": 1.735,
+    "state_reduction_ratio": 0.0833,
+    "speedup": 0.53
   },
   {
     "scenario_id": "S31",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 12,
-    "states_expanded": 10,
-    "transitions_generated": 11,
-    "certified_regions": 2,
-    "max_frontier": 3,
-    "runtime_ms": 1.899,
-    "state_reduction_ratio": 0.0,
-    "speedup": 0.46
+    "states_discovered": 10,
+    "states_expanded": 7,
+    "transitions_generated": 9,
+    "certified_regions": 1,
+    "max_frontier": 2,
+    "runtime_ms": 2.023,
+    "state_reduction_ratio": 0.1667,
+    "speedup": 0.45
   },
   {
     "scenario_id": "S32",
@@ -1017,7 +1017,7 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.191,
+    "runtime_ms": 0.268,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -1031,9 +1031,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.207,
+    "runtime_ms": 0.235,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.92
+    "speedup": 1.14
   },
   {
     "scenario_id": "S32",
@@ -1045,9 +1045,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.151,
+    "runtime_ms": 0.194,
     "state_reduction_ratio": 0.5,
-    "speedup": 1.26
+    "speedup": 1.38
   },
   {
     "scenario_id": "S32",
@@ -1059,9 +1059,9 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.203,
+    "runtime_ms": 0.187,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.94
+    "speedup": 1.43
   },
   {
     "scenario_id": "S32",
@@ -1073,9 +1073,9 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.198,
+    "runtime_ms": 0.179,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.97
+    "speedup": 1.5
   },
   {
     "scenario_id": "S32",
@@ -1087,9 +1087,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.253,
+    "runtime_ms": 0.202,
     "state_reduction_ratio": 0.5,
-    "speedup": 0.76
+    "speedup": 1.33
   },
   {
     "scenario_id": "S32",
@@ -1101,7 +1101,7 @@
     "transitions_generated": 5,
     "certified_regions": 0,
     "max_frontier": 2,
-    "runtime_ms": 0.676,
+    "runtime_ms": 0.471,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -1115,9 +1115,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.301,
+    "runtime_ms": 0.206,
     "state_reduction_ratio": 0.8,
-    "speedup": 2.25
+    "speedup": 2.28
   },
   {
     "scenario_id": "S32",
@@ -1129,9 +1129,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.229,
+    "runtime_ms": 0.193,
     "state_reduction_ratio": 0.8,
-    "speedup": 2.95
+    "speedup": 2.44
   },
   {
     "scenario_id": "S32",
@@ -1143,9 +1143,9 @@
     "transitions_generated": 3,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.421,
+    "runtime_ms": 0.289,
     "state_reduction_ratio": 0.2,
-    "speedup": 1.61
+    "speedup": 1.63
   },
   {
     "scenario_id": "S32",
@@ -1157,9 +1157,9 @@
     "transitions_generated": 3,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.418,
+    "runtime_ms": 0.252,
     "state_reduction_ratio": 0.2,
-    "speedup": 1.62
+    "speedup": 1.87
   },
   {
     "scenario_id": "S32",
@@ -1171,9 +1171,9 @@
     "transitions_generated": 0,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.292,
+    "runtime_ms": 0.156,
     "state_reduction_ratio": 0.8,
-    "speedup": 2.32
+    "speedup": 3.03
   },
   {
     "scenario_id": "S33",
@@ -1185,7 +1185,7 @@
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.165,
+    "runtime_ms": 0.203,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -1195,13 +1195,13 @@
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
     "states_discovered": 2,
-    "states_expanded": 2,
+    "states_expanded": 1,
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.225,
+    "runtime_ms": 0.233,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.73
+    "speedup": 0.87
   },
   {
     "scenario_id": "S33",
@@ -1209,13 +1209,13 @@
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
     "states_discovered": 2,
-    "states_expanded": 2,
+    "states_expanded": 1,
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.483,
+    "runtime_ms": 0.198,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.34
+    "speedup": 1.03
   },
   {
     "scenario_id": "S33",
@@ -1223,13 +1223,13 @@
     "algorithm": "TG-POR",
     "status": "UNSAFE_WITHIN_MODEL",
     "states_discovered": 2,
-    "states_expanded": 2,
+    "states_expanded": 1,
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.222,
+    "runtime_ms": 0.117,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.74
+    "speedup": 1.73
   },
   {
     "scenario_id": "S33",
@@ -1237,13 +1237,13 @@
     "algorithm": "TG-IPOR",
     "status": "UNSAFE_WITHIN_MODEL",
     "states_discovered": 2,
-    "states_expanded": 2,
+    "states_expanded": 1,
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.21,
+    "runtime_ms": 0.107,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.78
+    "speedup": 1.89
   },
   {
     "scenario_id": "S33",
@@ -1251,13 +1251,13 @@
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
     "states_discovered": 2,
-    "states_expanded": 2,
+    "states_expanded": 1,
     "transitions_generated": 1,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.329,
+    "runtime_ms": 0.194,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.5
+    "speedup": 1.05
   },
   {
     "scenario_id": "S33",
@@ -1269,7 +1269,7 @@
     "transitions_generated": 4,
     "certified_regions": 0,
     "max_frontier": 2,
-    "runtime_ms": 0.727,
+    "runtime_ms": 0.412,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -1278,70 +1278,70 @@
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 14,
-    "states_expanded": 5,
-    "transitions_generated": 14,
+    "states_discovered": 5,
+    "states_expanded": 2,
+    "transitions_generated": 4,
     "certified_regions": 0,
-    "max_frontier": 10,
-    "runtime_ms": 1.496,
+    "max_frontier": 1,
+    "runtime_ms": 0.507,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.49
+    "speedup": 0.81
   },
   {
     "scenario_id": "S33",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 14,
-    "states_expanded": 5,
-    "transitions_generated": 14,
+    "states_discovered": 5,
+    "states_expanded": 2,
+    "transitions_generated": 4,
     "certified_regions": 0,
-    "max_frontier": 10,
-    "runtime_ms": 1.094,
+    "max_frontier": 1,
+    "runtime_ms": 0.527,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.66
+    "speedup": 0.78
   },
   {
     "scenario_id": "S33",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-POR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 7,
-    "states_expanded": 5,
-    "transitions_generated": 6,
+    "states_discovered": 5,
+    "states_expanded": 3,
+    "transitions_generated": 4,
     "certified_regions": 0,
-    "max_frontier": 3,
-    "runtime_ms": 0.518,
+    "max_frontier": 1,
+    "runtime_ms": 0.408,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.4
+    "speedup": 1.01
   },
   {
     "scenario_id": "S33",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-IPOR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 7,
-    "states_expanded": 5,
-    "transitions_generated": 6,
+    "states_discovered": 5,
+    "states_expanded": 3,
+    "transitions_generated": 4,
     "certified_regions": 0,
-    "max_frontier": 3,
-    "runtime_ms": 0.535,
+    "max_frontier": 1,
+    "runtime_ms": 0.41,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.36
+    "speedup": 1.0
   },
   {
     "scenario_id": "S33",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 7,
-    "states_expanded": 5,
-    "transitions_generated": 6,
+    "states_discovered": 5,
+    "states_expanded": 3,
+    "transitions_generated": 4,
     "certified_regions": 0,
-    "max_frontier": 3,
-    "runtime_ms": 0.819,
+    "max_frontier": 1,
+    "runtime_ms": 0.631,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.89
+    "speedup": 0.65
   },
   {
     "scenario_id": "S34",
@@ -1353,7 +1353,7 @@
     "transitions_generated": 2,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.328,
+    "runtime_ms": 0.287,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -1367,9 +1367,9 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.426,
+    "runtime_ms": 0.436,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.77
+    "speedup": 0.66
   },
   {
     "scenario_id": "S34",
@@ -1381,12 +1381,180 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.472,
+    "runtime_ms": 0.338,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.69
+    "speedup": 0.85
   },
   {
     "scenario_id": "S34",
+    "model": "M1_SEQUENTIAL",
+    "algorithm": "TG-POR",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 3,
+    "states_expanded": 3,
+    "transitions_generated": 2,
+    "certified_regions": 0,
+    "max_frontier": 1,
+    "runtime_ms": 0.193,
+    "state_reduction_ratio": 0.0,
+    "speedup": 1.49
+  },
+  {
+    "scenario_id": "S34",
+    "model": "M1_SEQUENTIAL",
+    "algorithm": "TG-IPOR",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 3,
+    "states_expanded": 3,
+    "transitions_generated": 2,
+    "certified_regions": 0,
+    "max_frontier": 1,
+    "runtime_ms": 0.188,
+    "state_reduction_ratio": 0.0,
+    "speedup": 1.53
+  },
+  {
+    "scenario_id": "S34",
+    "model": "M1_SEQUENTIAL",
+    "algorithm": "TG-HYBRID",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 2,
+    "states_expanded": 2,
+    "transitions_generated": 1,
+    "certified_regions": 1,
+    "max_frontier": 1,
+    "runtime_ms": 0.407,
+    "state_reduction_ratio": 0.3333,
+    "speedup": 0.71
+  },
+  {
+    "scenario_id": "S34",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-EXACT",
+    "status": "UNSAFE_WITHIN_MODEL",
+    "states_discovered": 11,
+    "states_expanded": 3,
+    "transitions_generated": 10,
+    "certified_regions": 0,
+    "max_frontier": 7,
+    "runtime_ms": 0.877,
+    "state_reduction_ratio": 0.0,
+    "speedup": 1.0
+  },
+  {
+    "scenario_id": "S34",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-ENV-BASIC",
+    "status": "UNSAFE_WITHIN_MODEL",
+    "states_discovered": 11,
+    "states_expanded": 3,
+    "transitions_generated": 10,
+    "certified_regions": 0,
+    "max_frontier": 4,
+    "runtime_ms": 1.049,
+    "state_reduction_ratio": 0.0,
+    "speedup": 0.84
+  },
+  {
+    "scenario_id": "S34",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-ENV-JOINT",
+    "status": "UNSAFE_WITHIN_MODEL",
+    "states_discovered": 11,
+    "states_expanded": 3,
+    "transitions_generated": 10,
+    "certified_regions": 0,
+    "max_frontier": 4,
+    "runtime_ms": 0.985,
+    "state_reduction_ratio": 0.0,
+    "speedup": 0.89
+  },
+  {
+    "scenario_id": "S34",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-POR",
+    "status": "UNSAFE_WITHIN_MODEL",
+    "states_discovered": 10,
+    "states_expanded": 7,
+    "transitions_generated": 9,
+    "certified_regions": 0,
+    "max_frontier": 2,
+    "runtime_ms": 0.933,
+    "state_reduction_ratio": 0.0909,
+    "speedup": 0.94
+  },
+  {
+    "scenario_id": "S34",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-IPOR",
+    "status": "UNSAFE_WITHIN_MODEL",
+    "states_discovered": 10,
+    "states_expanded": 7,
+    "transitions_generated": 9,
+    "certified_regions": 0,
+    "max_frontier": 2,
+    "runtime_ms": 1.387,
+    "state_reduction_ratio": 0.0909,
+    "speedup": 0.63
+  },
+  {
+    "scenario_id": "S34",
+    "model": "M2_ASYNCHRONOUS",
+    "algorithm": "TG-HYBRID",
+    "status": "UNSAFE_WITHIN_MODEL",
+    "states_discovered": 9,
+    "states_expanded": 7,
+    "transitions_generated": 8,
+    "certified_regions": 1,
+    "max_frontier": 2,
+    "runtime_ms": 1.603,
+    "state_reduction_ratio": 0.1818,
+    "speedup": 0.55
+  },
+  {
+    "scenario_id": "S40",
+    "model": "M1_SEQUENTIAL",
+    "algorithm": "TG-EXACT",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 3,
+    "states_expanded": 3,
+    "transitions_generated": 2,
+    "certified_regions": 0,
+    "max_frontier": 1,
+    "runtime_ms": 0.277,
+    "state_reduction_ratio": 0.0,
+    "speedup": 1.0
+  },
+  {
+    "scenario_id": "S40",
+    "model": "M1_SEQUENTIAL",
+    "algorithm": "TG-ENV-BASIC",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 2,
+    "states_expanded": 2,
+    "transitions_generated": 1,
+    "certified_regions": 1,
+    "max_frontier": 1,
+    "runtime_ms": 0.444,
+    "state_reduction_ratio": 0.3333,
+    "speedup": 0.63
+  },
+  {
+    "scenario_id": "S40",
+    "model": "M1_SEQUENTIAL",
+    "algorithm": "TG-ENV-JOINT",
+    "status": "SAFE_WITHIN_MODEL",
+    "states_discovered": 2,
+    "states_expanded": 2,
+    "transitions_generated": 1,
+    "certified_regions": 1,
+    "max_frontier": 1,
+    "runtime_ms": 0.339,
+    "state_reduction_ratio": 0.3333,
+    "speedup": 0.82
+  },
+  {
+    "scenario_id": "S40",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-POR",
     "status": "SAFE_WITHIN_MODEL",
@@ -1397,10 +1565,10 @@
     "max_frontier": 1,
     "runtime_ms": 0.195,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.68
+    "speedup": 1.42
   },
   {
-    "scenario_id": "S34",
+    "scenario_id": "S40",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-IPOR",
     "status": "SAFE_WITHIN_MODEL",
@@ -1409,12 +1577,12 @@
     "transitions_generated": 2,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.183,
+    "runtime_ms": 0.182,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.79
+    "speedup": 1.53
   },
   {
-    "scenario_id": "S34",
+    "scenario_id": "S40",
     "model": "M1_SEQUENTIAL",
     "algorithm": "TG-HYBRID",
     "status": "SAFE_WITHIN_MODEL",
@@ -1423,12 +1591,12 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.35,
+    "runtime_ms": 0.325,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.94
+    "speedup": 0.85
   },
   {
-    "scenario_id": "S34",
+    "scenario_id": "S40",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-EXACT",
     "status": "UNSAFE_WITHIN_MODEL",
@@ -1437,247 +1605,79 @@
     "transitions_generated": 10,
     "certified_regions": 0,
     "max_frontier": 7,
-    "runtime_ms": 0.809,
+    "runtime_ms": 0.853,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
   {
-    "scenario_id": "S34",
+    "scenario_id": "S40",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 27,
-    "states_expanded": 11,
-    "transitions_generated": 32,
-    "certified_regions": 2,
-    "max_frontier": 17,
-    "runtime_ms": 2.4,
+    "states_discovered": 11,
+    "states_expanded": 3,
+    "transitions_generated": 10,
+    "certified_regions": 0,
+    "max_frontier": 4,
+    "runtime_ms": 0.992,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.34
+    "speedup": 0.86
   },
   {
-    "scenario_id": "S34",
+    "scenario_id": "S40",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 27,
-    "states_expanded": 11,
-    "transitions_generated": 32,
-    "certified_regions": 2,
-    "max_frontier": 17,
-    "runtime_ms": 2.35,
+    "states_discovered": 11,
+    "states_expanded": 3,
+    "transitions_generated": 10,
+    "certified_regions": 0,
+    "max_frontier": 4,
+    "runtime_ms": 0.991,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.34
+    "speedup": 0.86
   },
   {
-    "scenario_id": "S34",
+    "scenario_id": "S40",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-POR",
-    "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 13,
-    "states_expanded": 10,
-    "transitions_generated": 13,
-    "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.175,
-    "state_reduction_ratio": 0.0,
-    "speedup": 0.69
-  },
-  {
-    "scenario_id": "S34",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-IPOR",
-    "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 13,
-    "states_expanded": 10,
-    "transitions_generated": 13,
-    "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.047,
-    "state_reduction_ratio": 0.0,
-    "speedup": 0.77
-  },
-  {
-    "scenario_id": "S34",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
     "states_discovered": 10,
-    "states_expanded": 9,
+    "states_expanded": 7,
     "transitions_generated": 9,
-    "certified_regions": 2,
-    "max_frontier": 3,
-    "runtime_ms": 2.248,
+    "certified_regions": 0,
+    "max_frontier": 2,
+    "runtime_ms": 1.452,
     "state_reduction_ratio": 0.0909,
-    "speedup": 0.36
+    "speedup": 0.59
   },
   {
     "scenario_id": "S40",
-    "model": "M1_SEQUENTIAL",
-    "algorithm": "TG-EXACT",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 3,
-    "transitions_generated": 2,
-    "certified_regions": 0,
-    "max_frontier": 1,
-    "runtime_ms": 0.289,
-    "state_reduction_ratio": 0.0,
-    "speedup": 1.0
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M1_SEQUENTIAL",
-    "algorithm": "TG-ENV-BASIC",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 2,
-    "states_expanded": 2,
-    "transitions_generated": 1,
-    "certified_regions": 1,
-    "max_frontier": 1,
-    "runtime_ms": 0.394,
-    "state_reduction_ratio": 0.3333,
-    "speedup": 0.73
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M1_SEQUENTIAL",
-    "algorithm": "TG-ENV-JOINT",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 2,
-    "states_expanded": 2,
-    "transitions_generated": 1,
-    "certified_regions": 1,
-    "max_frontier": 1,
-    "runtime_ms": 0.348,
-    "state_reduction_ratio": 0.3333,
-    "speedup": 0.83
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M1_SEQUENTIAL",
-    "algorithm": "TG-POR",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 3,
-    "transitions_generated": 2,
-    "certified_regions": 0,
-    "max_frontier": 1,
-    "runtime_ms": 0.192,
-    "state_reduction_ratio": 0.0,
-    "speedup": 1.5
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M1_SEQUENTIAL",
+    "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-IPOR",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 3,
-    "states_expanded": 3,
-    "transitions_generated": 2,
+    "status": "UNSAFE_WITHIN_MODEL",
+    "states_discovered": 10,
+    "states_expanded": 7,
+    "transitions_generated": 9,
     "certified_regions": 0,
-    "max_frontier": 1,
-    "runtime_ms": 0.185,
-    "state_reduction_ratio": 0.0,
-    "speedup": 1.57
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M1_SEQUENTIAL",
-    "algorithm": "TG-HYBRID",
-    "status": "SAFE_WITHIN_MODEL",
-    "states_discovered": 2,
-    "states_expanded": 2,
-    "transitions_generated": 1,
-    "certified_regions": 1,
-    "max_frontier": 1,
-    "runtime_ms": 0.326,
-    "state_reduction_ratio": 0.3333,
+    "max_frontier": 2,
+    "runtime_ms": 0.957,
+    "state_reduction_ratio": 0.0909,
     "speedup": 0.89
   },
   {
     "scenario_id": "S40",
     "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-EXACT",
-    "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 11,
-    "states_expanded": 3,
-    "transitions_generated": 10,
-    "certified_regions": 0,
-    "max_frontier": 7,
-    "runtime_ms": 2.762,
-    "state_reduction_ratio": 0.0,
-    "speedup": 1.0
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-ENV-BASIC",
-    "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 27,
-    "states_expanded": 11,
-    "transitions_generated": 32,
-    "certified_regions": 2,
-    "max_frontier": 17,
-    "runtime_ms": 3.694,
-    "state_reduction_ratio": 0.0,
-    "speedup": 0.75
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-ENV-JOINT",
-    "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 27,
-    "states_expanded": 11,
-    "transitions_generated": 32,
-    "certified_regions": 2,
-    "max_frontier": 17,
-    "runtime_ms": 2.427,
-    "state_reduction_ratio": 0.0,
-    "speedup": 1.14
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-POR",
-    "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 13,
-    "states_expanded": 10,
-    "transitions_generated": 13,
-    "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.061,
-    "state_reduction_ratio": 0.0,
-    "speedup": 2.6
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M2_ASYNCHRONOUS",
-    "algorithm": "TG-IPOR",
-    "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 13,
-    "states_expanded": 10,
-    "transitions_generated": 13,
-    "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.165,
-    "state_reduction_ratio": 0.0,
-    "speedup": 2.37
-  },
-  {
-    "scenario_id": "S40",
-    "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 10,
-    "states_expanded": 9,
-    "transitions_generated": 9,
-    "certified_regions": 2,
-    "max_frontier": 3,
-    "runtime_ms": 1.584,
-    "state_reduction_ratio": 0.0909,
-    "speedup": 1.74
+    "states_discovered": 9,
+    "states_expanded": 7,
+    "transitions_generated": 8,
+    "certified_regions": 1,
+    "max_frontier": 2,
+    "runtime_ms": 1.537,
+    "state_reduction_ratio": 0.1818,
+    "speedup": 0.56
   },
   {
     "scenario_id": "S50",
@@ -1689,7 +1689,7 @@
     "transitions_generated": 2,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.308,
+    "runtime_ms": 0.576,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -1703,9 +1703,9 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.45,
+    "runtime_ms": 0.497,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.68
+    "speedup": 1.16
   },
   {
     "scenario_id": "S50",
@@ -1717,9 +1717,9 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.358,
+    "runtime_ms": 0.359,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.86
+    "speedup": 1.61
   },
   {
     "scenario_id": "S50",
@@ -1731,9 +1731,9 @@
     "transitions_generated": 2,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.19,
+    "runtime_ms": 0.195,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.62
+    "speedup": 2.96
   },
   {
     "scenario_id": "S50",
@@ -1745,9 +1745,9 @@
     "transitions_generated": 2,
     "certified_regions": 0,
     "max_frontier": 1,
-    "runtime_ms": 0.216,
+    "runtime_ms": 0.181,
     "state_reduction_ratio": 0.0,
-    "speedup": 1.43
+    "speedup": 3.18
   },
   {
     "scenario_id": "S50",
@@ -1759,9 +1759,9 @@
     "transitions_generated": 1,
     "certified_regions": 1,
     "max_frontier": 1,
-    "runtime_ms": 0.399,
+    "runtime_ms": 0.411,
     "state_reduction_ratio": 0.3333,
-    "speedup": 0.77
+    "speedup": 1.4
   },
   {
     "scenario_id": "S50",
@@ -1773,7 +1773,7 @@
     "transitions_generated": 10,
     "certified_regions": 0,
     "max_frontier": 7,
-    "runtime_ms": 0.821,
+    "runtime_ms": 0.841,
     "state_reduction_ratio": 0.0,
     "speedup": 1.0
   },
@@ -1782,69 +1782,69 @@
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-BASIC",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 27,
-    "states_expanded": 11,
-    "transitions_generated": 32,
-    "certified_regions": 2,
-    "max_frontier": 17,
-    "runtime_ms": 3.559,
+    "states_discovered": 11,
+    "states_expanded": 3,
+    "transitions_generated": 10,
+    "certified_regions": 0,
+    "max_frontier": 4,
+    "runtime_ms": 1.018,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.23
+    "speedup": 0.83
   },
   {
     "scenario_id": "S50",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-ENV-JOINT",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 27,
-    "states_expanded": 11,
-    "transitions_generated": 32,
-    "certified_regions": 2,
-    "max_frontier": 17,
-    "runtime_ms": 3.648,
+    "states_discovered": 11,
+    "states_expanded": 3,
+    "transitions_generated": 10,
+    "certified_regions": 0,
+    "max_frontier": 4,
+    "runtime_ms": 0.992,
     "state_reduction_ratio": 0.0,
-    "speedup": 0.22
+    "speedup": 0.85
   },
   {
     "scenario_id": "S50",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-POR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 13,
-    "states_expanded": 10,
-    "transitions_generated": 13,
+    "states_discovered": 10,
+    "states_expanded": 7,
+    "transitions_generated": 9,
     "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.229,
-    "state_reduction_ratio": 0.0,
-    "speedup": 0.67
+    "max_frontier": 2,
+    "runtime_ms": 0.963,
+    "state_reduction_ratio": 0.0909,
+    "speedup": 0.87
   },
   {
     "scenario_id": "S50",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-IPOR",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 13,
-    "states_expanded": 10,
-    "transitions_generated": 13,
+    "states_discovered": 10,
+    "states_expanded": 7,
+    "transitions_generated": 9,
     "certified_regions": 0,
-    "max_frontier": 4,
-    "runtime_ms": 1.196,
-    "state_reduction_ratio": 0.0,
-    "speedup": 0.69
+    "max_frontier": 2,
+    "runtime_ms": 1.346,
+    "state_reduction_ratio": 0.0909,
+    "speedup": 0.62
   },
   {
     "scenario_id": "S50",
     "model": "M2_ASYNCHRONOUS",
     "algorithm": "TG-HYBRID",
     "status": "UNSAFE_WITHIN_MODEL",
-    "states_discovered": 10,
-    "states_expanded": 9,
-    "transitions_generated": 9,
-    "certified_regions": 2,
-    "max_frontier": 3,
-    "runtime_ms": 1.599,
-    "state_reduction_ratio": 0.0909,
-    "speedup": 0.51
+    "states_discovered": 9,
+    "states_expanded": 7,
+    "transitions_generated": 8,
+    "certified_regions": 1,
+    "max_frontier": 2,
+    "runtime_ms": 1.48,
+    "state_reduction_ratio": 0.1818,
+    "speedup": 0.57
   }
 ]

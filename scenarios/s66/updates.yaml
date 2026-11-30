@@ -1,0 +1,18 @@
+operations:
+- id: 1
+  type: CREATE
+  name: pol-new-66
+  namespace: default
+  spec:
+    podSelector:
+      matchLabels:
+        tier: be
+    policyTypes:
+    - Ingress
+    ingress: []
+- id: 2
+  type: DELETE
+  name: pol-base-66
+  namespace: default
+  depends_on:
+  - 1

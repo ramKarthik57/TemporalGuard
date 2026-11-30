@@ -1,0 +1,19 @@
+operations:
+- id: 1
+  type: CREATE
+  name: pol-allow-target
+  namespace: prod
+  spec:
+    podSelector:
+      matchLabels:
+        role: dst
+    policyTypes:
+    - Ingress
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            role: src
+      ports:
+      - protocol: TCP
+        port: 80

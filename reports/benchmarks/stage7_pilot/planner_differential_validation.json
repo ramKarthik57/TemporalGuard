@@ -1,0 +1,202 @@
+[
+  {
+    "scenario_id": "S51",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S52",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S53",
+    "operations_count": 1,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 0,
+    "bmrup_exact_barriers": 0,
+    "bmrup_icep_barriers": 0,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S54",
+    "operations_count": 3,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S55",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 0,
+    "bmrup_exact_barriers": 0,
+    "bmrup_icep_barriers": 0,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S56",
+    "operations_count": 1,
+    "oracle_status": "NO_SAFE_PLAN_WITHIN_MODEL",
+    "oracle_barriers": -1,
+    "bmrup_exact_barriers": -1,
+    "bmrup_icep_barriers": -1,
+    "agreed": true,
+    "validation_passed": false
+  },
+  {
+    "scenario_id": "S57",
+    "operations_count": 1,
+    "oracle_status": "NO_SAFE_PLAN_WITHIN_MODEL",
+    "oracle_barriers": -1,
+    "bmrup_exact_barriers": -1,
+    "bmrup_icep_barriers": -1,
+    "agreed": true,
+    "validation_passed": false
+  },
+  {
+    "scenario_id": "S58",
+    "operations_count": 1,
+    "oracle_status": "NO_SAFE_PLAN_WITHIN_MODEL",
+    "oracle_barriers": -1,
+    "bmrup_exact_barriers": -1,
+    "bmrup_icep_barriers": -1,
+    "agreed": true,
+    "validation_passed": false
+  },
+  {
+    "scenario_id": "S59",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S60",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S61",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S62",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S63",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S64",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S65",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S66",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S67",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S68",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S69",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  },
+  {
+    "scenario_id": "S70",
+    "operations_count": 2,
+    "oracle_status": "ROBUST_SAFE_PLAN_FOUND",
+    "oracle_barriers": 1,
+    "bmrup_exact_barriers": 1,
+    "bmrup_icep_barriers": 1,
+    "agreed": true,
+    "validation_passed": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S66",
+  "name": "Parameterized Benchmark Suite Scenario 66",
+  "category": "PARAMETERIZED_BENCHMARK",
+  "expected_verdict": "ROBUST_SAFE_PLAN_FOUND",
+  "min_barriers": 1,
+  "description": "Automated evaluation scenario 66 testing BMRUP DP optimization with 2 operations."
+}

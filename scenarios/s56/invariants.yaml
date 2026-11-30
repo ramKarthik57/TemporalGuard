@@ -1,0 +1,20 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s56-invariants
+spec:
+  invariants:
+  - id: SEC-56
+    type: forbidden-connectivity
+    description: Bad must never access good
+    source:
+      podSelector:
+        matchLabels:
+          role: bad
+    destination:
+      podSelector:
+        matchLabels:
+          role: good
+    protocol: TCP
+    ports:
+    - 80

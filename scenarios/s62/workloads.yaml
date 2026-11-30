@@ -1,0 +1,13 @@
+namespaces:
+- name: default
+  labels:
+    env: test
+pods:
+- name: pod-src-62
+  namespace: default
+  labels:
+    tier: fe
+- name: pod-dst-62
+  namespace: default
+  labels:
+    tier: be

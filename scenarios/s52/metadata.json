@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S52",
+  "name": "S31 Robust Planned Barrier Rollout",
+  "category": "ASYNCHRONOUS_REPAIR",
+  "expected_verdict": "ROBUST_SAFE_PLAN_FOUND",
+  "min_barriers": 1,
+  "description": "Direct BMRUP synthesis on S31 requiring a synchronization barrier between CREATE(pol-b) and DELETE(pol-a)."
+}

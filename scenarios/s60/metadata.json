@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S60",
+  "name": "Plan Hash Integrity and Tampering Rejection",
+  "category": "TAMPER_RESISTANCE",
+  "expected_verdict": "ROBUST_SAFE_PLAN_FOUND",
+  "min_barriers": 1,
+  "description": "Validates cryptographic SHA-256 plan hash detection against manifest tampering."
+}

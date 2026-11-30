@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S58",
+  "name": "Unsafe Target Configuration Precondition Failure",
+  "category": "UNSAFE_TARGET",
+  "expected_verdict": "TARGET_CONFIGURATION_UNSAFE",
+  "min_barriers": -1,
+  "description": "Target configuration violates declared invariant."
+}

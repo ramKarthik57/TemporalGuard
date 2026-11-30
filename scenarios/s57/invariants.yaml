@@ -1,0 +1,20 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s57-invariants
+spec:
+  invariants:
+  - id: SEC-57
+    type: forbidden-connectivity
+    description: Default allow violates forbidden invariant
+    source:
+      podSelector:
+        matchLabels:
+          role: src
+    destination:
+      podSelector:
+        matchLabels:
+          role: dst
+    protocol: TCP
+    ports:
+    - 80
