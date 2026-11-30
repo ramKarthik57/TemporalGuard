@@ -1,78 +1,51 @@
-# TemporalGuard — Research Novelty Assessment & Candidate Contribution
+# TemporalGuard — Research Novelty Assessment & Contribution Hierarchy (Revised)
 
-## 1. Candidate Research Contribution Statement
-TemporalGuard addresses the problem of **transient security invariant violations during non-atomic, asynchronous Kubernetes network-policy updates**.
-
-### Proposed Core Scientific Contribution:
-1. **Cloud-Native Transition System ($M_1..M_4$)**: A formal, mathematically defined finite-state transition model that explicitly captures:
-   - The decoupled stages of Kubernetes policy operations (API admission, watch notification delivery, CNI endpoint regeneration, and datapath eBPF map commitment).
-   - Distributed, divergent endpoint policy views during multi-policy migrations.
-   - Non-monotonic directional isolation shifts and additive permission semantics.
-2. **Invariant-Guided Connectivity Envelope Pruning (ICEP)**: An abstract interpretation mechanism that derives sound directional lower ($MustAllow$) and upper ($MayAllow$) connectivity bounds over sets of pending update operations. ICEP enables certification of entire future state spaces as invariant-compliant ($AG\ I$) without exhaustive path enumeration.
-3. **Invariant-Sensitive Partial-Order Reduction (IPOR)**: A state-space reduction technique tailored to declarative network policies where transition independence strictly enforces both operational commutativity and invariant invisibility.
-4. **Robust Update Plan Synthesis**: An algorithm that synthesizes barrier-minimal update sequences guaranteeing security invariant satisfaction across all permitted asynchronous interleavings.
+## 1. Candidate Research Gap Formulation
+> "The investigated cloud-native network-policy verification approaches primarily address configuration-level connectivity correctness and efficient re-verification. TemporalGuard investigates the verification of security invariants across asynchronous endpoint enforcement states arising during policy transitions."
 
 ---
 
-## 2. Explicit Non-Claims & Scientific Boundaries
+## 2. Approved Contribution Hierarchy
+
+### Primary Candidate Contribution: Invariant-Guided Connectivity Envelope Pruning (ICEP)
+- **Core Concept**: A conservative abstract interpretation and bound-pruning mechanism designed specifically for Kubernetes policy updates.
+- **Mechanism**: Given a transition state $s$ with a set of pending or future policy updates, ICEP computes directional lower bounds ($DirectionalLower$) and upper bounds ($DirectionalUpper$), deriving sound end-to-end connectivity bounds:
+  $$\forall t \in Region(s), \forall f \in \mathcal{F}_I, \quad MustAllow(s, f) \implies Allowed(t, f) \implies MayAllow(s, f)$$
+- **Safe-Region Pruning**: If all forbidden flows are guaranteed denied ($MayAllow = \text{false}$) and all required flows are guaranteed permitted ($MustAllow = \text{true}$), the entire future transition sub-tree rooted at $s$ is certified safe and pruned without path enumeration.
+- **Scientific Foundation**: Builds upon principles of abstract interpretation, may/must reachability analysis, and three-valued model checking, specialized to Kubernetes additive permissions and directional isolation semantics.
+
+### Secondary Contribution: Invariant-Sensitive Partial-Order Reduction (IPOR)
+- **Core Concept**: A domain-specific adaptation of established partial-order reduction theory (ample/stubborn sets) to Kubernetes policy transitions.
+- **Theoretical Grounding**: Transition commutativity, enabledness preservation, and property visibility are established formal methods techniques. TemporalGuard does **not** claim novelty in general POR theory.
+- **Domain-Specific Distinction**: The novelty lies in the **Kubernetes-specific semantic dependency analysis**:
+  - Semantic action footprints capturing pod/namespace selector intersections, directional isolation flips, and additive rule unions.
+  - Directional isolation shift dependencies (detecting when adding the first or deleting the last isolating policy alters default isolation for an entire endpoint).
+  - Invariant-sensitive noninterference: ensuring transitions are independent only if they preserve mutual enablement, commute, and do not alter any flow referenced by the active security invariants ($F_I$).
+
+### Supporting Contributions
+1. **Asynchronous Endpoint-View Transition Modeling ($M_1..M_4$)**: Finite-state transition systems capturing decoupled Kubernetes API admission, watch propagation, and endpoint-local CNI datapath enforcement.
+2. **Robust Safe Update Planning**: Synthesis of barrier-minimal deployment sequences that guarantee invariant satisfaction across all permitted asynchronous interleavings.
+3. **Counterexample Reconstruction & Replay**: Minimal diagnostic traces replaying exact transition sequences leading to security invariant violations.
+4. **Empirical Model Validation**: Experimental observation and correlation against real Kubernetes and Cilium eBPF datapath behavior.
+
+---
+
+## 3. Explicit Non-Claims & Scientific Boundaries
 In adherence to Section 5 of the research mandate, TemporalGuard explicitly makes **no claims** that:
-- It is the "world's first" network verification or update synthesis system. (The fields of SDN consistent updates and static network verification have extensive histories.)
-- Combining Kubernetes NetworkPolicies, NetworkX, and Z3 automatically constitutes an original contribution.
-- It proves resistance against compromised control planes, kernel escapes, malicious CNI agents, or Byzantine network infrastructure.
-- A verified model guarantees zero violations under arbitrary kernel or CNI crashes.
-- The reduction mechanisms are universally guaranteed to outperform exhaustive search across all possible workloads. (Negative results on dense or small workloads will be rigorously measured and documented.)
+- It is the "world's first" solution to network verification or update synthesis.
+- Combining Kubernetes, NetworkX, and Z3 automatically constitutes an original contribution.
+- Kano, Verikube, or NPV are purely static snapshot verifiers without qualification (Kano explicitly performs incremental re-verification of static configurations).
+- Standard Kubernetes datapaths fundamentally cannot be modified to support packet version tagging (rather, standard `networking.k8s.io/v1` and typical CNI deployments do not employ two-phase packet tagging).
+- IPOR is an independently novel model-checking theory (it is an adaptation of established ample/stubborn-set POR to Kubernetes policy semantics).
+- ICEP universally outperforms exhaustive search (in dense, highly overlapping policy topologies, conservative bounds may remain inconclusive, requiring explicit exploration).
 
 ---
 
-## 3. Demarcation: Prior Art vs. TemporalGuard Innovations
+## 4. Demarcation Matrix: Prior Art vs. TemporalGuard
 
-| Research Aspect | Established Knowledge / Prior Art | TemporalGuard Specific Innovation |
+| Research Dimension | Prior Art / Established Knowledge | TemporalGuard Specific Contribution |
 |---|---|---|
-| **Policy Verification** | Static snapshot reachability (Kano, Verikube, NPV). | Temporal verification across asynchronous rollout transition states. |
-| **Consistent Updates** | OpenFlow two-phase packet tagging (Reitblatt) or switch flow-table scheduling (Netsynth, AllSynth). | Additive selector semantics, directional isolation shifts, and CNI endpoint-view convergence without packet tagging. |
-| **State Reduction** | Dynamic Partial-Order Reduction (Flanagan & Godefroid). | Invariant-sensitive independence relation combined with conservative connectivity bounds (ICEP). |
-| **Deployment Planning** | Round-based SDN switch updates. | Barrier-minimal sequence synthesis under explicit CNI synchronization models ($M_1..M_4$). |
-
----
-
-## 4. Evaluation of Proposed Mechanisms
-
-### 4.1 Invariant-Guided Connectivity Envelope Pruning (ICEP)
-- **Concept**: For a state $s$ with a remaining set of pending policy operations, derive conservative connectivity bounds:
-  $$\forall t \in Reach(s), \quad MustAllow(s, f) \implies Allowed(t, f) \implies MayAllow(s, f)$$
-- **Certification Condition**: A future sub-tree rooted at $s$ is certified unconditionally safe if:
-  $$\forall f \in ForbiddenFlows, MayAllow(s, f) = \text{false} \quad \land \quad \forall g \in RequiredFlows, MustAllow(s, g) = \text{true}$$
-- **Feasibility Assessment**: ICEP exploits the monotonic properties of fixed subsets of additive allow rules and directional isolation bounds. It is mathematically sound under fixed workload identities and provides exponential state pruning in weakly coupled subgraphs.
-
-### 4.2 Invariant-Preserving Partial-Order Reduction (IPOR)
-- **Independence Relation**: Actions $a$ and $b$ are invariant-independent in state $s$ iff:
-  1. Both $a$ and $b$ are enabled in $s$.
-  2. Executing $a$ does not disable $b$, and vice versa ($Enablement\ Preservation$).
-  3. $Apply(Apply(s, a), b) = Apply(Apply(s, b), a)$ ($Commutativity$).
-  4. Neither $a$ nor $b$ modifies any flow decision in $F_I$ (the invariant flow set) across the intermediate states ($Property\ Invisibility$).
-- **Soundness**: Condition 4 guarantees that intermediate invariant violations cannot be silently bypassed by commutativity shortcuts.
-
----
-
-## 5. Formal Research Questions (RQ1–RQ10) & Hypotheses (H1–H7)
-
-### Research Questions
-- **RQ1**: Can Kubernetes network-policy updates be represented using a finite, mathematically defined state-transition model?
-- **RQ2**: Can intermediate enforcement states violate security invariants even when initial and final configurations are secure?
-- **RQ3**: Which properties of network-policy operations determine whether their ordering matters for security verification?
-- **RQ4**: Can invariant-specific dependencies reduce unnecessary state-space exploration?
-- **RQ5**: Can partial-order reduction preserve the existence of security counterexamples while reducing verification cost?
-- **RQ6**: Can conservative connectivity bounds establish that entire regions of the transition state space are safe without individually exploring every state?
-- **RQ7**: Can safe policy-update sequences be synthesized under explicit asynchronous enforcement assumptions?
-- **RQ8**: How accurately do the modeled transition behaviors correspond to observations from a real Kubernetes cluster using Cilium?
-- **RQ9**: Under which conditions does the proposed algorithm outperform existing or conventional verification strategies?
-- **RQ10**: Under which conditions does the proposed reduction algorithm provide little or no benefit?
-
-### Falsifiable Hypotheses
-- **H1 (Transient Violation Detection)**: A verifier considering intermediate enforcement states identifies violations missed by final-state-only verification.
-- **H2 (Verification Correctness)**: The proposed reduced verifier preserves the unsafe-state reachability verdict of exhaustive verification for all supported finite test models.
-- **H3 (State-Space Reduction)**: Invariant-guided reduction decreases the number of unique states and transitions explored in suitable update workloads.
-- **H4 (Verification Efficiency)**: The proposed algorithm reduces execution time or peak memory compared with exhaustive baselines on selected workload classes.
-- **H5 (Safe Update Planning)**: A synthesized deployment plan executed under modeled synchronization assumptions avoids identified security violations.
-- **H6 (Operational Model Validity)**: Observed Cilium enforcement behavior corresponds to at least one of TemporalGuard's operational models for tested scenarios.
-- **H7 (Invariant-Sensitive Optimization)**: Invariant-specific dependency pruning provides measurable verification benefits over generic conservative reduction.
+| **Cloud-Native Verification** | Static configuration verification & incremental re-verification (Kano, Verikube, NPV). | Verification of security invariants ($AG\ I$) across asynchronous endpoint enforcement states ($M_1..M_4$). |
+| **Consistent Network Updates** | Two-phase packet version tagging in OpenFlow SDNs (Reitblatt) or switch rule scheduling (Netsynth, AllSynth). | Update synthesis tailored to Kubernetes additive policies, non-monotonic directional isolation, and CNI watch reconciliation. |
+| **Partial-Order Reduction** | Ample sets, persistent sets, stubborn sets, DPOR (Flanagan & Godefroid, Peled, Valmari). | Semantic action footprints capturing Kubernetes selector overlaps, directional isolation flips, and invariant-flow noninterference. |
+| **Conservative Bound Pruning** | Abstract interpretation, may/must reachability, 3-valued model checking. | Directional connectivity bounds (ICEP) exploiting additive allow-rule unions and isolation defaults to prune safe transition sub-trees. |
