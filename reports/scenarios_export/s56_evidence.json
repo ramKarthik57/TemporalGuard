@@ -1,0 +1,54 @@
+{
+  "scenario_id": "S56",
+  "operations_count": 1,
+  "operations": [
+    {
+      "op_id": 1,
+      "type": "DELETE",
+      "policy": "prod/isolate-good",
+      "depends_on": []
+    }
+  ],
+  "invariants": [
+    {
+      "id": "SEC-56",
+      "type": "forbidden-connectivity",
+      "desc": "Bad must never access good"
+    }
+  ],
+  "m0_verdict": "UNSAFE_WITHIN_MODEL",
+  "m1_verdict": "UNSAFE_WITHIN_MODEL",
+  "m2_verdict": "UNSAFE_WITHIN_MODEL",
+  "m2_counterexample": {
+    "invariant_id": "SEC-56",
+    "violating_flow": {
+      "source": "prod/bad",
+      "destination": "prod/good",
+      "protocol": "TCP",
+      "port": 80
+    },
+    "model": "M2_ASYNCHRONOUS",
+    "trace_length": 2,
+    "steps": [
+      {
+        "step": 1,
+        "action": "Action(SUBMIT_DELETE op=1 pol=prod/isolate-good)",
+        "egress_decision": true,
+        "ingress_decision": false,
+        "effective_allowed": false
+      },
+      {
+        "step": 2,
+        "action": "Action(COMMIT_ENDPOINT evt=10002)",
+        "egress_decision": true,
+        "ingress_decision": true,
+        "effective_allowed": true
+      }
+    ]
+  },
+  "bmrup_status": "NO_SAFE_PLAN_WITHIN_MODEL",
+  "internal_barriers": -1,
+  "optimality_status": "OPTIMALITY_NOT_APPLICABLE",
+  "plan_validated": false,
+  "deployment_plan_yaml": null
+}

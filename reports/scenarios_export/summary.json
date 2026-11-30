@@ -1,0 +1,50 @@
+{
+  "S31": {
+    "m0": "SAFE_WITHIN_MODEL",
+    "m1": "SAFE_WITHIN_MODEL",
+    "m2": "UNSAFE_WITHIN_MODEL",
+    "bmrup_status": "ROBUST_SAFE_PLAN_FOUND",
+    "barriers": 1,
+    "validated": true
+  },
+  "S51": {
+    "m0": "SAFE_WITHIN_MODEL",
+    "m1": "SAFE_WITHIN_MODEL",
+    "m2": "UNSAFE_WITHIN_MODEL",
+    "bmrup_status": "ROBUST_SAFE_PLAN_FOUND",
+    "barriers": 1,
+    "validated": true
+  },
+  "S52": {
+    "m0": "SAFE_WITHIN_MODEL",
+    "m1": "SAFE_WITHIN_MODEL",
+    "m2": "UNSAFE_WITHIN_MODEL",
+    "bmrup_status": "ROBUST_SAFE_PLAN_FOUND",
+    "barriers": 1,
+    "validated": true
+  },
+  "S56": {
+    "m0": "UNSAFE_WITHIN_MODEL",
+    "m1": "UNSAFE_WITHIN_MODEL",
+    "m2": "UNSAFE_WITHIN_MODEL",
+    "bmrup_status": "NO_SAFE_PLAN_WITHIN_MODEL",
+    "barriers": -1,
+    "validated": false
+  },
+  "S69": {
+    "m0": "SAFE_WITHIN_MODEL",
+    "m1": "SAFE_WITHIN_MODEL",
+    "m2": "UNSAFE_WITHIN_MODEL",
+    "bmrup_status": "ROBUST_SAFE_PLAN_FOUND",
+    "barriers": 1,
+    "validated": true
+  },
+  "S70": {
+    "m0": "SAFE_WITHIN_MODEL",
+    "m1": "SAFE_WITHIN_MODEL",
+    "m2": "UNSAFE_WITHIN_MODEL",
+    "bmrup_status": "ROBUST_SAFE_PLAN_FOUND",
+    "barriers": 1,
+    "validated": true
+  }
+}

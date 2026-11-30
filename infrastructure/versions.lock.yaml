@@ -1,0 +1,45 @@
+# Pinned Laboratory Toolchain & Compatibility Matrix
+version: "1.0"
+generated_at: "2026-11-30T13:48:00Z"
+
+operating_system:
+  host: "Windows 11 AMD64"
+  wsl: "WSL2 Ubuntu 26.04.1 LTS"
+  kernel: "6.18.58.1-microsoft-standard-WSL2"
+  arch: "x86_64"
+
+docker:
+  engine_version: "29.9.3"
+  api_version: "1.48"
+  cgroup_driver: "systemd"
+  storage_driver: "overlayfs"
+
+kind:
+  version: "v0.27.0"
+  binary_url: "https://kind.sigs.k8s.io/dl/v0.27.0/kind-linux-amd64"
+  sha256: "9488da1b94b150d1e34e56cf78667634d0b13ba811b71d9d9cf985a9be73eb51"
+  node_image: "kindest/node:v1.32.2@sha256:f226345927d7e348497136874b6d207e0b32cc52154ad8323129352923a3142f"
+
+kubernetes:
+  version: "v1.32.2"
+  kubectl_version: "v1.32.2"
+  kubectl_url: "https://dl.k8s.io/release/v1.32.2/bin/linux/amd64/kubectl"
+  kubectl_sha256: "6e028b173c38b25529f7ce2bb5fbdf4cfd189f7f45b736468a73562cf9b33a52"
+
+helm:
+  version: "v3.17.1"
+  binary_url: "https://get.helm.sh/helm-v3.17.1-linux-amd64.tar.gz"
+  sha256: "d54d91361c40be1e7eb6810a90539c381d643fe7d0e53612d622faad8e4f1a4e"
+
+cilium:
+  version: "1.17.1"
+  cli_version: "v0.18.2"
+  cli_url: "https://github.com/cilium/cilium-cli/releases/download/v0.18.2/cilium-linux-amd64.tar.gz"
+  cli_sha256: "ea8f20b33c0be85c3451121d5c22501a355feeb409fa451368032be15a5fbc40"
+  chart_version: "1.17.1"
+  hubble_enabled: true
+  kube_proxy_replacement: false  # Retain standard kube-proxy per Section 7 to avoid unnecessary experimental variables
+
+workloads:
+  probe_client_image: "alpine:3.21.3"
+  probe_server_image: "python:3.12-alpine"

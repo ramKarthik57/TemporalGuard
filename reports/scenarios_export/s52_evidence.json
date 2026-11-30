@@ -1,0 +1,69 @@
+{
+  "scenario_id": "S52",
+  "operations_count": 2,
+  "operations": [
+    {
+      "op_id": 1,
+      "type": "CREATE",
+      "policy": "prod/pol-b",
+      "depends_on": []
+    },
+    {
+      "op_id": 2,
+      "type": "DELETE",
+      "policy": "prod/pol-a",
+      "depends_on": [
+        1
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "SEC-001",
+      "type": "forbidden-connectivity",
+      "desc": "Frontend must never access database"
+    }
+  ],
+  "m0_verdict": "SAFE_WITHIN_MODEL",
+  "m1_verdict": "SAFE_WITHIN_MODEL",
+  "m2_verdict": "UNSAFE_WITHIN_MODEL",
+  "m2_counterexample": {
+    "invariant_id": "SEC-001",
+    "violating_flow": {
+      "source": "prod/frontend",
+      "destination": "prod/database",
+      "protocol": "TCP",
+      "port": 5432
+    },
+    "model": "M2_ASYNCHRONOUS",
+    "trace_length": 3,
+    "steps": [
+      {
+        "step": 1,
+        "action": "Action(SUBMIT_CREATE op=1 pol=prod/pol-b)",
+        "egress_decision": true,
+        "ingress_decision": false,
+        "effective_allowed": false
+      },
+      {
+        "step": 2,
+        "action": "Action(SUBMIT_DELETE op=2 pol=prod/pol-a)",
+        "egress_decision": true,
+        "ingress_decision": false,
+        "effective_allowed": false
+      },
+      {
+        "step": 3,
+        "action": "Action(COMMIT_ENDPOINT evt=20003)",
+        "egress_decision": true,
+        "ingress_decision": true,
+        "effective_allowed": true
+      }
+    ]
+  },
+  "bmrup_status": "ROBUST_SAFE_PLAN_FOUND",
+  "internal_barriers": 1,
+  "optimality_status": "OPTIMAL_WITHIN_DECLARED_PLAN_SPACE",
+  "plan_validated": true,
+  "deployment_plan_yaml": "apiVersion: temporalguard.io/v1alpha1\nkind: DeploymentPlan\nmetadata:\n  name: bmrup-s52\n  scenario_id: s52\n  plan_hash: f3a5b56a96b9eb937da2eecaac87238475dd83cae948783163a16a233ec9ebbc\nspec:\n  operationalModel: M4-BARRIER\n  scenarioHash: ''\n  initialConfigHash: ''\n  targetConfigHash: ''\n  invariantHash: ''\n  batches:\n  - batch_index: 0\n    operation_ids:\n    - 1\n    synchronize_after: true\n  - batch_index: 1\n    operation_ids:\n    - 2\n    synchronize_after: true\n  internalBarrierCount: 1\n"
+}

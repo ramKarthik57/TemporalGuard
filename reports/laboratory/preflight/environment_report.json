@@ -1,0 +1,44 @@
+{
+  "host": {
+    "os": "Windows 11 AMD64",
+    "wsl_distribution": "Ubuntu 26.04.1 LTS",
+    "kernel": "Linux 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC x86_64",
+    "cpu_cores": 16,
+    "total_memory_bytes": 8053063680,
+    "available_memory_bytes": 7301444608,
+    "disk_total_bytes": 1081297592320,
+    "disk_available_bytes": 1016849494016,
+    "cgroup_version": "cgroup2fs",
+    "bpf_filesystem_mounted": true,
+    "btf_vmlinux_available": true,
+    "btf_path": "/sys/kernel/btf/vmlinux"
+  },
+  "docker": {
+    "client_version": "29.9.3",
+    "server_version": "29.9.3",
+    "daemon_active": true,
+    "socket_path": "/var/run/docker.sock",
+    "socket_owner": "root",
+    "socket_group": "docker",
+    "socket_permissions": "srw-rw----",
+    "user_in_docker_group": false,
+    "user_identity": "uid=1000(ram) gid=1000(ram)",
+    "existing_containers": ["cg-test-b-event-test", "cg-test-a"],
+    "conflicting_clusters": []
+  },
+  "tools": {
+    "kind": null,
+    "kubectl": null,
+    "helm": null,
+    "cilium": null,
+    "hubble": null
+  },
+  "blockers": [
+    {
+      "id": "DOCKER_SOCKET_ACCESS",
+      "severity": "PERMISSION_REQUIRED",
+      "description": "User ram (1000) is not in the 'docker' group in WSL2 Ubuntu. Accessing /var/run/docker.sock requires group membership or sudo.",
+      "remedy": "Explicit user authorization to add ram to docker group via 'sudo usermod -aG docker ram' OR execute kind/docker commands via specific authorized runner."
+    }
+  ]
+}

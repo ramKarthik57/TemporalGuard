@@ -7,7 +7,7 @@ from temporalguard.models.result import VerificationResult
 
 @dataclass(frozen=True, slots=True)
 class BatchCacheKey:
-    """Deterministic cryptographic signature for candidate policy update batch verification."""
+    """Content-addressed SHA-256 hash digest key for candidate policy update batch verification memoization."""
     batch_sig: str
 
     @classmethod
