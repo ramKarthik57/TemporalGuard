@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S41",
+  "name": "Verification Benchmark Scenario 41",
+  "category": "BENCHMARK_CORPUS",
+  "expected_verdict": "UNSAFE_WITHIN_MODEL",
+  "relevant_obligation": "O4",
+  "description": "Differential benchmark scenario S41 testing verifier scalability and reduction power."
+}

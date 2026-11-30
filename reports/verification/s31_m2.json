@@ -1,0 +1,56 @@
+{
+  "status": "UNSAFE_WITHIN_MODEL",
+  "model": "M2_ASYNCHRONOUS",
+  "scenario_id": "s31",
+  "algorithm": "TG-EXACT",
+  "reason": "INVARIANT_VIOLATION_DETECTED (SEC-001)",
+  "metrics": {
+    "states_discovered": 12,
+    "states_expanded": 3,
+    "states_evaluated": 12,
+    "transitions_generated": 11,
+    "duplicate_successors": 0,
+    "maximum_frontier_size": 8,
+    "goal_states_observed": 0,
+    "deadlocks_observed": 0,
+    "certified_regions": 0,
+    "runtime_ms": 1.568,
+    "timeout_triggered": false,
+    "state_limit_triggered": false
+  },
+  "assumptions": [],
+  "counterexample": {
+    "invariant_id": "SEC-001",
+    "violating_flow": {
+      "source": "prod/frontend",
+      "destination": "prod/database",
+      "protocol": "TCP",
+      "port": 5432
+    },
+    "model": "M2_ASYNCHRONOUS",
+    "trace_length": 3,
+    "steps": [
+      {
+        "step": 1,
+        "action": "Action(SUBMIT_CREATE op=1 pol=prod/pol-b)",
+        "egress_decision": true,
+        "ingress_decision": false,
+        "effective_allowed": false
+      },
+      {
+        "step": 2,
+        "action": "Action(SUBMIT_DELETE op=2 pol=prod/pol-a)",
+        "egress_decision": true,
+        "ingress_decision": false,
+        "effective_allowed": false
+      },
+      {
+        "step": 3,
+        "action": "Action(COMMIT_ENDPOINT evt=20003)",
+        "egress_decision": true,
+        "ingress_decision": true,
+        "effective_allowed": true
+      }
+    ]
+  }
+}

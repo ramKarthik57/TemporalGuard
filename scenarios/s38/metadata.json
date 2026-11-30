@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S38",
+  "name": "Verification Benchmark Scenario 38",
+  "category": "BENCHMARK_CORPUS",
+  "expected_verdict": "SAFE_WITHIN_MODEL",
+  "relevant_obligation": "O4",
+  "description": "Differential benchmark scenario S38 testing verifier scalability and reduction power."
+}

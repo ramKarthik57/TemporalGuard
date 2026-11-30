@@ -1,0 +1,51 @@
+scenario_id,scenario_category,model,expected_status,actual_status,expected_result_source,test_executed,counterexample_expected,counterexample_replayed,result_agreement,evidence_path,notes
+S01,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,"Formal Spec (O1, O9)",True,True,True,True,scenarios/s01,"Deleting pol-a returns database to default-allow before pol-b is created, permitting frontend access."
+S02,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,"Formal Spec (O1, O8)",True,True,True,True,scenarios/s02,"Default-deny isolates backend before allow-web is created, causing transient outage."
+S03,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O3),True,False,False,True,scenarios/s03,Challenge scenario S03 validating edge-case behavior.
+S04,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s04,Challenge scenario S04 validating edge-case behavior.
+S05,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O5),True,True,True,True,scenarios/s05,Challenge scenario S05 validating edge-case behavior.
+S06,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O6),True,True,True,True,scenarios/s06,Challenge scenario S06 validating edge-case behavior.
+S07,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O7),True,True,True,True,scenarios/s07,Challenge scenario S07 validating edge-case behavior.
+S08,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O8),True,False,False,True,scenarios/s08,Challenge scenario S08 validating edge-case behavior.
+S09,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O9),True,True,True,True,scenarios/s09,Challenge scenario S09 validating edge-case behavior.
+S10,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O10),True,True,True,True,scenarios/s10,Challenge scenario S10 validating edge-case behavior.
+S11,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s11,Challenge scenario S11 validating edge-case behavior.
+S12,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s12,Challenge scenario S12 validating edge-case behavior.
+S13,challenge_corpus,M1_SEQUENTIAL,INVALID_INPUT,INVALID_INPUT,Formal Spec (O11),True,False,False,True,scenarios/s13,Challenge scenario S13 validating edge-case behavior.
+S14,challenge_corpus,M1_SEQUENTIAL,INVALID_INPUT,INVALID_INPUT,Formal Spec (O11),True,False,False,True,scenarios/s14,Challenge scenario S14 validating edge-case behavior.
+S15,challenge_corpus,M1_SEQUENTIAL,UNKNOWN,UNKNOWN,Formal Spec (O11),True,False,False,True,scenarios/s15,Challenge scenario S15 validating edge-case behavior.
+S16,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O11),True,False,False,True,scenarios/s16,Challenge scenario S16 validating edge-case behavior.
+S17,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O11),True,False,False,True,scenarios/s17,Challenge scenario S17 validating edge-case behavior.
+S18,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O11),True,False,False,True,scenarios/s18,Challenge scenario S18 validating edge-case behavior.
+S19,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s19,Challenge scenario S19 validating edge-case behavior.
+S20,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s20,Challenge scenario S20 validating edge-case behavior.
+S21,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s21,Challenge scenario S21 validating edge-case behavior.
+S22,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s22,Challenge scenario S22 validating edge-case behavior.
+S23,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s23,Challenge scenario S23 validating edge-case behavior.
+S24,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s24,Challenge scenario S24 validating edge-case behavior.
+S25,challenge_corpus,M1_SEQUENTIAL,INVALID_INPUT,INVALID_INPUT,Formal Spec (O11),True,False,False,True,scenarios/s25,Challenge scenario S25 validating edge-case behavior.
+S26,challenge_corpus,M1_SEQUENTIAL,UNKNOWN,UNKNOWN,Formal Spec (O11),True,False,False,True,scenarios/s26,Challenge scenario S26 validating edge-case behavior.
+S27,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s27,Challenge scenario S27 validating edge-case behavior.
+S28,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s28,Challenge scenario S28 validating edge-case behavior.
+S29,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s29,Challenge scenario S29 validating edge-case behavior.
+S30,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O11),True,True,True,True,scenarios/s30,Challenge scenario S30 validating edge-case behavior.
+S31,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s31,
+S32,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s32,
+S33,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s33,
+S34,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s34,
+S35,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s35,
+S36,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s36,
+S37,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s37,
+S38,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s38,
+S39,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s39,
+S40,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s40,
+S41,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s41,
+S42,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s42,
+S43,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s43,
+S44,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s44,
+S45,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s45,
+S46,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s46,
+S47,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s47,
+S48,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s48,
+S49,challenge_corpus,M1_SEQUENTIAL,UNSAFE_WITHIN_MODEL,UNSAFE_WITHIN_MODEL,Formal Spec (O4),True,True,True,True,scenarios/s49,
+S50,challenge_corpus,M1_SEQUENTIAL,SAFE_WITHIN_MODEL,SAFE_WITHIN_MODEL,Formal Spec (O4),True,False,False,True,scenarios/s50,

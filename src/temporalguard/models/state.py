@@ -75,3 +75,14 @@ class CanonicalState:
 
     def is_op_completed(self, op_id: int) -> bool:
         return bool(self.completed_ops & (1 << op_id))
+
+    def canonical_hash(self) -> str:
+        """Returns a deterministic SHA-256 hash of the canonical state representation."""
+        import hashlib
+        hasher = hashlib.sha256()
+        hasher.update(str(self.completed_ops).encode("utf-8"))
+        hasher.update(str(self.desired_versions).encode("utf-8"))
+        hasher.update(str(self.endpoint_views).encode("utf-8"))
+        hasher.update(str(self.pending_events).encode("utf-8"))
+        hasher.update(str(self.sync_stage).encode("utf-8"))
+        return hasher.hexdigest()

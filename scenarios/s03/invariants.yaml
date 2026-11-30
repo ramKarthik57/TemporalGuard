@@ -1,12 +1,12 @@
 apiVersion: temporalguard.io/v1alpha1
 kind: SecurityInvariantSet
 metadata:
-  name: challenge-invariants
+  name: s03-invariants
 spec:
   invariants:
-    - id: CHAL-001
-      type: forbidden-connectivity
-      description: Client must not access server
+    - id: AVAIL-001
+      type: required-connectivity
+      description: Client must remain able to access server on port 80 through overlapping policy pol-2
       source:
         podSelector: {matchLabels: {role: client}}
       destination:

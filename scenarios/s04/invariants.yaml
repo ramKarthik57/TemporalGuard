@@ -1,15 +1,15 @@
 apiVersion: temporalguard.io/v1alpha1
 kind: SecurityInvariantSet
 metadata:
-  name: challenge-invariants
+  name: s04-invariants
 spec:
   invariants:
-    - id: CHAL-001
-      type: forbidden-connectivity
-      description: Client must not access server
+    - id: AVAIL-002
+      type: required-connectivity
+      description: Admin must retain access to storage through pol-b after pol-a is deleted
       source:
-        podSelector: {matchLabels: {role: client}}
+        podSelector: {matchLabels: {role: admin}}
       destination:
-        podSelector: {matchLabels: {role: server}}
+        podSelector: {matchLabels: {role: storage}}
       protocol: TCP
-      ports: [80]
+      ports: [443]

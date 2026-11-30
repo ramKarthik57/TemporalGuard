@@ -1,10 +1,18 @@
 namespaces:
-  - name: default
-    labels: {env: test}
+  - name: backend
+    labels: {env: prod}
+  - name: marketing
+    labels: {env: marketing}
 pods:
-  - name: client
-    namespace: default
-    labels: {role: client}
-  - name: server
-    namespace: default
-    labels: {role: server}
+  - name: db
+    namespace: backend
+    labels: {app: db}
+  - name: cache
+    namespace: backend
+    labels: {app: cache}
+  - name: web1
+    namespace: marketing
+    labels: {app: web1}
+  - name: web2
+    namespace: marketing
+    labels: {app: web2}

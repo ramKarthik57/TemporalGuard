@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S39",
+  "name": "Verification Benchmark Scenario 39",
+  "category": "BENCHMARK_CORPUS",
+  "expected_verdict": "UNSAFE_WITHIN_MODEL",
+  "relevant_obligation": "O4",
+  "description": "Differential benchmark scenario S39 testing verifier scalability and reduction power."
+}

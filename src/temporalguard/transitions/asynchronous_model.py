@@ -35,7 +35,6 @@ class ModelM2(TransitionModel):
                 self._policy_registry[(op.identity, op.target_version.version_id)] = op.target_version
 
         self._initial_desired = {p.identity: (p.version_id, p.generation) for p in initial_policies}
-        self._next_event_id = 1
 
     @property
     def model_name(self) -> str:
@@ -58,6 +57,10 @@ class ModelM2(TransitionModel):
         for op in self._operations:
             op_bit = 1 << op.op_id
             if state.completed_ops & op_bit:
+                continue
+
+            # API submission dependency: dependent operations must be submitted
+            if any(not (state.completed_ops & (1 << dep_id)) for dep_id in op.depends_on):
                 continue
 
             desired_map = state.get_desired_map()
@@ -112,12 +115,12 @@ class ModelM2(TransitionModel):
         target_ver_id = target_ver.version_id if target_ver else "None"
         new_desired[op.identity] = (target_ver_id, cur_gen)
 
-        # Enqueue pending events for all endpoints
+        # Enqueue pending events for all endpoints (deterministic event IDs: op_id * 10000 + pod_index)
         new_events = list(state.pending_events)
-        for pod in self._pods:
-            self._next_event_id += 1
+        for pod_idx, pod in enumerate(self._pods):
+            evt_id = op_id * 10000 + (pod_idx + 1)
             evt = PendingEvent(
-                event_id=self._next_event_id,
+                event_id=evt_id,
                 op_id=op_id,
                 endpoint=pod.name,
                 endpoint_namespace=pod.namespace,

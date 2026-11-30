@@ -1,7 +1,7 @@
 from __future__ import annotations
 import time
 from collections import deque
-from typing import Sequence, Mapping
+from typing import Sequence, Mapping, Any
 from temporalguard.models.pod import Pod
 from temporalguard.models.namespace import Namespace
 from temporalguard.models.invariant import SecurityInvariantSet
@@ -13,7 +13,6 @@ from temporalguard.transitions.base import TransitionModel
 from temporalguard.semantics.connectivity import (
     extract_invariant_flows,
     evaluate_invariants_for_state,
-    evaluate_connectivity,
 )
 
 
@@ -48,7 +47,22 @@ class ExactVerifier:
 
     def verify(self) -> VerificationResult:
         start_time = time.monotonic_ns()
+        metrics = SearchMetrics()
+
+        if self.max_states < 0 or self.max_transitions < 0 or self.timeout_seconds < 0:
+            return VerificationResult(
+                status=VerificationStatus.INVALID_INPUT,
+                model_name=self.model.model_name,
+                scenario_id=self.scenario_id,
+                algorithm="TG-EXACT",
+                reason="NEGATIVE_RESOURCE_LIMIT",
+                metrics=metrics,
+            )
+
         initial_state = self.model.get_initial_state()
+        metrics.states_discovered = 1
+        metrics.states_evaluated = 1
+        metrics.maximum_frontier_size = 1
 
         # Step 0: Check initial state invariants
         initial_policies = {
@@ -59,7 +73,7 @@ class ExactVerifier:
             initial_policies, self.invariant_flows, self.pods_map, self.namespaces_map
         )
         if not init_ok and inv_viol and flow_viol:
-            elapsed = time.monotonic_ns() - start_time
+            metrics.runtime_ns = time.monotonic_ns() - start_time
             trace = CounterexampleTrace(
                 invariant_id=inv_viol.invariant_id,
                 violating_flow=flow_viol,
@@ -75,18 +89,13 @@ class ExactVerifier:
                 algorithm="TG-EXACT",
                 counterexample=trace,
                 reason="INVARIANT_VIOLATED_AT_INITIAL_STATE",
-                metrics=SearchMetrics(unique_states=1, invariant_evaluations=1, runtime_ns=elapsed),
+                metrics=metrics,
             )
 
         # BFS state exploration
         frontier: deque[CanonicalState] = deque([initial_state])
         visited: set[CanonicalState] = {initial_state}
         parent_map: dict[CanonicalState, tuple[CanonicalState, Action]] = {}
-
-        unique_count = 1
-        expanded_count = 0
-        transition_count = 0
-        invariant_eval_count = 1
 
         timeout_triggered = False
         state_limit_triggered = False
@@ -97,41 +106,49 @@ class ExactVerifier:
                 timeout_triggered = True
                 break
 
-            if unique_count >= self.max_states or transition_count >= self.max_transitions:
+            if metrics.states_discovered >= self.max_states or metrics.transitions_generated >= self.max_transitions:
                 state_limit_triggered = True
                 break
 
             current_state = frontier.popleft()
-            expanded_count += 1
+            metrics.states_expanded += 1
+
+            if self.model.is_goal(current_state):
+                metrics.goal_states_observed += 1
+            if self.model.is_deadlock(current_state):
+                metrics.deadlocks_observed += 1
 
             enabled_actions = self.model.get_enabled_actions(current_state)
             for action in enabled_actions:
+                # Check resource limits before generating next successors
+                if (time.monotonic_ns() - start_time) / 1e9 > self.timeout_seconds:
+                    timeout_triggered = True
+                    break
+                if metrics.states_discovered >= self.max_states or metrics.transitions_generated >= self.max_transitions:
+                    state_limit_triggered = True
+                    break
+
                 successors = self.model.generate_successors(current_state, action)
                 for succ in successors:
-                    transition_count += 1
+                    metrics.transitions_generated += 1
 
                     # Evaluate invariants on successor
                     endpoint_policies = {
                         p.qualified_name: self.model.get_effective_policies(succ, p.qualified_name)
                         for p in self.pods_map.values()
                     }
-                    invariant_eval_count += 1
+                    metrics.states_evaluated += 1
                     ok, inv_v, flow_v = evaluate_invariants_for_state(
                         endpoint_policies, self.invariant_flows, self.pods_map, self.namespaces_map
                     )
 
                     if not ok and inv_v and flow_v:
-                        # Invariant violated! Reconstruct minimal BFS counterexample path
+                        # Invariant violated! Increment discovered state count for the violating state
+                        if succ not in visited:
+                            metrics.states_discovered += 1
                         parent_map[succ] = (current_state, action)
                         trace = self._reconstruct_counterexample(succ, parent_map, inv_v.invariant_id, flow_v)
-                        elapsed = time.monotonic_ns() - start_time
-                        metrics = SearchMetrics(
-                            unique_states=unique_count,
-                            expanded_states=expanded_count,
-                            generated_transitions=transition_count,
-                            invariant_evaluations=invariant_eval_count,
-                            runtime_ns=elapsed,
-                        )
+                        metrics.runtime_ns = time.monotonic_ns() - start_time
                         return VerificationResult(
                             status=VerificationStatus.UNSAFE_WITHIN_MODEL,
                             model_name=self.model.model_name,
@@ -144,20 +161,22 @@ class ExactVerifier:
 
                     if succ not in visited:
                         visited.add(succ)
-                        unique_count += 1
+                        metrics.states_discovered += 1
                         parent_map[succ] = (current_state, action)
                         frontier.append(succ)
+                    else:
+                        metrics.duplicate_successors += 1
 
-        elapsed = time.monotonic_ns() - start_time
-        metrics = SearchMetrics(
-            unique_states=unique_count,
-            expanded_states=expanded_count,
-            generated_transitions=transition_count,
-            invariant_evaluations=invariant_eval_count,
-            runtime_ns=elapsed,
-            timeout_triggered=timeout_triggered,
-            state_limit_triggered=state_limit_triggered,
-        )
+                metrics.maximum_frontier_size = max(metrics.maximum_frontier_size, len(frontier))
+                if timeout_triggered or state_limit_triggered:
+                    break
+
+            if timeout_triggered or state_limit_triggered:
+                break
+
+        metrics.runtime_ns = time.monotonic_ns() - start_time
+        metrics.timeout_triggered = timeout_triggered
+        metrics.state_limit_triggered = state_limit_triggered
 
         if timeout_triggered or state_limit_triggered:
             reason = "TIMEOUT_EXCEEDED" if timeout_triggered else "STATE_LIMIT_EXCEEDED"

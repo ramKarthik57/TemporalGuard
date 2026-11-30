@@ -1,0 +1,13 @@
+namespaces:
+  - name: ns-s41
+    labels: {env: test}
+pods:
+  - name: client
+    namespace: ns-s41
+    labels: {role: client, tier: frontend}
+  - name: server
+    namespace: ns-s41
+    labels: {role: server, tier: backend}
+  - name: worker
+    namespace: ns-s41
+    labels: {role: worker, tier: background}

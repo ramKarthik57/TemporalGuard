@@ -1,16 +1,16 @@
 operations:
   - id: 1
-    type: REPLACE
-    name: base-policy
-    namespace: default
+    type: CREATE
+    name: pol-marketing
+    namespace: marketing
     spec:
       podSelector:
-        matchLabels: {role: server}
+        matchLabels: {app: web2}
       policyTypes: ["Ingress"]
       ingress:
         - from:
             - podSelector:
-                matchLabels: {role: client}
+                matchLabels: {app: web1}
           ports:
             - protocol: TCP
               port: 80

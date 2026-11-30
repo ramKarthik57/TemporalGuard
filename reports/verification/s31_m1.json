@@ -1,0 +1,22 @@
+{
+  "status": "SAFE_WITHIN_MODEL",
+  "model": "M1_SEQUENTIAL",
+  "scenario_id": "s31",
+  "algorithm": "TG-EXACT",
+  "reason": null,
+  "metrics": {
+    "states_discovered": 3,
+    "states_expanded": 3,
+    "states_evaluated": 3,
+    "transitions_generated": 2,
+    "duplicate_successors": 0,
+    "maximum_frontier_size": 1,
+    "goal_states_observed": 1,
+    "deadlocks_observed": 0,
+    "certified_regions": 0,
+    "runtime_ms": 0.418,
+    "timeout_triggered": false,
+    "state_limit_triggered": false
+  },
+  "assumptions": []
+}

@@ -1,16 +1,39 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: base-policy
+  name: pol-a
   namespace: default
 spec:
   podSelector:
-    matchLabels: {role: server}
+    matchLabels: {role: storage}
   policyTypes: ["Ingress"]
   ingress:
     - from:
         - podSelector:
-            matchLabels: {role: client}
+            matchLabels: {role: admin}
       ports:
         - protocol: TCP
-          port: 80
+          port: 443
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pol-b
+  namespace: default
+spec:
+  podSelector:
+    matchLabels: {role: storage}
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {role: admin}
+      ports:
+        - protocol: TCP
+          port: 443
+    - from:
+        - podSelector:
+            matchLabels: {role: worker}
+      ports:
+        - protocol: TCP
+          port: 443

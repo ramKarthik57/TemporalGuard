@@ -1,0 +1,15 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s32-invariants
+spec:
+  invariants:
+    - id: AVAIL-001
+      type: required-connectivity
+      description: API must always maintain access to DB during rollout
+      source:
+        podSelector: {matchLabels: {app: api}}
+      destination:
+        podSelector: {matchLabels: {app: db}}
+      protocol: TCP
+      ports: [5432]

@@ -1,0 +1,130 @@
+{
+  "total_evaluated": 2801,
+  "strict_improvements": 26,
+  "unsound_joint": 0,
+  "unsound_basic": 0,
+  "exact_matches": 2801,
+  "theorems_validated": [
+    "Theorem J1 (Soundness)",
+    "Theorem J2 (Product Exactness)",
+    "Theorem J3 (Precision Dominance)"
+  ],
+  "improvement_count_by_k": {
+    "0": 0,
+    "1": 1,
+    "2": 3,
+    "3": 7,
+    "4": 15
+  },
+  "sample_strict_improvements": [
+    {
+      "k": 1,
+      "domains": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2,
+      "domains": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2,
+      "domains": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 2,
+      "domains": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "k": 3,
+      "domains": [
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S42",
+  "name": "Verification Benchmark Scenario 42",
+  "category": "BENCHMARK_CORPUS",
+  "expected_verdict": "SAFE_WITHIN_MODEL",
+  "relevant_obligation": "O4",
+  "description": "Differential benchmark scenario S42 testing verifier scalability and reduction power."
+}

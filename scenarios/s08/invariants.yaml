@@ -1,15 +1,15 @@
 apiVersion: temporalguard.io/v1alpha1
 kind: SecurityInvariantSet
 metadata:
-  name: challenge-invariants
+  name: s08-invariants
 spec:
   invariants:
-    - id: CHAL-001
-      type: forbidden-connectivity
-      description: Client must not access server
+    - id: AVAIL-008
+      type: required-connectivity
+      description: DB must always reach cache on 6379 while marketing updates occur
       source:
-        podSelector: {matchLabels: {role: client}}
+        podSelector: {matchLabels: {app: db}}
       destination:
-        podSelector: {matchLabels: {role: server}}
+        podSelector: {matchLabels: {app: cache}}
       protocol: TCP
-      ports: [80]
+      ports: [6379]

@@ -123,6 +123,10 @@ class ModelM1(TransitionModel):
             if state.completed_ops & op_bit:
                 continue
 
+            # Preconditions: all dependent operations must be completed
+            if any(not (state.completed_ops & (1 << dep_id)) for dep_id in op.depends_on):
+                continue
+
             # Check preconditions based on operation type
             desired_map = state.get_desired_map()
             current_ver_info = desired_map.get(op.identity, ("None", 0))

@@ -206,7 +206,9 @@ class PolicyOperation:
     op_type: PolicyOperationType
     identity: PolicyIdentity
     target_version: PolicyVersion | None = None
+    depends_on: tuple[int, ...] = ()
 
     def __repr__(self) -> str:
         ver_str = self.target_version.version_id if self.target_version else "None"
-        return f"Op({self.op_id}: {self.op_type.value} {self.identity.qualified_name} -> {ver_str})"
+        deps_str = f" deps={list(self.depends_on)}" if self.depends_on else ""
+        return f"Op({self.op_id}: {self.op_type.value} {self.identity.qualified_name} -> {ver_str}{deps_str})"

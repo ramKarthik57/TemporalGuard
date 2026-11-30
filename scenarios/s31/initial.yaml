@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pol-a
+  namespace: prod
+spec:
+  podSelector:
+    matchLabels: {role: database}
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {role: backend}
+      ports:
+        - protocol: TCP
+          port: 5432

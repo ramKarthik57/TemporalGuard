@@ -1,0 +1,21 @@
+operations:
+  - id: 1
+    type: CREATE
+    name: pol-target-s46
+    namespace: ns-s46
+    spec:
+      podSelector:
+        matchLabels: {role: server}
+      policyTypes: ["Ingress"]
+      ingress:
+        - from:
+            - podSelector:
+                matchLabels: {role: client}
+          ports:
+            - protocol: TCP
+              port: 8080
+  - id: 2
+    type: DELETE
+    name: pol-init-s46
+    namespace: ns-s46
+    depends_on: [1]

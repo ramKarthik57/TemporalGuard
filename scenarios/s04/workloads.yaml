@@ -1,10 +1,13 @@
 namespaces:
   - name: default
-    labels: {env: test}
+    labels: {env: prod}
 pods:
-  - name: client
+  - name: admin
     namespace: default
-    labels: {role: client}
-  - name: server
+    labels: {role: admin}
+  - name: worker
     namespace: default
-    labels: {role: server}
+    labels: {role: worker}
+  - name: storage
+    namespace: default
+    labels: {role: storage}

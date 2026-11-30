@@ -1,0 +1,8 @@
+{
+  "scenario_id": "S32",
+  "name": "Safe Additive Policy Rollout With Guaranteed Connectivity",
+  "category": "AVAILABILITY",
+  "expected_verdict": "SAFE_WITHIN_MODEL",
+  "relevant_obligation": "O4",
+  "description": "Additive creation of v2 while v1 remains active; database connectivity is never interrupted."
+}

@@ -5,8 +5,8 @@ metadata:
 spec:
   invariants:
     - id: CHAL-001
-      type: forbidden-connectivity
-      description: Client must not access server
+      type: required-connectivity
+      description: Client must access server
       source:
         podSelector: {matchLabels: {role: client}}
       destination:

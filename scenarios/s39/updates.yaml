@@ -1,0 +1,21 @@
+operations:
+  - id: 1
+    type: DELETE
+    name: pol-init-s39
+    namespace: ns-s39
+  - id: 2
+    type: CREATE
+    name: pol-target-s39
+    namespace: ns-s39
+    depends_on: [1]
+    spec:
+      podSelector:
+        matchLabels: {role: server}
+      policyTypes: ["Ingress"]
+      ingress:
+        - from:
+            - podSelector:
+                matchLabels: {role: client}
+          ports:
+            - protocol: TCP
+              port: 8080

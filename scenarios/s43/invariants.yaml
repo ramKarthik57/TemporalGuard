@@ -1,0 +1,15 @@
+apiVersion: temporalguard.io/v1alpha1
+kind: SecurityInvariantSet
+metadata:
+  name: s43-invariants
+spec:
+  invariants:
+    - id: SEC-043
+      type: forbidden-connectivity
+      description: Background worker must never access server on port 8080
+      source:
+        podSelector: {matchLabels: {role: worker}}
+      destination:
+        podSelector: {matchLabels: {role: server}}
+      protocol: TCP
+      ports: [8080]

@@ -1,0 +1,16 @@
+operations:
+  - id: 1
+    type: CREATE
+    name: pol-db-v2
+    namespace: prod
+    spec:
+      podSelector:
+        matchLabels: {app: db}
+      policyTypes: ["Ingress"]
+      ingress:
+        - from:
+            - podSelector:
+                matchLabels: {app: api}
+          ports:
+            - protocol: TCP
+              port: 5432

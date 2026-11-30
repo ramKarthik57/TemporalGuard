@@ -1,0 +1,10 @@
+{
+  "scenario_id": "S31",
+  "name": "Mandatory Asynchronous Policy Rollout Demonstration",
+  "category": "ASYNCHRONOUS_ANOMALY",
+  "expected_verdict": "SAFE_WITHIN_MODEL",
+  "expected_verdict_m1": "SAFE_WITHIN_MODEL",
+  "expected_verdict_m2": "UNSAFE_WITHIN_MODEL",
+  "relevant_obligation": "O4",
+  "description": "Safe sequential CREATE-then-DELETE rollout under M1 that exhibits transient default-allow exposure under asynchronous model M2."
+}
