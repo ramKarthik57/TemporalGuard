@@ -1,0 +1,25 @@
+case_id,description,source,destination,expected_semantics,temporalguard_prediction,observed_status,agreement
+C01,"No applicable policy",frontend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C02,"Ingress default deny",frontend,database,DENIED,DENIED,DENIED,MATCH
+C03,"Egress default deny",frontend,database,DENIED,DENIED,DENIED,MATCH
+C04-FE,"Ingress selective allow (disallowed source)",frontend,database,DENIED,DENIED,DENIED,MATCH
+C04-BE,"Ingress selective allow (allowed source)",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C05,"Egress selective allow (destination outside egress)",frontend,database,DENIED,DENIED,DENIED,MATCH
+C06-BE,"Combined ingress & egress allow matching flow",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C06-FE,"Combined ingress & egress drop unselected source",frontend,database,DENIED,DENIED,DENIED,MATCH
+C07-BE,"Additive policy rule 1",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C07-FE,"Additive policy rule 2",frontend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C08,"Overlapping duplicate allow rules",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C09-INIT,"State prior to first isolating policy",frontend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C09-ISOL,"State after first isolating policy",frontend,database,DENIED,DENIED,DENIED,MATCH
+C10-ISO,"Isolated prior to deletion",frontend,database,DENIED,DENIED,DENIED,MATCH
+C10-OPEN,"Reversion to default-allow after last policy deletion",frontend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C11,"Same-namespace pod selector",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C12,"Cross-namespace selector mismatch",backend,database,DENIED,DENIED,DENIED,MATCH
+C13,"Combined namespace and pod selector",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C14-BE,"Separate peer alternative 1",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C14-FE,"Separate peer alternative 2",frontend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C15,"Specific numeric port restriction (port 5432 blocked by port 9999 rule)",backend,database,DENIED,DENIED,DENIED,MATCH
+C16,"Wildcard port allow (no ports specified in rule)",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C17,"matchExpressions with In operator",backend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
+C18,"Cross-node NetworkPolicy allow",frontend,database,ALLOWED,ALLOWED,ALLOWED,MATCH
