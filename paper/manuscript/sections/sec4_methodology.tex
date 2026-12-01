@@ -30,9 +30,9 @@ Over each nonempty $D_{e,k}$ for direction $d$ and flow $f$, define:
 
 \begin{theorem}[Product-Domain Exactness and Precision Dominance]
 \label{thm:joint_exact}
-For any nonempty independent product domain $D = \prod_{k\in K} D_{e,k}$:
-(1)~$\mathrm{JointLower}_d(D) \Leftrightarrow \forall \pi\in D,\, \mathrm{DirAllowed}_d(\pi, f)$;
-(2)~$\mathrm{Upper}_d(D) \Leftrightarrow \exists \pi\in D,\, \mathrm{DirAllowed}_d(\pi, f)$; and
+For any nonempty independent product domain $D = \prod_{k\in K} D_{e,k}$:\\
+(1)~$\mathrm{JointLower}_d(D) \Leftrightarrow \forall \pi\in D,\, \mathrm{DirAllowed}_d(\pi, f)$;\\
+(2)~$\mathrm{Upper}_d(D) \Leftrightarrow \exists \pi\in D,\, \mathrm{DirAllowed}_d(\pi, f)$; and\\
 (3)~$\mathrm{BasicLower}_d(D) \Rightarrow \mathrm{JointLower}_d(D)$.
 \end{theorem}
 \begin{proof}
@@ -67,7 +67,8 @@ Separately, \texttt{CertificateChecker} validates each emitted certificate again
 11: & \qquad $\mathrm{Vis} \leftarrow \mathrm{Vis} \cup \{s'\}$; $\mathrm{Parent}[s'] \leftarrow (s, a)$ \\
 12: & \qquad \textbf{if} $\neg I(s')$ \textbf{then return} \textsc{Unsafe}($\mathrm{Witness}(\mathrm{Parent}, s')$) \\
 13: & \qquad push $s'$ to $Q$ \\
-14: & \textbf{return} (\textsc{Safe}, $\mathcal{C}$)
+14: & \textbf{if} budget $B$ exceeded \textbf{then return} \textsc{Unknown} \\
+15: & \textbf{return} (\textsc{Safe}, $\mathcal{C}$)
 \end{tabular}}}
 \caption{Joint ICEP search and safe-region certificate generation.}
 \label{fig:alg1}

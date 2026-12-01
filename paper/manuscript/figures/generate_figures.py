@@ -59,28 +59,30 @@ def make_fig1():
     ax.set_ylim(0, 4.6)
     ax.axis("off")
 
-    draw_box(ax, 0.10, 1.50, 3.10, 1.55,
-             "Initial $C_0$ (SAFE)\npol-a isolates db\nfrontend $\\rightarrow$ db:5432\ndenied",
+    draw_box(ax, 0.10, 1.50, 3.20, 1.55,
+             "Initial $C_0$ (SAFE)\npol-a isolates db\nfrontend $\\rightarrow$ db\ndenied",
              fc="#E8F4FD", ec="#1F618D", fontweight="bold", fontsize=6.8)
 
     draw_box(ax, 5.10, 3.15, 3.80, 1.25,
              "Atomic $M_0$ Check\nSees only $\\{C_0, C^\\star\\}$\nMisses intermediate skew",
              fc="#F4F6F9", ec="#2C3E50", fontsize=6.8)
-    draw_arrow(ax, 3.24, 2.65, 5.06, 3.70, "", color="#2C3E50")
-    ax.text(3.85, 3.60, "Atomic jump", ha="center", va="center", fontsize=6.4, color="#2C3E50",
+    draw_arrow(ax, 3.34, 2.65, 5.06, 3.70, "", color="#2C3E50")
+    ax.text(3.85, 3.62, "Atomic jump", ha="center", va="center", fontsize=6.4, color="#2C3E50",
             bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
-    draw_box(ax, 4.50, 0.15, 5.00, 1.75,
-             "Modeled $M_2$ State (UNSAFE)\nDELETE(pol-a) commits on db\nbefore CREATE(pol-b) commits\nSEC-001: frontend $\\rightarrow$ db:5432 allowed",
+    draw_box(ax, 4.45, 0.15, 5.10, 1.75,
+             "Modeled $M_2$ State (UNSAFE)\nDELETE(pol-a) commits on db\nbefore CREATE(pol-b) commits\nSEC-001: frontend $\\rightarrow$ db allowed",
              fc="#FDEDEC", ec="#C0392B", lw=1.3, fontsize=6.6)
-    draw_arrow(ax, 3.24, 1.85, 4.46, 1.05, "Async commit", color="#C0392B", dy=-0.42, fontsize=6.4)
+    draw_arrow(ax, 3.34, 1.85, 4.41, 1.05, "", color="#C0392B")
+    ax.text(3.75, 0.92, "Async commit", ha="center", va="center", fontsize=6.3, color="#C0392B",
+            bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
-    draw_box(ax, 10.80, 1.50, 3.10, 1.55,
-             "Target $C^\\star$ (SAFE)\npol-b isolates db\nfrontend $\\rightarrow$ db:5432\ndenied",
+    draw_box(ax, 10.70, 1.50, 3.20, 1.55,
+             "Target $C^\\star$ (SAFE)\npol-b isolates db\nfrontend $\\rightarrow$ db\ndenied",
              fc="#EAFAF1", ec="#1E8449", fontweight="bold", fontsize=6.8)
-    draw_arrow(ax, 8.94, 3.70, 10.76, 2.65, "", color="#922B21")
-    draw_arrow(ax, 9.54, 1.05, 10.76, 1.85, "", color="#1E8449")
-    ax.text(10.55, 0.95, "pol-b commits", ha="center", va="center", fontsize=6.4, color="#1E8449",
+    draw_arrow(ax, 8.94, 3.70, 10.66, 2.65, "", color="#2C3E50")
+    draw_arrow(ax, 9.59, 1.05, 10.66, 1.85, "", color="#1E8449")
+    ax.text(10.35, 0.92, "pol-b commits", ha="center", va="center", fontsize=6.3, color="#1E8449",
             bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
     fig.tight_layout(pad=0.06)
@@ -145,20 +147,21 @@ def make_fig3():
     bars1 = ax1.bar([i - w / 2 for i in x], safe_spd, width=w, color="#1F618D", label="SAFE_120")
     bars2 = ax1.bar([i + w / 2 for i in x], unsafe_spd, width=w, color="#C0392B", label="UNSAFE_80")
     ax1.axhline(1.0, color="#555555", linestyle="--", linewidth=0.7)
+    ax1.text(4.35, 1.15, "TG-EXACT (1x)", fontsize=5.6, color="#555555", ha="right")
     ax1.set_yscale("log")
-    ax1.set_ylim(0.08, 60000)
+    ax1.set_ylim(0.05, 60000)
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, fontsize=6.8)
     ax1.set_ylabel("Median Paired Speedup", fontsize=7.8)
     ax1.set_title("(a) E2/E3 (Baseline v1)", fontsize=8.2)
     ax1.legend(loc="upper right", frameon=True, handlelength=0.9, fontsize=6.5)
     for b, val in zip(bars1, safe_spd):
-        ax1.text(b.get_x() + b.get_width() / 2, val * 1.15,
+        ax1.text(b.get_x() + b.get_width() / 2, val * 1.18,
                  f"{val:.0f}x" if val > 20 else f"{val:.1f}x",
                  ha="center", va="bottom", fontsize=5.8, color="#1F618D")
     for b, val in zip(bars2, unsafe_spd):
-        ax1.text(b.get_x() + b.get_width() / 2, val * 0.65, f"{val:.2f}x",
-                 ha="center", va="top", fontsize=6.0, color="#111111")
+        ax1.text(b.get_x() + b.get_width() / 2, val * 0.45, f"{val:.2f}x",
+                 ha="center", va="top", fontsize=5.8, color="#111111")
 
     # Panel B: Apples-to-apples Search+Cert Gen vs. Separate Cert Check
     cats = ["Basic\nLocal", "Joint\nLocal", "Basic\nReprod.", "Joint\nReprod."]
@@ -173,7 +176,8 @@ def make_fig3():
     bars_b = ax2.bar(range(len(cats)), search_cert, width=0.50, color=colors, label="Search + Cert Gen")
     # Plot separate cert check as a side-by-side offset or distinct hatched top note
     ax2.set_yscale("log")
-    ax2.set_ylim(0.05, 95000)
+    ax2.set_ylim(0.05, 160000)
+    ax2.set_xlim(-0.6, 3.65)
     ax2.set_xticks(range(len(cats)))
     ax2.set_xticklabels(cats, fontsize=6.6)
     ax2.set_ylabel("Search + Cert Time (ms)", fontsize=7.8)
