@@ -2,17 +2,17 @@
 \label{sec:results}
 
 \paragraph{Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$).}
-Historical runs (\texttt{f69ab28}) recorded 1,000/1,000 oracle matches ($E_0$), 28,224 containment checks, 2,801 Boolean checks (26 strict Joint gains), and 6,000 $E_8$ runs (5,000 optimized-vs-exact, 0 disagreements, 3,204 replays). In $E_1$ (S01--S70), $M_0$ flagged 23 unsafe and $M_1$ 34, vs.\ 59 for $M_2$ (36 $M_0$-safe; 25 $M_1$-safe). At \texttt{1dc8f59}, 89/89 tests pass (83/83 independent). In Kind v0.27.0/K8s v1.32.2/Cilium v1.17.0 ($E_5$), 24/24 probes matched; 10 trials logged 3,379 forbidden (no observed successful forbidden connections) and 5,668 required attempts at 28.1\,Hz ($\approx 35.6$\,ms), without excluding transients or proving $M_4$.
+Historical runs (\texttt{f69ab28}) recorded 1,000/1,000 oracle matches ($E_0$), 28,224 containment checks, 2,801 Boolean checks (26 strict Joint gains), and 6,000 $E_8$ runs (5,000 optimized-vs-exact, 0 disagreements, 3,204 replays). In $E_1$ (S01--S70), $M_0$ flagged 23 unsafe and $M_1$ 34, vs.\ 59 for $M_2$ (36 $M_0$-safe; 25 $M_1$-safe). At \texttt{1dc8f59}, 89/89 tests pass (83/83 independent). In Kind v0.27.0/K8s v1.32.2/Cilium v1.17.0 ($E_5$), 24/24 probes matched; 10 trials logged 3,379 forbidden attempts (28.1\,Hz denied-flow sampling, $\approx 35.6$\,ms; no observed successful forbidden connections) and 5,668 required attempts (all matched receipts), without excluding transients or proving $M_4$.
 
 \paragraph{Targeted Class H Precision (\texttt{1dc8f59} \& Independent).}
-On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP visits 3,410 states (1,610 certificates; 1,422.120\,ms local, 308.292\,ms independent). Joint ICEP visits \textbf{1 state} (\textbf{99.9707\%}) and \textbf{1 certificate} in 0.457+0.201\,ms (20/20 valid); independent runs: 1 state, 0.332+0.061\,ms (20/20 valid).
+On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP visits 3,410 states (1,610 certificates; 1,422.120\,ms local, 308.292\,ms independent). Joint ICEP visits \textbf{1 state} (\textbf{99.9707\%}) and \textbf{1 certificate} (medians: 0.457\,ms gen, 0.201\,ms check; 20/20 valid); independent: 1 state, 0.332\,ms gen, 0.061\,ms check (20/20 valid).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.72\linewidth]{figures/fig3_eval_performance.pdf}
-\caption{(a) Historical $E_2/E_3$ speedup (\texttt{f69ab28}). (b) Class~H generation vs.\ checking (\texttt{1dc8f59}).}
+\includegraphics[width=0.42\linewidth]{figures/fig3_eval_performance.pdf}
+\caption{(a) $E_2/E_3$ speedup (\texttt{f69ab28}). (b) Class~H generation vs.\ checking (\texttt{1dc8f59}).}
 \label{fig:eval_perf}
 \end{figure}
 
 \paragraph{Historical Performance, Slowdowns, and Threats.}
-On SAFE\_120 (\texttt{f69ab28}), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB (986.40$\times$ speedup; 95\% CI $[945.04\times, 1016.64\times]$); in $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown}. On UNSAFE\_80, Joint ICEP yields \textbf{0.75$\times$ median paired speedup, indicating a slowdown} (7.88 vs.\ 6.39\,ms; counterexamples in 17 states). \texttt{TG-IPOR} hit 7.14$\times$ SAFE\_120 (0.61$\times$ UNSAFE\_80); experimental \texttt{BMRUP} matched 109 plans (83 feasible, 26 infeasible) without optimality/completion claims. Threats: fixed inventories, TCP-only, abstract $M_2$, templates, \texttt{f69ab28}, bounded baselines, partial CNI, experimental \texttt{BMRUP}.
+On SAFE\_120 (\texttt{f69ab28}), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB (986.40$\times$ speedup; 95\% CI $[945.04\times, 1016.64\times]$); in $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown}. On UNSAFE\_80, Joint ICEP yields \textbf{0.75$\times$ median paired speedup, indicating a slowdown} (7.88 vs.\ 6.39\,ms; counterexamples in 17 states). \texttt{TG-IPOR} hit 7.14$\times$ SAFE\_120 (0.61$\times$ UNSAFE\_80); \texttt{BMRUP} matched 109 historical planning instances (83 feasible, 26 infeasible). Threats: fixed inventories, TCP-only, abstract $M_2$, templates, \texttt{f69ab28}, bounded baselines, partial CNI, experimental \texttt{BMRUP}.

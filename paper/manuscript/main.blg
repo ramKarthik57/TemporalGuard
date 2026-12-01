@@ -5,37 +5,37 @@ The style file: splncs04.bst
 Database file #1: references.bib
 You've used 12 entries,
             2850 wiz_defined-function locations,
-            687 strings with 7138 characters,
-and the built_in function-call counts, 8058 in all, are:
-= -- 727
+            688 strings with 7158 characters,
+and the built_in function-call counts, 8080 in all, are:
+= -- 730
 > -- 209
 < -- 16
 + -- 86
 - -- 74
-* -- 499
-:= -- 994
+* -- 501
+:= -- 995
 add.period$ -- 37
 call.type$ -- 12
-change.case$ -- 87
+change.case$ -- 88
 chr.to.int$ -- 0
 cite$ -- 12
-duplicate$ -- 690
-empty$ -- 722
+duplicate$ -- 693
+empty$ -- 723
 format.name$ -- 84
-if$ -- 1817
+if$ -- 1822
 int.to.chr$ -- 0
 int.to.str$ -- 12
-missing$ -- 131
+missing$ -- 132
 newline$ -- 42
 num.names$ -- 24
-pop$ -- 248
+pop$ -- 249
 preamble$ -- 1
 purify$ -- 61
 quote$ -- 0
-skip$ -- 250
+skip$ -- 249
 stack$ -- 0
-substring$ -- 522
-swap$ -- 401
+substring$ -- 524
+swap$ -- 403
 text.length$ -- 16
 text.prefix$ -- 0
 top$ -- 0
@@ -43,4 +43,4 @@ type$ -- 48
 warning$ -- 0
 while$ -- 68
 width$ -- 14
-write$ -- 154
+write$ -- 155

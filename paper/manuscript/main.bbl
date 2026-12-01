@@ -18,7 +18,7 @@ Dong, S., Xie, Y., Zhao, J., Qiu, K.: {NPV}: Fast network policy verification
 \bibitem{flanagan2005dynamic}
 Flanagan, C., Godefroid, P.: Dynamic partial-order reduction for model checking
   software. In: 32nd ACM SIGPLAN-SIGACT Symposium on Principles of Programming
-  Languages (POPL). pp. 110--121. ACM (2005). \doi{10.1145/1047659.1040315}
+  Languages (POPL). pp. 110--121. ACM (2005). \doi{10.1145/1040305.1040315}
 
 \bibitem{foerster2018survey}
 Foerster, K.T., Schmid, S., Vissicchio, S.: Survey of consistent
@@ -33,7 +33,7 @@ Kang, H., Shin, S.: Verikube: Automatic and efficient verification for
 \bibitem{k8s2025netpol}
 {Kubernetes Documentation}: Network policies.
   \url{https://kubernetes.io/docs/concepts/services-networking/network-policies/}
-  (2025)
+  (2025), accessed: 2026-12-01
 
 \bibitem{larsen2023allsynth}
 Larsen, K.G., Mariegaard, A., Schmid, S., Srba, J.: {AllSynth}: A {BDD}-based
@@ -48,13 +48,13 @@ Li, Y., Hu, X., Jia, C., Wang, K., Li, J.: Kano: Efficient cloud native network
 \bibitem{li2020kano}
 Li, Y., Jia, C., Hu, X., Li, J.: Kano: Efficient container network policy
   verification. In: 2020 IEEE Symposium on High-Performance Interconnects
-  (HOTI). pp. 27--34. IEEE (2020). \doi{10.1109/HOTI51249.2020.00024}
+  (HOTI). pp. 63--70. IEEE (2020). \doi{10.1109/HOTI51249.2020.00024}
 
 \bibitem{mcclurg2015efficient}
 McClurg, J., Hojjat, H., Cern{\'y}, P., Foster, N.: Efficient synthesis of
   network updates. In: ACM SIGPLAN Conference on Programming Language Design
   and Implementation (PLDI). pp. 196--207. ACM (2015).
-  \doi{10.1145/2813885.2737980}
+  \doi{10.1145/2737924.2737980}
 
 \bibitem{peled1993all}
 Peled, D.: All from one, one for all: On model checking using representatives.
