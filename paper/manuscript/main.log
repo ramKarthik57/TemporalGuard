@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.19)  1 DEC 2026 13:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.19)  1 DEC 2026 15:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -513,14 +513,14 @@ Package pdftex.def Info: figures/fig1_async_transition.pdf  used on input line
 )
 (./sections/sec2_related_work.tex [2 <./figures/fig1_async_transition.pdf>])
 (./sections/sec3_problem_formulation.tex [3]) (./sections/sec4_methodology.tex
-<figures/fig2_basic_vs_joint_icep.pdf, id=142, 351.1737pt x 147.12968pt>
+<figures/fig2_basic_vs_joint_icep.pdf, id=134, 350.21355pt x 147.12968pt>
 File: figures/fig2_basic_vs_joint_icep.pdf Graphic file (type pdf)
 <use figures/fig2_basic_vs_joint_icep.pdf>
 Package pdftex.def Info: figures/fig2_basic_vs_joint_icep.pdf  used on input li
 ne 9.
-(pdftex.def)             Requested size: 347.12354pt x 145.43881pt.
+(pdftex.def)             Requested size: 347.12354pt x 145.84067pt.
 
-[4]
+[4 <./figures/fig2_basic_vs_joint_icep.pdf>]
 Underfull \hbox (badness 1325) in paragraph at lines 39--41
 \OMS/cmsy/m/n/10 :[][]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 D\OT1/cmr/m/n/10 ) \OMS
 /cmsy/m/n/10 ^ [][]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 D\OT1/cmr/m/n/10 )$\T1/cmr
@@ -528,10 +528,7 @@ Underfull \hbox (badness 1325) in paragraph at lines 39--41
 ting
  []
 
-
-Underfull \vbox (badness 5388) has occurred while \output is active []
-
- [5 <./figures/fig2_basic_vs_joint_icep.pdf>]
+[5]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
 (Font)              Font shape `T1/cmtt/m/n' tried instead on input line 77.
 ) (./sections/sec5_evaluation.tex [6]
@@ -547,26 +544,25 @@ Underfull \hbox (badness 1694) in paragraph at lines 5--6
 ches ($\OML/cmm/m/it/10 E[]$\T1/cmr/m/n/10 ),
  []
 
-<figures/fig3_eval_performance.pdf, id=223, 354.23724pt x 157.3179pt>
+
+Underfull \vbox (badness 1917) has occurred while \output is active []
+
+ [7]
+<figures/fig3_eval_performance.pdf, id=221, 354.23724pt x 157.3179pt>
 File: figures/fig3_eval_performance.pdf Graphic file (type pdf)
 <use figures/fig3_eval_performance.pdf>
 Package pdftex.def Info: figures/fig3_eval_performance.pdf  used on input line 
 11.
 (pdftex.def)             Requested size: 347.12354pt x 154.16568pt.
-[7]
-Overfull \hbox (2.1542pt too wide) in paragraph at lines 22--23
-\T1/cmr/m/n/10 (0.61$\OMS/cmsy/m/n/10 ^^B$ \T1/cmr/m/n/10 on UN-SAFE_80) un-der
- its dependency-based re-duc-tion, while \T1/cmtt/m/n/10 TG-HYBRID
- []
 
-[8]) (./sections/sec7_conclusion.tex [9 <./figures/fig3_eval_performance.pdf>])
-(./main.bbl
+[8 <./figures/fig3_eval_performance.pdf>]) (./sections/sec7_conclusion.tex)
+[9] (./main.bbl
 Underfull \hbox (badness 1087) in paragraph at lines 34--37
 []\T1/cmr/m/n/9 Kubernetes Doc-u-men-ta-tion: Net-work poli-cies. []$\T1/cmtt/m
 /n/9 https : / / kubernetes . io / docs /
  []
 
-) [10] [11] (./main.aux)
+) [10] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -575,9 +571,9 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: AE058C480D20B6825A88B2426F6A89FD;525.
  ) 
 Here is how much of TeX's memory you used:
- 10681 strings out of 469514
- 159673 string characters out of 5470071
- 578230 words of memory out of 5000000
+ 10680 strings out of 469514
+ 159666 string characters out of 5470071
+ 583230 words of memory out of 5000000
  39099 multiletter control sequences out of 15000+600000
  646659 words of font info for 86 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
@@ -607,10 +603,10 @@ onts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm
 -super/sfti0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb>
 </usr/share/texmf/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf/fo
 nts/type1/public/cm-super/sftt1000.pfb>
-Output written on main.pdf (11 pages, 577211 bytes).
+Output written on main.pdf (10 pages, 576230 bytes).
 PDF statistics:
- 443 PDF objects out of 1000 (max. 8388607)
- 312 compressed objects within 4 object streams
- 63 named destinations out of 1000 (max. 500000)
+ 432 PDF objects out of 1000 (max. 8388607)
+ 302 compressed objects within 4 object streams
+ 62 named destinations out of 1000 (max. 500000)
  24 words of extra memory for PDF output out of 10000 (max. 10000000)
 

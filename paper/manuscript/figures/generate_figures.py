@@ -105,20 +105,20 @@ def make_fig2():
              fc="#FDEDEC", ec="#C0392B", fontsize=6.5)
     draw_arrow(ax, 3.44, 2.35, 3.96, 3.00, "", color="#C0392B")
 
-    draw_box(ax, 10.65, 2.25, 3.25, 1.55,
+    draw_box(ax, 10.75, 2.25, 3.15, 1.55,
              "Class H Basic\n3,410 disc. states\n1,610 certificates\n(1,422.1 ms)",
-             fc="#F9EBEA", ec="#922B21", fontsize=6.5)
-    draw_arrow(ax, 9.34, 3.02, 10.61, 3.02, "No prune", color="#922B21", dy=0.38, fontsize=6.2)
+             fc="#F9EBEA", ec="#922B21", fontsize=6.4)
+    draw_arrow(ax, 9.34, 3.02, 10.71, 3.02, "No prune", color="#922B21", dy=0.40, fontsize=6.2)
 
     draw_box(ax, 4.00, 0.20, 5.30, 1.60,
              "Joint ICEP (Per-Version Block)\n$\\mathrm{MayBlock}=0$ across $D_{e,k}$\n$\\mathrm{JointLower}=\\mathrm{MustPerm}\\vee\\neg 0=\\mathbf{True}$",
              fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=6.3)
     draw_arrow(ax, 3.44, 1.65, 3.96, 1.00, "", color="#1E8449")
 
-    draw_box(ax, 10.65, 0.20, 3.25, 1.60,
+    draw_box(ax, 10.75, 0.20, 3.15, 1.60,
              "Class H Joint\n1 disc. state\n1 certificate\n0.457 ms (+0.201 chk)",
-             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=6.5)
-    draw_arrow(ax, 9.34, 1.00, 10.61, 1.00, "Pruned", color="#117864", dy=0.38, fontsize=6.2)
+             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=6.4)
+    draw_arrow(ax, 9.34, 1.00, 10.71, 1.00, "Pruned", color="#117864", dy=0.40, fontsize=6.2)
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig2_basic_vs_joint_icep.pdf", bbox_inches="tight")
@@ -159,8 +159,8 @@ def make_fig3():
                  f"{val:.0f}x" if val > 20 else f"{val:.1f}x",
                  ha="center", va="bottom", fontsize=5.8, color="#1F618D")
     for b, val in zip(bars2, unsafe_spd):
-        ax1.text(b.get_x() + b.get_width() / 2, val * 0.28, f"{val:.2f}x",
-                 ha="center", va="top", fontsize=5.8, color="#111111")
+        ax1.text(b.get_x() + b.get_width() / 2, val * 1.18, f"{val:.2f}x",
+                 ha="center", va="bottom", fontsize=5.8, color="#111111")
 
     # Panel B: Apples-to-apples Search+Cert Gen vs. Separate Cert Check
     cats = ["Basic\nLocal", "Joint\nLocal", "Basic\nReprod.", "Joint\nReprod."]

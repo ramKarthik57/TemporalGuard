@@ -18,5 +18,3 @@ Our contributions are threefold:
     \item \textbf{Joint ICEP:} We introduce \emph{Invariant-Guided Connectivity Envelope Pruning}, which constructs conservative future-version domains and correlates per-policy selection and permission via $\mathrm{Block}_k(v) = \mathrm{Select}_k(v) \land \neg\mathrm{Permit}_k(v)$ to prune safe sub-trees with independently checkable certificates.
     \item \textbf{Empirical Evaluation:} We evaluate TemporalGuard across 9,390 historical CPU runs (Baseline~v1), a 20-instance three-operation Class~H benchmark (Revised~v2, independently reproduced), and a finite-sample Kind/Cilium pilot.
 \end{enumerate}
-
-The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:problem} formalizes the network policy model and $M_2$ semantics. Section~\ref{sec:methodology} presents Joint ICEP, Theorem~\ref{thm:joint_exact}, and Algorithm~1. Section~\ref{sec:eval} describes the experimental setup, Section~\ref{sec:results} discusses the results and threats to validity, and Section~\ref{sec:conclusion} concludes.

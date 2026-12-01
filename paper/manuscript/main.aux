@@ -13,38 +13,38 @@
 \citation{dong2024npv}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Modeled \texttt  {S31} asynchronous rollout ($M_2$) versus atomic verification ($M_0$). Atomic checks inspect only $\{C_0, C^\star \}$ and miss the intermediate skew state.}}{2}{figure.1}\protected@file@percent }
 \newlabel{fig:async_problem}{{1}{2}{Modeled \texttt {S31} asynchronous rollout ($M_2$) versus atomic verification ($M_0$). Atomic checks inspect only $\{C_0, C^\star \}$ and miss the intermediate skew state}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related Work}{section.2}{}}
 \citation{reitblatt2012abstractions,foerster2018survey}
 \citation{mcclurg2015efficient,larsen2023allsynth}
 \citation{cousot1977abstract}
 \citation{peled1993all,flanagan2005dynamic}
 \citation{k8s2025netpol}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
-\newlabel{sec:related}{{2}{3}{Related Work}{section.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {3}Problem Formulation}{3}{section.3}\protected@file@percent }
 \newlabel{sec:problem}{{3}{3}{Problem Formulation}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Asynchronous Endpoint-View Semantics ($M_2$)}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Asynchronous Endpoint-View Semantics ($M_2$)}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Basic ICEP versus Joint ICEP. Decoupled aggregation yields an inconclusive lower bound at $s_0$ (requiring continued exploration), whereas correlating per-version $\mathrm  {Block}_k(v) = \mathrm  {Select}_k(v) \land \neg \mathrm  {Permit}_k(v)$ certifies safety immediately.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:basic_vs_joint}{{2}{4}{Basic ICEP versus Joint ICEP. Decoupled aggregation yields an inconclusive lower bound at $s_0$ (requiring continued exploration), whereas correlating per-version $\mathrm {Block}_k(v) = \mathrm {Select}_k(v) \land \neg \mathrm {Permit}_k(v)$ certifies safety immediately}{figure.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Scope and Applicability}{4}{subsection.3.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {4}Proposed Methodology: Joint ICEP}{4}{section.4}\protected@file@percent }
 \newlabel{sec:methodology}{{4}{4}{Proposed Methodology: Joint ICEP}{section.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Future-Version Domains and Directional Envelopes}{4}{subsection.4.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Basic ICEP versus Joint ICEP. Decoupled aggregation yields an inconclusive lower bound at $s_0$ (requiring continued exploration), whereas correlating per-version $\mathrm  {Block}_k(v) = \mathrm  {Select}_k(v) \land \neg \mathrm  {Permit}_k(v)$ certifies safety immediately.}}{5}{figure.2}\protected@file@percent }
-\newlabel{fig:basic_vs_joint}{{2}{5}{Basic ICEP versus Joint ICEP. Decoupled aggregation yields an inconclusive lower bound at $s_0$ (requiring continued exploration), whereas correlating per-version $\mathrm {Block}_k(v) = \mathrm {Select}_k(v) \land \neg \mathrm {Permit}_k(v)$ certifies safety immediately}{figure.2}{}}
 \newlabel{thm:joint_exact}{{1}{5}{Future-Version Domains and Directional Envelopes}{theorem.1.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Safe-Region Pruning, Certificates, and Complementary Methods}{5}{subsection.4.2}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Joint ICEP search and safe-region certificate generation.}}{6}{figure.3}\protected@file@percent }
 \newlabel{fig:alg1}{{3}{6}{Joint ICEP search and safe-region certificate generation}{figure.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Safe-Region Pruning, Certificates, and Complementary Methods}{6}{subsection.4.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Illustrative Behavior: \texttt  {S31} vs.\ Class~H}{6}{subsection.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Evaluation}{7}{section.5}\protected@file@percent }
-\newlabel{sec:eval}{{5}{7}{Experimental Evaluation}{section.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Results and Discussion}{7}{section.6}\protected@file@percent }
-\newlabel{sec:results}{{6}{7}{Results and Discussion}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$)}{7}{subsection.6.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast $medians across cohort/instances; certificate checking timed separately).}}{8}{table.1}\protected@file@percent }
-\newlabel{tab:performance}{{1}{8}{Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast $medians across cohort/instances; certificate checking timed separately)}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Evaluation}{6}{section.5}\protected@file@percent }
+\newlabel{sec:eval}{{5}{6}{Experimental Evaluation}{section.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast $medians across cohort/instances; certificate checking timed separately).}}{7}{table.1}\protected@file@percent }
+\newlabel{tab:performance}{{1}{7}{Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast $medians across cohort/instances; certificate checking timed separately)}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search and certificate generation and separate checking (Revised~v2).}}{8}{figure.4}\protected@file@percent }
+\newlabel{fig:eval_perf}{{4}{8}{(a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search and certificate generation and separate checking (Revised~v2)}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Results and Discussion}{8}{section.6}\protected@file@percent }
+\newlabel{sec:results}{{6}{8}{Results and Discussion}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$)}{8}{subsection.6.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Targeted Class H Precision (Revised~v2 \& Independent)}{8}{subsection.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Historical Performance, Slowdowns, and Complementary Methods}{8}{subsection.6.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search and certificate generation and separate checking (Revised~v2).}}{9}{figure.4}\protected@file@percent }
-\newlabel{fig:eval_perf}{{4}{9}{(a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search and certificate generation and separate checking (Revised~v2)}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Historical Performance, Slowdowns, and Complementary Methods}{9}{subsection.6.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Reproducibility and Artifact Availability}{9}{subsection.6.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Threats to Validity}{9}{subsection.6.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{9}{section.7}\protected@file@percent }
@@ -63,4 +63,4 @@
 \bibcite{mcclurg2015efficient}{10}
 \bibcite{peled1993all}{11}
 \bibcite{reitblatt2012abstractions}{12}
-\gdef \@abspage@last{11}
+\gdef \@abspage@last{10}
