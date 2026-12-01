@@ -1,0 +1,22 @@
+\section{Introduction}
+\label{sec:intro}
+
+Kubernetes \texttt{NetworkPolicy} enforcement is distributed across node-level Container Network Interface (CNI) agents, so policy updates do not apply atomically across pods~\cite{k8s2025netpol}. When an operational rollout submits multiple policy creations, replacements, or deletions, independent node agents and endpoint controllers observe and commit those updates at different times. Consequently, out-of-order commits can expose forbidden traffic or block required connectivity during intermediate states, even when both the initial configuration $C_0$ and the target configuration $C^\star$ satisfy all cluster invariants.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_async_transition.pdf}
+\caption{Modeled \texttt{S31} asynchronous rollout ($M_2$) versus atomic verification ($M_0$). Atomic checks inspect only $\{C_0, C^\star\}$ and miss the intermediate skew state where \texttt{DELETE(pol-a)} commits on \texttt{prod/database} before \texttt{CREATE(pol-b)}.}
+\label{fig:async_problem}
+\end{figure*}
+
+Consider modeled scenario \texttt{S31} (Fig.~\ref{fig:async_problem}). Initially, safe configuration $C_0$ enforces \texttt{prod/pol-a}, which isolates ingress to \texttt{prod/database} and denies \texttt{prod/frontend} $\rightarrow$ \texttt{prod/database:5432}. Target safe configuration $C^\star$ replaces \texttt{prod/pol-a} with \texttt{prod/pol-b}, which also isolates \texttt{prod/database}. Under \texttt{CREATE(pol-b)} and \texttt{DELETE(pol-a)}, the asynchronous endpoint-view model $M_2$ admits an interleaving in which \texttt{DELETE(pol-a)} commits on \texttt{prod/database} before \texttt{CREATE(pol-b)} commits. During this transient window, \texttt{prod/database} is unselected by any ingress policy and therefore defaults to allow-all, exposing \texttt{prod/frontend} $\rightarrow$ \texttt{prod/database:5432} (\texttt{SEC-001}). This is a modeled counterexample under $M_2$, not a confirmed Cilium defect.
+
+\textbf{Contributions.} This paper makes three contributions:
+\begin{enumerate}
+    \item \textbf{Asynchronous Rollout Model ($M_2$):} We formalize per-endpoint asynchronous \texttt{NetworkPolicy} rollouts for fixed-inventory Layer~4 TCP workloads, capturing submission-order FIFO queues and operation preconditions.
+    \item \textbf{Joint ICEP:} We introduce \emph{Invariant-Guided Connectivity Envelope Pruning}, which constructs conservative future-version domains and correlates per-policy selection and permission via $\mathrm{Block}_k(v) = \mathrm{Select}_k(v) \land \neg\mathrm{Permit}_k(v)$ to prune safe sub-trees with independently checkable certificates.
+    \item \textbf{Empirical Evaluation:} We evaluate TemporalGuard across 9,390 historical CPU runs (\texttt{f69ab28}), a 20-instance three-operation Class~H benchmark (\texttt{1dc8f59}, independently reproduced), and a finite-sample Kind/Cilium pilot.
+\end{enumerate}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:problem} formalizes the network policy model and $M_2$ semantics. Section~\ref{sec:methodology} presents Joint ICEP, Theorem~\ref{thm:joint_exact}, and Algorithm~1. Section~\ref{sec:eval} describes the experimental setup, Section~\ref{sec:results} discusses the results and threats to validity, and Section~\ref{sec:conclusion} concludes.

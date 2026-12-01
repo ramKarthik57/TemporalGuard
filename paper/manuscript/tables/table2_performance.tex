@@ -1,9 +1,9 @@
-\begin{table}[htbp]
+\begin{table}[t]
 \centering
-\caption{Median Performance and Class H Precision (\texttt{f69ab28} vs.\ \texttt{1dc8f59}/reproduced; $^\ast$medians across cohort/instances; checking timed separately).}
+\caption{Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast$medians across cohort/instances; certificate checking timed separately).}
 \label{tab:performance}
-\setlength{\tabcolsep}{2.0pt}
-\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 \textbf{Cohort / Algorithm} & \textbf{States$^\ast$} & \textbf{Time$^\ast$ (ms)} & \textbf{Speedup$^\ast$} & \textbf{KiB$^\ast$} \\
@@ -16,8 +16,8 @@ SAFE\_120: Basic / Hybrid & 1 & 1.28 / 1.37 & 925 / 859$\times$ & 6.2 / 7.2 \\
 UNSAFE\_80: Exact / Hybrid & 17 / 25 & 6.39 / 17.22 & 1.00 / 0.38$\times$ & 10.4 / 16.5 \\
 UNSAFE\_80: Basic / Joint & 17 & 7.48 / 7.88 & 0.77 / 0.75$\times$ & 10.5 / 10.3 \\
 \midrule
-Class H (\texttt{1dc8f59}): Basic (gen) & 3,410 & 1,422.120 & --- & --- \\
-Class H (\texttt{1dc8f59}): Joint (gen / chk) & 1 & 0.457 / 0.201 & --- & --- \\
+Class H (Revised~v2): Basic (gen) & 3,410 & 1,422.120 & --- & --- \\
+Class H (Revised~v2): Joint (gen / chk) & 1 & 0.457 / 0.201 & --- & --- \\
 Class H (Reprod.): Basic (gen) & 3,410 & 308.292 & --- & --- \\
 Class H (Reprod.): Joint (gen / chk) & 1 & 0.332 / 0.061 & --- & --- \\
 \bottomrule

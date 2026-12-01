@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Median Performance and Class H Precision (\texttt{f69ab28} historical campaign vs.\ \texttt{1dc8f59} final/reproduced; medians across cohort/instances; certificate checking timed separately).}
+\label{tab:performance}
+\setlength{\tabcolsep}{8pt}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Cohort / Algorithm} & \textbf{Median States} & \textbf{Median Time (ms)} & \textbf{Median Speedup} & \textbf{Median Heap (KiB)} \\
+\midrule
+SAFE\_120: TG-EXACT & 729 & 1,195.80 & 1.00$\times$ & 878.3 \\
+SAFE\_120: TG-POR / TG-IPOR & 200 & 171.3 / 165.2 & 6.92 / 7.14$\times$ & 174 / 173 \\
+SAFE\_120: TG-ENV-BASIC / TG-HYBRID & 1 & 1.28 / 1.37 & 925 / 859$\times$ & 6.2 / 7.2 \\
+\textbf{SAFE\_120: TG-ENV-JOINT} & \textbf{1} & \textbf{1.23} & \textbf{986.40$\times$} & \textbf{6.2} \\
+\midrule
+UNSAFE\_80: Exact / Hybrid & 17 / 25 & 6.39 / 17.22 & 1.00 / 0.38$\times$ & 10.4 / 16.5 \\
+UNSAFE\_80: Basic / Joint & 17 & 7.48 / 7.88 & 0.77 / 0.75$\times$ & 10.5 / 10.3 \\
+\midrule
+Class H (\texttt{1dc8f59}): Basic (search+gen) & 3,410 & 1,422.120 & --- & --- \\
+Class H (\texttt{1dc8f59}): Joint (gen / check) & 1 & 0.457 / 0.201 & --- & --- \\
+Class H (Reprod.): Basic (search+gen) & 3,410 & 308.292 & --- & --- \\
+Class H (Reprod.): Joint (gen / check) & 1 & 0.332 / 0.061 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}

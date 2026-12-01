@@ -1,0 +1,18 @@
+\section{Experimental Evaluation}
+\label{sec:eval}
+
+We separate the \emph{historical campaign} (\texttt{f69ab28}, 9,390 CPU runs, 15.4\,GB RAM host, Python 3.14.7, frozen config SHA-256 \texttt{4790a0cd...}) from the \emph{final release} (\texttt{1dc8f59}), which fixed audit defects and separated certificate checking without rerunning historical jobs. Workloads are template-generated TCP instances rather than 1,000 independent designs.
+
+We evaluate \texttt{TG-EXACT}, \texttt{TG-POR}, \texttt{TG-IPOR}, \texttt{TG-ENV-BASIC}, \texttt{TG-ENV-JOINT}, and \texttt{TG-HYBRID} under fail-closed resource limits (\textsc{Unknown} on budget exhaustion; $E_7$: 5,000 states, 3\,s). We report discovered states ($\mathrm{Vis}$), search+certificate-generation time (ms), separate certificate-checking time (ms), peak traced heap via \texttt{tracemalloc} (KiB, $/1{,}024$, not RSS), and \emph{median paired speedup} (median across scenarios of each scenario's exact-verifier median runtime divided by its optimized-verifier median runtime).
+
+\textbf{Statistical Protocol.} In $E_2/E_3$ (120 safe, 80 unsafe; 1,920 runs), 30 scenarios had 5 runs/algorithm and 170 had 1. Reported bootstrap 95\% confidence intervals apply strictly to this template-generated corpus rather than to arbitrary cluster workloads. Our experimental cohorts are:
+\begin{itemize}
+    \item \textbf{$E_0$ (Oracle Validation):} 1,000 exact-vs-oracle checks, 28,224 domain-containment checks, and 2,801 Boolean envelope checks.
+    \item \textbf{$E_1$ (Detection Sensitivity):} 70 scenarios (S01--S70) comparing $M_0$, $M_1$, and $M_2$.
+    \item \textbf{$E_2 / E_3$ (Performance):} 120 safe (\texttt{SAFE\_120}) and 80 early-unsafe (\texttt{UNSAFE\_80}) scenarios.
+    \item \textbf{$E_5$ (Cluster Pilot):} Kind v0.27.0 / Kubernetes v1.32.2 / Cilium v1.17.0 with 24 static probes and 10 natural rollout trials.
+    \item \textbf{$E_7$ \& $E_8$ (Stress \& Equivalence):} 10 bounded stress scenarios ($E_7$) and 6,000 equivalence/replay runs ($E_8$).
+    \item \textbf{Class H (\texttt{1dc8f59}):} 20 targeted three-operation instances with separate \texttt{CertificateChecker} validation.
+\end{itemize}
+
+\input{tables/table2_performance.tex}

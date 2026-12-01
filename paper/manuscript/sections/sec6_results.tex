@@ -1,18 +1,32 @@
 \section{Results and Discussion}
 \label{sec:results}
 
-\paragraph{Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$).}
-Historical runs (\texttt{f69ab28}) recorded 1,000/1,000 oracle matches ($E_0$), 28,224 containment checks, 2,801 Boolean checks (26 strict Joint gains), and 6,000 $E_8$ runs (5,000 optimized-vs-exact, 0 disagreements, 3,204 replays). In $E_1$ (S01--S70), $M_0$ flagged 23 unsafe and $M_1$ 34, vs.\ 59 for $M_2$ (36 $M_0$-safe; 25 $M_1$-safe). At \texttt{1dc8f59}, 89/89 tests pass (83/83 independent). In Kind v0.27.0/K8s v1.32.2/Cilium v1.17.0 ($E_5$), 24/24 probes matched; 10 trials logged 3,379 forbidden attempts (28.1\,Hz denied-flow sampling, $\approx 35.6$\,ms; no observed successful forbidden connections) and 5,668 required attempts (all matched receipts), without excluding transients or proving $M_4$.
+\subsection{Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$)}
+Historical runs (Baseline~v1) recorded 1,000/1,000 oracle matches ($E_0$), 28,224/28,224 containment checks (0 violations), 2,801/2,801 Boolean checks (26 strict Joint gains), and 6,000 $E_8$ runs (5,000 optimized-vs-exact, 0 disagreements, 3,204 replays). In $E_1$ (S01--S70), $M_0$ flagged 23 unsafe and $M_1$ 34, whereas $M_2$ found 59 (36 $M_0$-safe/$M_2$-unsafe; 25 $M_1$-safe/$M_2$-unsafe). At Revised~v2, 89/89 local tests pass (83/83 independent).
 
-\paragraph{Targeted Class H Precision (\texttt{1dc8f59} \& Independent).}
-On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP visits 3,410 states (1,610 certificates; 1,422.120\,ms local, 308.292\,ms independent). Joint ICEP visits \textbf{1 state} (\textbf{99.9707\%}) and \textbf{1 certificate} (medians: 0.457\,ms gen, 0.201\,ms check; 20/20 valid); independent: 1 state, 0.332\,ms gen, 0.061\,ms check (20/20 valid).
+In Kind v0.27.0 / Kubernetes v1.32.2 / Cilium v1.17.0 ($E_5$), 24/24 static probes matched. Across 10 natural rollout trials, 3,379 forbidden-flow attempts were logged at 28.1\,Hz denied-flow sampling ($\approx 35.6$\,ms mean interval) with no observed successful forbidden connections, and all 5,668 required-flow attempts had matching server receipts. Because probe sampling occurs at finite rate, these trials provide empirical correspondence for static and steady-state behavior but cannot exclude sub-35.6\,ms transient windows or prove an $M_4$ barrier.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.42\linewidth]{figures/fig3_eval_performance.pdf}
-\caption{(a) $E_2/E_3$ speedup (\texttt{f69ab28}). (b) Class~H generation vs.\ checking (\texttt{1dc8f59}).}
+\includegraphics[width=\linewidth]{figures/fig3_eval_performance.pdf}
+\caption{(a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search+certificate generation and separate checking (Revised~v2).}
 \label{fig:eval_perf}
 \end{figure}
 
-\paragraph{Historical Performance, Slowdowns, and Threats.}
-On SAFE\_120 (\texttt{f69ab28}), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB (986.40$\times$ speedup; 95\% CI $[945.04\times, 1016.64\times]$); in $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown}. On UNSAFE\_80, Joint ICEP yields \textbf{0.75$\times$ median paired speedup, indicating a slowdown} (7.88 vs.\ 6.39\,ms; counterexamples in 17 states). \texttt{TG-IPOR} hit 7.14$\times$ SAFE\_120 (0.61$\times$ UNSAFE\_80); \texttt{BMRUP} matched 109 historical planning instances (83 feasible, 26 infeasible). Threats: fixed inventories, TCP-only, abstract $M_2$, templates, \texttt{f69ab28}, bounded baselines, partial CNI, experimental \texttt{BMRUP}.
+\subsection{Targeted Class H Precision (Revised~v2 \& Independent)}
+On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP visits 3,410 states and emits 1,610 certificates (1,422.120\,ms local; 308.292\,ms independent). Joint ICEP visits \textbf{1 state} (\textbf{99.9707\%} reduction) and emits \textbf{1 certificate}, with separate medians of 0.457\,ms search+generation and 0.201\,ms checking (20/20 valid). Independent reproduction confirmed 1 state, 0.332\,ms search+generation, 0.061\,ms checking, and 20/20 valid certificates.
+
+\subsection{Historical Performance, Slowdowns, and Complementary Methods}
+On SAFE\_120 (Baseline~v1), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB (986.40$\times$ speedup; corpus 95\% CI $[945.04\times, 1016.64\times]$); in $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown}. On UNSAFE\_80, Joint ICEP yields \textbf{0.75$\times$ median paired speedup, indicating a slowdown} (7.88 vs.\ 6.39\,ms; counterexamples within 17 states), because envelope construction adds overhead when violations occur early.
+
+Among complementary methods, \texttt{TG-IPOR} reached 7.14$\times$ on SAFE\_120 (0.61$\times$ on UNSAFE\_80) by commuting independent endpoint commits, while \texttt{TG-HYBRID} achieved 859$\times$ on SAFE\_120 (0.38$\times$ on UNSAFE\_80). Experimental \texttt{BMRUP} matched 109 historical planning instances (83 feasible, 26 infeasible) under $M_4$ without claiming unrestricted optimality or completion certificates.
+
+\subsection{Reproducibility and Artifact Availability}
+All historical measurements (Baseline~v1) and final corrective release artifacts (Revised~v2) are preserved in self-contained release archives with SHA-256 checksums. Independent verification confirmed 83/83 applicable CPU-only automated tests passing (5.40\,s), 20/20 reproduced three-operation Class~H instances, and 20/20 validated Joint ICEP certificates via \texttt{CertificateChecker}.
+
+\subsection{Threats to Validity}
+\begin{itemize}
+    \item \textbf{Construct Validity:} We model fixed inventories and Layer~4 TCP semantics (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, and pod churn).
+    \item \textbf{Internal Validity:} Historical runs (Baseline~v1) reflect the campaign model rather than Revised~v2; \texttt{TG-EXACT} and baselines run under bounded budgets.
+    \item \textbf{External Validity:} Workloads are template-generated rather than 1,000 independent cluster designs; $M_2$ is an abstract model, finite-rate CNI sampling gives partial correspondence, and \texttt{BMRUP} remains experimental.
+\end{itemize}

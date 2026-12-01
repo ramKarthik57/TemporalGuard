@@ -1,0 +1,8 @@
+\section{Related Work}
+\label{sec:related}
+
+Static and incremental cluster-policy verifiers have achieved strong scalability for converged snapshots. Kano~\cite{li2020kano,li2022kano} uses bit matrices and prefiltration for fast incremental policy verification and remediation; Verikube~\cite{kang2022verikube} encodes container policies into SMT for reachability checking; and NPV~\cite{dong2024npv} accelerates verification using compact graph and BDD representations. While highly effective for cluster-wide snapshots and single-step edits, these tools do not explore arbitrary per-endpoint asynchronous interleavings during multi-operation rollouts.
+
+In software-defined networking (SDN), consistent update frameworks~\cite{reitblatt2012abstractions,foerster2018survey} and synthesis tools~\cite{mcclurg2015efficient,larsen2023allsynth} verify or synthesize invariant-preserving switch-update schedules. Those techniques typically assume monotonic or per-packet-consistent forwarding updates, whereas Kubernetes \texttt{NetworkPolicy} isolation is non-monotonic: adding a selecting policy can restrict traffic, whereas deleting a selecting policy can open traffic to all sources.
+
+TemporalGuard bridges this gap by adapting abstract interpretation~\cite{cousot1977abstract} to conservative future-version domains over per-endpoint views. Unlike decoupled abstract domains, Joint ICEP correlates per-policy selection and permission at the version level, eliminating false negatives on multi-version rollouts. We also complement envelope pruning with dynamic partial-order reduction~\cite{peled1993all,flanagan2005dynamic} (\texttt{TG-IPOR}) to commute independent endpoint commits.

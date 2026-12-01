@@ -1,0 +1,19 @@
+\section{Problem Formulation}
+\label{sec:problem}
+
+We consider fixed pod and namespace inventories $(P, N)$, policy identities $K$, and finite policy versions $V_k \cup \{\bot\}$ where $\bot$ denotes policy absence~\cite{k8s2025netpol}. Each version $v \in V_k$ specifies directional pod selectors and additive Layer~4 TCP allow rules (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, and pod churn), satisfying $\mathrm{Permit}_k(v) \Rightarrow \mathrm{Select}_k(v)$ for each direction $d \in \{\mathrm{egress}, \mathrm{ingress}\}$.
+
+Over a configuration $C$, let $\mathrm{Select}_{d}(C, p) = \bigvee_{k \in K} \mathrm{Select}_{d}(C[k], p)$ and $\mathrm{Permit}_{d}(C, f) = \bigvee_{k \in K} \mathrm{Rule}_{d}(C[k], f)$. Directional permission is
+\begin{equation}
+\mathrm{DirAllowed}_{d}(C, f) = \neg\mathrm{Select}_{d}(C, p_d) \lor \mathrm{Permit}_{d}(C, f),
+\end{equation}
+where $p_{\mathrm{eg}} = p_{\mathrm{src}}$ and $p_{\mathrm{in}} = p_{\mathrm{dst}}$. A fresh TCP flow $f = (p_{\mathrm{src}}, p_{\mathrm{dst}}, \mathrm{port})$ is allowed iff
+\begin{equation}
+\mathrm{Allowed}(s, f) = \mathrm{DirAllowed}_{\mathrm{eg}}(S_{\mathrm{src}}, f) \land \mathrm{DirAllowed}_{\mathrm{in}}(S_{\mathrm{dst}}, f).
+\end{equation}
+
+An instance specifies initial configuration $C_0$, operations $O=\{o_1,\dots,o_m\}$ (\texttt{CREATE}, \texttt{REPLACE}, \texttt{DELETE}) with dependency relation $\mathrm{depends\_on}$ and preconditions (\texttt{CREATE} requires $\bot$; \texttt{REPLACE}/\texttt{DELETE} require non-$\bot$), and invariants $I=(\mathcal{F}_{\mathrm{req}}, \mathcal{F}_{\mathrm{forb}})$ requiring every $f\in\mathcal{F}_{\mathrm{req}}$ to be allowed and every $g\in\mathcal{F}_{\mathrm{forb}}$ to be denied.
+
+\subsection{Asynchronous Endpoint-View Semantics ($M_2$)}
+Canonical state $s = (\mathrm{completed\_ops}, \mathrm{desired\_versions}, \mathrm{endpoint\_views}, \mathrm{pending\_events}, \mathrm{sync\_stage})$ tracks exactly-once operation submissions, desired policy versions, per-endpoint views, and queued commit events. Under $M_2$, submitting an enabled operation $o \in O$ updates $\mathrm{desired\_versions}$ and enqueues per-endpoint commit events into $\mathrm{pending\_events}$. Each endpoint $e$ and policy $k$ commits queued events in submission-order FIFO. Safety requires $I(s)$ to hold across every reachable state $s \in \mathrm{Reach}_{M_2}(s_0)$, which is strictly stronger than final-state completion. \subsection{Scope and Applicability}
+Our model targets fixed-inventory Layer~4 TCP \texttt{NetworkPolicy} rollouts with additive allow rules. Features outside this scope—including \texttt{ipBlock} CIDR rules, named ports, \texttt{endPort} ranges, UDP/SCTP traffic, and dynamic pod churn—are excluded. Within this scope, $M_2$ captures asynchronous per-endpoint skew without assuming a global barrier across CNI agents.

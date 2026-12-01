@@ -1,0 +1,43 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\title{Temporal Invariant-Guided Verification of Transient Network Policy Violations in Kubernetes}
+
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{Anonymous Institution(s)\\
+anonymous@example.edu}}
+
+\maketitle
+
+\begin{abstract}
+\texttt{NetworkPolicy} updates in Kubernetes propagate asynchronously across per-endpoint views, creating intermediate states where required traffic may be blocked or forbidden traffic exposed even when initial and target snapshots are safe. Existing cluster-policy verifiers focus on converged or incremental snapshot reachability rather than per-endpoint asynchronous interleavings, while exact exploration suffers from combinatorial explosion. We formalize an asynchronous endpoint-view model ($M_2$) for Layer~4 TCP \texttt{NetworkPolicy} rollouts and introduce \emph{Joint ICEP} (Invariant-Guided Connectivity Envelope Pruning), which builds conservative future-version domains and correlates per-policy selection and permission via $\mathrm{Block}_k = \mathrm{Select}_k \land \neg\mathrm{Permit}_k$ and $\mathrm{JointLower} = \mathrm{MustPermit} \lor \neg\mathrm{MayBlock}$ to prune safe sub-trees with checkable certificates. Across 20 targeted three-operation Class~H instances, Joint ICEP reduces discovered states from 3,410 to 1 (99.9707\%, independently reproduced) with 20/20 validated certificates. Within our fixed-inventory TCP model, historical evaluation (9,390 CPU runs) also yields a 986.40$\times$ median paired speedup on safe workloads and a 0.75$\times$ median paired speedup, indicating a slowdown, on early-unsafe workloads.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Kubernetes, NetworkPolicy, Asynchronous Verification, Safe-Region Pruning
+\end{IEEEkeywords}
+
+\input{sections/sec1_introduction.tex}
+\input{sections/sec2_related_work.tex}
+\input{sections/sec3_problem_formulation.tex}
+\input{sections/sec4_methodology.tex}
+\input{sections/sec5_evaluation.tex}
+\input{sections/sec6_results.tex}
+\input{sections/sec7_conclusion.tex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -19,17 +19,17 @@ OUT_DIR = Path(__file__).resolve().parent
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.size": 7.8,
-    "axes.titlesize": 8.2,
-    "axes.labelsize": 7.8,
-    "xtick.labelsize": 7.0,
-    "ytick.labelsize": 7.0,
-    "legend.fontsize": 6.8,
+    "font.size": 8.5,
+    "axes.titlesize": 9.0,
+    "axes.labelsize": 8.5,
+    "xtick.labelsize": 7.8,
+    "ytick.labelsize": 7.8,
+    "legend.fontsize": 7.6,
     "pdf.fonttype": 42,
 })
 
 
-def draw_box(ax, x, y, w, h, text, fc="#F4F6F9", ec="#2C3E50", lw=0.9, fontsize=6.9, fontweight="normal"):
+def draw_box(ax, x, y, w, h, text, fc="#F4F6F9", ec="#2C3E50", lw=1.0, fontsize=7.6, fontweight="normal"):
     box = FancyBboxPatch(
         (x, y), w, h,
         boxstyle="round,pad=0.02,rounding_size=0.04",
@@ -40,44 +40,44 @@ def draw_box(ax, x, y, w, h, text, fc="#F4F6F9", ec="#2C3E50", lw=0.9, fontsize=
             fontsize=fontsize, fontweight=fontweight, color="#111111")
 
 
-def draw_arrow(ax, x1, y1, x2, y2, label="", color="#2C3E50", dy=0.06, fontsize=6.4):
+def draw_arrow(ax, x1, y1, x2, y2, label="", color="#2C3E50", dy=0.06, fontsize=7.2):
     arr = FancyArrowPatch(
         (x1, y1), (x2, y2),
-        arrowstyle="-|>,head_length=3.8,head_width=2.3",
-        color=color, linewidth=0.9,
+        arrowstyle="-|>,head_length=4.2,head_width=2.6",
+        color=color, linewidth=1.0,
     )
     ax.add_patch(arr)
     if label:
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2 + dy
         ax.text(mx, my, label, ha="center", va="center", fontsize=fontsize, color=color,
-                bbox=dict(boxstyle="square,pad=0.05", facecolor="white", edgecolor="none", alpha=0.85))
+                bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
 
 def make_fig1():
-    fig, ax = plt.subplots(figsize=(4.8, 1.05))
+    fig, ax = plt.subplots(figsize=(4.8, 1.55))
     ax.set_xlim(0, 10)
-    ax.set_ylim(0, 3.25)
+    ax.set_ylim(0, 3.60)
     ax.axis("off")
 
-    draw_box(ax, 0.08, 1.05, 2.30, 1.20,
+    draw_box(ax, 0.05, 1.15, 2.35, 1.30,
              "Initial $C_0$ (SAFE)\npol-a isolates db\nfrontend->db:5432 denied",
-             fc="#E8F4FD", ec="#1F618D", fontweight="bold", fontsize=6.6)
+             fc="#E8F4FD", ec="#1F618D", fontweight="bold", fontsize=7.3)
 
-    draw_box(ax, 3.55, 2.22, 2.85, 0.95,
+    draw_box(ax, 3.50, 2.40, 2.95, 1.02,
              "Atomic $M_0$ Check\nSees only $\\{C_0, C^\\star\\}$\nMisses intermediate skew",
-             fc="#F9EBEA", ec="#922B21", fontsize=6.5)
-    draw_arrow(ax, 2.40, 1.95, 3.52, 2.65, "Atomic jump", color="#922B21", dy=0.22, fontsize=6.2)
+             fc="#F9EBEA", ec="#922B21", fontsize=7.2)
+    draw_arrow(ax, 2.42, 2.08, 3.47, 2.85, "Atomic jump", color="#922B21", dy=0.26, fontsize=7.0)
 
-    draw_box(ax, 3.15, 0.12, 3.65, 1.32,
+    draw_box(ax, 3.10, 0.12, 3.75, 1.45,
              "Modeled $M_2$ State (UNSAFE)\nDELETE(pol-a) commits on db\nbefore CREATE(pol-b) commits\nSEC-001: frontend->db:5432 allowed",
-             fc="#FDEDEC", ec="#C0392B", lw=1.2, fontsize=6.4)
-    draw_arrow(ax, 2.40, 1.32, 3.12, 0.78, "Async commit", color="#C0392B", dy=-0.26, fontsize=6.2)
+             fc="#FDEDEC", ec="#C0392B", lw=1.3, fontsize=7.1)
+    draw_arrow(ax, 2.42, 1.42, 3.07, 0.85, "Async commit", color="#C0392B", dy=-0.28, fontsize=7.0)
 
-    draw_box(ax, 7.62, 1.05, 2.30, 1.20,
+    draw_box(ax, 7.60, 1.15, 2.35, 1.30,
              "Target $C^\\star$ (SAFE)\npol-b isolates db\nfrontend->db:5432 denied",
-             fc="#EAFAF1", ec="#1E8449", fontweight="bold", fontsize=6.6)
-    draw_arrow(ax, 6.43, 2.65, 7.60, 1.95, "", color="#922B21")
-    draw_arrow(ax, 6.83, 0.78, 7.60, 1.32, "pol-b commits", color="#1E8449", dy=-0.26, fontsize=6.2)
+             fc="#EAFAF1", ec="#1E8449", fontweight="bold", fontsize=7.3)
+    draw_arrow(ax, 6.48, 2.85, 7.57, 2.08, "", color="#922B21")
+    draw_arrow(ax, 6.88, 0.85, 7.57, 1.42, "pol-b commits", color="#1E8449", dy=-0.28, fontsize=7.0)
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig1_async_transition.pdf", bbox_inches="tight")
@@ -85,34 +85,34 @@ def make_fig1():
 
 
 def make_fig2():
-    fig, ax = plt.subplots(figsize=(4.8, 0.98))
+    fig, ax = plt.subplots(figsize=(4.8, 1.45))
     ax.set_xlim(0, 10)
-    ax.set_ylim(0, 3.10)
+    ax.set_ylim(0, 3.40)
     ax.axis("off")
 
-    draw_box(ax, 0.08, 0.78, 2.55, 1.58,
+    draw_box(ax, 0.05, 0.85, 2.60, 1.70,
              "Future Domain $D_{e,k}$\n$v_0$: $\\mathrm{Sel}=0, \\mathrm{Perm}=0$\n$v_1$: $\\mathrm{Sel}=1, \\mathrm{Perm}=1$\n$\\mathrm{Block}_k(v)=0$ for all $v$",
-             fc="#F4F6F9", ec="#2C3E50", fontsize=6.6)
+             fc="#F4F6F9", ec="#2C3E50", fontsize=7.3)
 
-    draw_box(ax, 3.22, 1.78, 3.40, 1.18,
+    draw_box(ax, 3.20, 1.92, 3.45, 1.28,
              "Basic ICEP (Decoupled)\n$\\mathrm{MaySelect}=1,\\; \\mathrm{MustPermit}=0$\n$\\mathrm{BasicLower}=\\neg 1 \\vee 0 = \\mathbf{False}$",
-             fc="#FDEDEC", ec="#C0392B", fontsize=6.5)
-    draw_arrow(ax, 2.66, 1.85, 3.19, 2.32, "", color="#C0392B")
+             fc="#FDEDEC", ec="#C0392B", fontsize=7.2)
+    draw_arrow(ax, 2.68, 2.00, 3.17, 2.50, "", color="#C0392B")
 
-    draw_box(ax, 7.28, 1.78, 2.64, 1.18,
-             "Class H Basic\n3,410 disc. states\n1,610 certificates (1,422.1 ms)",
-             fc="#F9EBEA", ec="#922B21", fontsize=6.3)
-    draw_arrow(ax, 6.65, 2.36, 7.25, 2.36, "No prune", color="#922B21", dy=0.22, fontsize=6.2)
+    draw_box(ax, 7.25, 1.92, 2.70, 1.28,
+             "Class H Basic\n3,410 disc. states\n1,610 certs (1,422.1 ms)",
+             fc="#F9EBEA", ec="#922B21", fontsize=7.1)
+    draw_arrow(ax, 6.68, 2.56, 7.22, 2.56, "No prune", color="#922B21", dy=0.25, fontsize=7.0)
 
-    draw_box(ax, 3.22, 0.16, 3.40, 1.22,
+    draw_box(ax, 3.20, 0.16, 3.45, 1.32,
              "Joint ICEP (Per-Version Block)\n$\\mathrm{MayBlock}=0$ across $D_{e,k}$\n$\\mathrm{JointLower}=\\mathrm{MustPermit}\\vee\\neg 0=\\mathbf{True}$",
-             fc="#EAFAF1", ec="#1E8449", lw=1.2, fontsize=6.4)
-    draw_arrow(ax, 2.66, 1.25, 3.19, 0.78, "", color="#1E8449")
+             fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=7.1)
+    draw_arrow(ax, 2.68, 1.35, 3.17, 0.82, "", color="#1E8449")
 
-    draw_box(ax, 7.28, 0.16, 2.64, 1.22,
-             "Class H Joint\n1 disc. state, 1 certificate\n0.457 ms (+0.201 chk)",
-             fc="#E8F8F5", ec="#117864", lw=1.2, fontsize=6.4)
-    draw_arrow(ax, 6.65, 0.78, 7.25, 0.78, "Pruned", color="#117864", dy=0.22, fontsize=6.2)
+    draw_box(ax, 7.25, 0.16, 2.70, 1.32,
+             "Class H Joint\n1 disc. state, 1 cert.\n0.457 ms (+0.201 chk)",
+             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=7.1)
+    draw_arrow(ax, 6.68, 0.82, 7.22, 0.82, "Pruned", color="#117864", dy=0.25, fontsize=7.0)
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig2_basic_vs_joint_icep.pdf", bbox_inches="tight")
@@ -128,7 +128,7 @@ def make_fig3():
     safe = stats["e2_e3_paired_statistics"]["SAFE_120"]
     unsafe = stats["e2_e3_paired_statistics"]["UNSAFE_80"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(4.8, 1.18))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(4.8, 1.75))
 
     algs = ["TG-ENV-JOINT", "TG-ENV-BASIC", "TG-HYBRID", "TG-IPOR", "TG-POR"]
     labels = ["Joint", "Basic", "Hybrid", "IPOR", "POR"]
@@ -145,7 +145,7 @@ def make_fig3():
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels)
     ax1.set_ylabel("Median Paired Speedup")
-    ax1.set_title("(a) Historical E2/E3 (f69ab28)")
+    ax1.set_title("(a) Historical E2/E3 (Baseline v1)")
     ax1.legend(loc="upper right", frameon=True, handlelength=1.0)
     for b, val in zip(bars1, safe_spd):
         ax1.text(b.get_x() + b.get_width() / 2, val * 1.15,
