@@ -2,42 +2,37 @@
 \label{sec:methodology}
 
 \subsection{Future-Version Domains and Directional Envelopes}
-At state $s$, \emph{Joint ICEP} builds conservative future-version domains $D(s,e,k) = \{\text{views}_s[e][k]\} \cup \text{pending}_s[e][k] \cup \{\mathrm{ver}(o,k)\mid o\in\text{unsubmitted}(s)\}$. Because $M_2$ mutates $\text{views}[e][k]$ only via queued pending events or unsubmitted operations, every $t\in\mathrm{Reach}(s)$ satisfies $\text{views}_t[e][k]\in D(s,e,k)$ (\emph{Domain Containment}).
+At state $s$, \emph{Joint ICEP} builds $D_{e,k} = D(s,e,k) \subseteq V_k \cup \{\bot\}$ from: (1)~$\mathrm{views}_s[e][k]$, (2)~$\mathrm{pending\_events}_s$ for $(e,k)$, and (3)~target versions (or $\bot$ for \texttt{DELETE}) of remaining applicable operations for $k$. Since $M_2$ mutates $\mathrm{endpoint\_views}[e][k]$ only via queued or remaining-operation events, every $t \in \mathrm{Reach}_{M_2}(s)$ satisfies $\mathrm{views}_t[e][k] \in D(s,e,k)$ (\emph{Domain Containment}).
 
-Over $v\in D_{e,k}=D(s,e,k)$ for direction $d$ and flow $f$, define $\mathrm{MaySelect}_d(D)=\bigvee_k \exists v:\mathrm{Select}_k(v)$, $\mathrm{MustSelect}_d(D)=\bigvee_k \forall v:\mathrm{Select}_k(v)$, $\mathrm{MayPermit}_d(D)=\bigvee_k \exists v:\mathrm{Permit}_k(v)$, and $\mathrm{MustPermit}_d(D)=\bigvee_k \forall v:\mathrm{Permit}_k(v)$. \emph{Basic ICEP} uses $\mathrm{BasicLower}_d(D)=\neg\mathrm{MaySelect}_d(D)\lor\mathrm{MustPermit}_d(D)$, which fails when $k$ transitions between unselected ($\mathrm{Select}=0,\mathrm{Permit}=0$) and isolating-permitting ($\mathrm{Select}=1,\mathrm{Permit}=1$): $\mathrm{MaySelect}=1$ and $\mathrm{MustPermit}=0$, forcing $\mathrm{BasicLower}=0$ even though $k$ never blocks $f$ (Fig.~\ref{fig:basic_vs_joint}).
-
-\emph{Joint ICEP} correlates selection and permission per policy version via $\mathrm{Block}_k(v)=\mathrm{Select}_k(v)\land\neg\mathrm{Permit}_k(v)$ and $\mathrm{MayBlock}_d(D)=\bigvee_k\exists v\in D_{e,k}:\mathrm{Block}_k(v)$:
+Over nonempty $D_{e,k}$ for direction $d$ and flow $f$, let $\mathrm{MaySelect}_d(D) = \bigvee_k \exists v\in D_{e,k}: \mathrm{Select}_k(v)$, $\mathrm{MustSelect}_d(D) = \bigvee_k \forall v\in D_{e,k}: \mathrm{Select}_k(v)$, $\mathrm{MayPermit}_d(D) = \bigvee_k \exists v\in D_{e,k}: \mathrm{Permit}_k(v)$, and $\mathrm{MustPermit}_d(D) = \bigvee_k \forall v\in D_{e,k}: \mathrm{Permit}_k(v)$. \emph{Basic ICEP} uses $\mathrm{BasicLower}_d(D) = \neg\mathrm{MaySelect}_d(D) \lor \mathrm{MustPermit}_d(D)$ (Fig.~\ref{fig:basic_vs_joint}). \emph{Joint ICEP} defines $\mathrm{Block}_k(v) = \mathrm{Select}_k(v) \land \neg\mathrm{Permit}_k(v)$ and $\mathrm{MayBlock}_d(D) = \bigvee_k \exists v\in D_{e,k}: \mathrm{Block}_k(v)$:
 \begin{align}
 \mathrm{JointLower}_d(D) &= \mathrm{MustPermit}_d(D) \lor \neg\mathrm{MayBlock}_d(D), \\
 \mathrm{Upper}_d(D) &= \neg\mathrm{MustSelect}_d(D) \lor \mathrm{MayPermit}_d(D).
 \end{align}
 
-\begin{theorem}[Joint Bound Exactness over Product Domains]
+\begin{theorem}[Product-Domain Exactness and Precision Dominance]
 \label{thm:joint_exact}
-Over any nonempty independent product domain $D = \prod_{k\in K} D_{e,k}$: (1)~$\mathrm{JointLower}_d(D) \Leftrightarrow \forall \pi\in D,\, \mathrm{DirAllowed}_d(\pi, f)$; (2)~$\mathrm{Upper}_d(D) \Leftrightarrow \exists \pi\in D,\, \mathrm{DirAllowed}_d(\pi, f)$.
+For any nonempty independent product domain $D = \prod_{k\in K} D_{e,k}$:\\
+(1)~$\mathrm{JointLower}_d(D) \Leftrightarrow \forall \pi\in D,\, \mathrm{DirAllowed}_d(\pi, f)$;
+(2)~$\mathrm{Upper}_d(D) \Leftrightarrow \exists \pi\in D,\, \mathrm{DirAllowed}_d(\pi, f)$; and
+(3)~$\mathrm{BasicLower}_d(D) \Rightarrow \mathrm{JointLower}_d(D)$.
 \end{theorem}
 \begin{proof}
-(1)~$(\Rightarrow)$ Under $\mathrm{MustPermit}_d(D)$, some $k^\star$ permits on $D_{e,k^\star}$; under $\neg\mathrm{MayBlock}_d(D)$, $\mathrm{Select}_k(v)\Rightarrow\mathrm{Permit}_k(v)$ on $D_{e,k}$, so $\mathrm{DirAllowed}_d(\pi,f)=1$. $(\Leftarrow)$ Under $\neg\mathrm{MustPermit}_d(D)\land\mathrm{MayBlock}_d(D)$, pick $v_{k^\star}$ with $\mathrm{Block}_{k^\star}(v_{k^\star})=1$ and $v_k$ with $\neg\mathrm{Permit}_k(v_k)$ ($k\neq k^\star$); $\pi\in D$ blocks $f$. (2)~$\neg\mathrm{Upper}_d(D)=\mathrm{MustSelect}_d(D)\land\neg\mathrm{MayPermit}_d(D)$ holds iff no $\pi\in D$ permits while some $k$ selects in all $\pi\in D$. \qed
+(1)~$(\Rightarrow)$ $\mathrm{MustPermit}_d(D)$ gives a permitting $k^\star$; $\neg\mathrm{MayBlock}_d(D)$ ensures $\mathrm{Select}_k(v)$ implies $\mathrm{Permit}_k(v)$, so $\mathrm{DirAllowed}_d(\pi,f)=1$. $(\Leftarrow)$ If $\neg\mathrm{MustPermit}_d(D)\land\mathrm{MayBlock}_d(D)$, pick blocking $v_{k^\star}$ and nonpermitting $v_k$ ($k\neq k^\star$); independence gives $\pi\in D$ denying $f$.
+(2)~$(\Rightarrow)$ $\mathrm{MayPermit}_d(D)$ gives permitting $v_{k^\star}$, or $\neg\mathrm{MustSelect}_d(D)$ gives nonselecting $v_k$ for all $k$; independence yields an allowing $\pi\in D$. $(\Leftarrow)$ Otherwise $\mathrm{MustSelect}_d(D)\land\neg\mathrm{MayPermit}_d(D)$ makes all $\pi\in D$ deny $f$.
+(3)~$\mathrm{Block}_k(v)\Rightarrow\mathrm{Select}_k(v)$ yields $\neg\mathrm{MaySelect}_d(D)\Rightarrow\neg\mathrm{MayBlock}_d(D)$. \qed
 \end{proof}
 
-\begin{theorem}[Precision Dominance and Concrete Overapproximation]
-\label{thm:dominance}
-$\mathrm{BasicLower}_d(D)\implies\mathrm{JointLower}_d(D)$. While exact over the independent product $D(s)$, $\mathrm{JointLower}_d$ and $\mathrm{Upper}_d$ remain conservative over concrete reachable states $\mathrm{Reach}(s)\subseteq D(s)$ due to cross-policy correlations in $M_2$.
-\end{theorem}
-\begin{proof}
-$\mathrm{Block}_k(v)\Rightarrow\mathrm{Select}_k(v)$ implies $\neg\mathrm{MaySelect}_d\Rightarrow\neg\mathrm{MayBlock}_d$. By Domain Containment, any $t\in\mathrm{Reach}(s)$ projects into $D(s)$, yielding $\mathrm{JointLower}_{\mathrm{eg}}\land\mathrm{JointLower}_{\mathrm{in}}\Rightarrow\mathrm{Allowed}(t,f)\Rightarrow\mathrm{Upper}_{\mathrm{eg}}\land\mathrm{Upper}_{\mathrm{in}}$. \qed
-\end{proof}
+Though exact over independent $D(s)$, bounds remain conservative over correlated $\mathrm{Reach}_{M_2}(s) \subseteq D(s)$ and do not establish Kubernetes-wide correctness.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.70\linewidth]{figures/fig2_basic_vs_joint_icep.pdf}
-\caption{Basic vs.\ Joint ICEP. Correlating $\mathrm{Block}_k(v)=\mathrm{Select}_k(v)\land\neg\mathrm{Permit}_k(v)$ certifies safety at $s_0$.}
+\includegraphics[width=0.92\linewidth]{figures/fig2_basic_vs_joint_icep.pdf}
+\caption{Basic vs.\ Joint ICEP. Correlating $\mathrm{Block}_k(v)$ certifies safety at $s_0$.}
 \label{fig:basic_vs_joint}
 \end{figure}
 
 \subsection{Safe-Region Pruning, Certificates, and Complementary Methods}
-If $\forall f\in\mathcal{F}_{\mathrm{req}},\, \mathrm{JointLower}_{\mathrm{eg}}\land\mathrm{JointLower}_{\mathrm{in}}$ and $\forall g\in\mathcal{F}_{\mathrm{forb}},\, \neg(\mathrm{Upper}_{\mathrm{eg}}\land\mathrm{Upper}_{\mathrm{in}})$, Theorem~\ref{thm:dominance} guarantees no $t\in\mathrm{Reach}(s)$ violates $I$; Joint ICEP prunes $\mathrm{Reach}(s)$ and emits a certificate checked by \texttt{CertificateChecker} (Algorithm~1). TemporalGuard also includes \texttt{TG-IPOR}, \texttt{TG-HYBRID}, and an experimental fixed-order batch planner (\texttt{BMRUP}) over $M_4$.
-
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\footnotesize\textbf{Algorithm 1 (Joint ICEP):} Given $(s_0, I, B)$, init $Q\leftarrow[s_0], \mathrm{Vis}\leftarrow\{s_0\}, \mathrm{Certs}\leftarrow[]$. While $Q\neq\emptyset$ within $B$: pop $s$; if $\neg I(s)$, return \textsc{Unsafe}($\mathrm{Replay}(s)$); build $D(s,e,k)$; if $\mathrm{SafeEnv}(\mathrm{JointLower},\mathrm{Upper},D,I)$, append $\mathrm{Emit}(s,D)$ to $\mathrm{Certs}$ and continue; else enqueue $\mathrm{Succ}_{M_2}(s)\setminus\mathrm{Vis}$. Return \textsc{Unknown} on budget exhaustion, else (\textsc{Safe}, $\mathrm{Certs}$).%
+If $\mathrm{JointLower}_{\mathrm{eg}}\land\mathrm{JointLower}_{\mathrm{in}}$ on $\mathcal{F}_{\mathrm{req}}$ and $\neg(\mathrm{Upper}_{\mathrm{eg}}\land\mathrm{Upper}_{\mathrm{in}})$ on $\mathcal{F}_{\mathrm{forb}}$, Domain Containment guarantees safety across $\mathrm{Reach}_{M_2}(s)$; Joint ICEP prunes the sub-tree and emits a certificate (Algorithm~1). Separately, \texttt{CertificateChecker} validates certificates against the trusted context by recomputing $D(s,e,k)$ and bounds. TemporalGuard also includes \texttt{TG-IPOR}, \texttt{TG-HYBRID}, and experimental \texttt{BMRUP} ($M_4$).\par\smallskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\footnotesize\textbf{Algorithm 1 (Joint ICEP):} Given $(s_0, I, M_2, B)$: init $\mathrm{Vis}\leftarrow\{s_0\}$, $Q\leftarrow[s_0]$, $\mathrm{Parent}\leftarrow\emptyset$, $\mathcal{C}\leftarrow[]$. If $\neg I(s_0)$, return \textsc{Unsafe}($s_0$). While $Q\neq\emptyset$: if budget $B$ exceeded, return \textsc{Unknown}; pop $s$; build $D(s,e,k)$; if $\mathrm{SafeEnv}(\mathrm{JointLower},\mathrm{Upper},D,I)$, append certificate to $\mathcal{C}$ and \textbf{continue}; else for each $(a, s')\in\mathrm{Succ}_{M_2}(s)\setminus\mathrm{Vis}$: add $s'$ to $\mathrm{Vis}$, set $\mathrm{Parent}[s']\leftarrow(s,a)$; if $\neg I(s')$, return \textsc{Unsafe}($\mathrm{Witness}(\mathrm{Parent}, s')$); else push $s'$ to $Q$. Return (\textsc{Safe}, $\mathcal{C}$).%
 }}

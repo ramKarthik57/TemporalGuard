@@ -1,14 +1,15 @@
-# TemporalGuard — Compilation & Visual Inspection Report
+# Compilation Report — TemporalGuard ICICC 2027 Final 6-Page A4 Revision
 
-- **Compiler:** `pdfTeX 3.141592653-2.6-1.40.28` (TeX Live 2025/Debian via WSL2) + `bibtex`
-- **Class & Style:** `llncs.cls` (v2.25) + `splncs04.bst` (official Springer proceedings template)
-- **Compilation Sequence:** `pdflatex` -> `bibtex` -> `pdflatex` -> `pdflatex` (exit code 0)
-- **Page Count (`pdfinfo`):** **6 pages exact** (`551,732` bytes)
-- **Diagnostics:** Zero undefined citations, zero undefined references, zero `Overfull \hbox` warnings.
-- **Visual Inspection:** All 6 pages rendered at 120 DPI (`pdftoppm`) and inspected:
-  - Page 1: Title, anonymized author block, abstract (~181 words), keywords, Section 1.
-  - Page 2: End of Section 1, Fig. 1 (vector), Section 2, Section 3.
-  - Page 3: Section 4.1, Eqs. (1)–(2), Theorems 1–2 with proofs, Section 4.2.
-  - Page 4: Fig. 2 (vector), Table 1, Algorithm 1 box, Section 5, start of Section 6.
-  - Page 5: Fig. 3 (vector, clean margins above `1422.1 ms` label), Section 6 results & threats to validity, Table 2.
-  - Page 6: Section 7 (Conclusion + AI-Use Disclosure), References 1–11 (cleanly bounded on Page 6).
+- **Toolchain:** WSL2 `pdflatex` (TeX Live 2025/Debian) + `bibtex` (`0.99d`), `pdftoppm`, `pdfinfo`.
+- **Build Sequence:** `pdflatex main.tex` -> `bibtex main` -> `pdflatex main.tex` -> `pdflatex main.tex`.
+- **Results:**
+  - Exit code: `0`
+  - Pages: `6`
+  - Page size: `595.276 x 841.89 pts (A4)`
+  - Overfull `\hbox`: `0`
+  - Undefined citations / references: `0`
+  - Errors: `0`
+- **Visual Verification:** All 6 pages rendered at 120 DPI via `pdftoppm` and inspected via `read_file`; figures, equations, algorithm box, table, and references all render cleanly within margins.
+- **Exported Artifacts:**
+  - `paper/exports/TemporalGuard_ICICC2027_6Page_Final_Review.pdf` (`558,224` bytes, SHA-256 `b88ba4dcf71f7a6758c90e32689bcc03ad129185277d5e0c7b78eeaba042cd2c`)
+  - `paper/exports/TemporalGuard_ICICC2027_LaTeX_Source_Final.zip` (`122,771` bytes, SHA-256 `648fbb60f3ba567a50bb96093792e23c8c81a8735e7e8975112c1184bcbc608c`, includes `main.bbl`)

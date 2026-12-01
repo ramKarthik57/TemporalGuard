@@ -1,21 +1,9 @@
-# TemporalGuard — Final Claim-Evidence Audit
+# Final Claim Audit — TemporalGuard ICICC 2027 Final 6-Page A4 Revision
 
-Every quantitative and theoretical claim in `paper/manuscript/main.tex` (6-page ICICC 2027 review draft) is mapped below to its authoritative source:
-
-| Claim in Manuscript | Value / Statement | Authoritative Source | Status |
-|---|---|---|---|
-| Primary contribution | Joint ICEP ($\mathrm{Block}_k$, $\mathrm{JointLower}$) | `reports/final/research_factsheet.md`, `paper_support/theory/theorems_and_proofs.md` | Verified |
-| Historical campaign runs | 9,390 CPU runs (`f69ab28`, SHA-256 `4790a0cd...`) | `experiments/processed/main/final_statistics.json` | Verified |
-| Semantic oracle ($E_0$) | 1,000/1,000 (+30 edge) | `reports/final/research_factsheet.md` | Verified |
-| Domain containment | 28,224/28,224 checks (196 states) | `reports/final/research_factsheet.md` | Verified |
-| Boolean domain checks | 2,801/2,801 (26 strict Joint gains) | `reports/final/research_factsheet.md` | Verified |
-| Differential verification ($E_8$) | 6,000/6,000 (0 discrepancies, 3,204 replays) | `experiments/processed/main/final_statistics.json` | Verified |
-| Detection ($E_1$, S01--S70) | $M_0$=23, $M_1$=34, $M_2$=59 (36 $M_0$-safe/$M_2$-unsafe; 25 $M_1$-safe/$M_2$-unsafe) | `experiments/processed/main/final_statistics.json` | Verified |
-| Automated test suite (`1dc8f59`) | 89/89 passing (83/83 independent) | `reports/final/research_factsheet.md` | Verified |
-| SAFE\_120 speedup (`f69ab28`) | 729->1 state (99.86%), 878.29->6.24 KiB (`tracemalloc`), 986.40x (95% CI `[945.04x, 1016.64x]`) | `experiments/processed/main/final_statistics.json` | Verified |
-| UNSAFE\_80 negative result (`f69ab28`) | 17 states, 0.75x speedup (7.88 vs 6.39 ms) | `experiments/processed/main/final_statistics.json` | Verified |
-| Scalability ($E_7$) | `TG-EXACT` 9/10 `UNKNOWN` | `experiments/processed/main/final_statistics.json` | Verified |
-| Class H 3-op (`1dc8f59` local) | Basic: 3,410 st., 1,610 certs, 1,422.120 ms; Joint: 1 st., 1 cert, 0.457 ms + 0.201 ms check (20/20 valid) | `reports/final/cert_validated_e11_benchmark.json` | Verified |
-| Class H 3-op (independent) | Basic: 3,410 st., 308.292 ms; Joint: 1 st., 0.332 ms + 0.061 ms check = 0.392 ms (99.9707% red., 20/20) | S12-R2 independent verification | Verified |
-| Lab pilot ($E_5$) | Kind v0.27.0 / K8s v1.32.2 / Cilium v1.17.0; 24/24 static; 10 natural trials: 3,379 forb. (0 leaks), 5,668 req. (all ok) at 28.1 Hz | `experiments/processed/main/final_statistics.json` | Verified |
-| Experimental `BMRUP` ($E_4$) | 109/109 fixed-order $M_4$ plans (83 feasible, 26 infeasible) | `experiments/processed/main/final_statistics.json` | Verified |
+- **Frozen Codebase & Provenance:** Historical campaign (`f69ab28`, config SHA-256 `4790a0cd...`, 9,390 CPU runs, Python 3.14.7, 15.4 GB RAM) is explicitly separated from final release (`1dc8f59`, 89/89 local tests, 83/83 independent tests).
+- **Motivating Example (`S31`):** Grounded in `reports/verification/s31_m2.json` (`prod/pol-a` -> `prod/pol-b`, `SEC-001` `prod/frontend -> prod/database:5432`), explicitly framed as a modeled $M_2$ counterexample, not a Cilium defect.
+- **Theoretical Claims:** Theorem 1 explicitly states the independent product-domain assumption (`D = \prod_k D_{e,k}`) for exactness of `JointLower_d` and `Upper_d` and notes conservatism over correlated `Reach_{M_2}(s)`.
+- **Class H Precision (`1dc8f59` & Independent):** 3,410 -> 1 discovered state (99.9707% reduction, independently reproduced), 20/20 validated certificates; search+certificate generation (`0.457` ms local / `0.332` ms independent) separated from `CertificateChecker` (`0.201` ms local / `0.061` ms independent).
+- **Historical Performance & Slowdowns (`f69ab28`):** SAFE\_120 median speedup `986.40x` (corpus bootstrap 95% CI `[945.04x, 1016.64x]`), peak `tracemalloc` heap `878.29 -> 6.24` KiB (`/1,024`, not RSS); UNSAFE\_80 `0.75x median paired speedup, indicating a slowdown` (`7.88` vs. `6.39` ms).
+- **Kind/Cilium Pilot (`E_5`):** 24/24 static probes matched; 10 trials logged 3,379 forbidden attempts (`no observed successful forbidden connections`) and 5,668 required attempts at `28.1` Hz (`~35.6` ms), explicitly stating finite sampling cannot exclude transients or prove $M_4$.
+- **Experimental `BMRUP`:** Reported as agreeing on 109 plans (83 feasible, 26 infeasible) without claiming unrestricted optimality or completion certificates.

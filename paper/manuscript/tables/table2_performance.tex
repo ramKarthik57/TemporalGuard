@@ -1,23 +1,25 @@
-\begin{table}[b]
+\begin{table}[htbp]
 \centering
-\caption{Verification Performance, Class H Precision, and Negative Results.}
+\caption{Performance and Class H Precision (\texttt{f69ab28} historical vs.\ \texttt{1dc8f59} final/independent; certificate checking timed separately).}
 \label{tab:performance}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llrrrrr@{}}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Benchmark} & \textbf{Algorithm} & \textbf{States} & \textbf{Time (ms)} & \textbf{Speedup} & \textbf{Mem (KiB)} & \textbf{Source} \\
+\textbf{Cohort / Algorithm} & \textbf{States} & \textbf{Time (ms)} & \textbf{Speedup} & \textbf{KiB} \\
 \midrule
-SAFE\_120 ($E_2/E_3$) & TG-EXACT & 729 & 1,195.80 & 1.00$\times$ & 878.29 & Hist.\ \texttt{f69ab28} \\
-SAFE\_120 ($E_2/E_3$) & TG-POR / IPOR & 200 & 171.27 / 165.16 & 6.92$\times$ / 7.14$\times$ & 173.53 / 173.42 & Hist.\ \texttt{f69ab28} \\
-SAFE\_120 ($E_2/E_3$) & TG-ENV-BASIC / HYBRID & 1 & 1.28 / 1.37 & 925.05$\times$ / 859.35$\times$ & 6.24 / 7.15 & Hist.\ \texttt{f69ab28} \\
-SAFE\_120 ($E_2/E_3$) & \textbf{TG-ENV-JOINT} & \textbf{1} & \textbf{1.23} & \textbf{986.40$\times$} & \textbf{6.24} & Hist.\ \texttt{f69ab28} \\
+SAFE\_120: TG-EXACT & 729 & 1,195.80 & 1.00$\times$ & 878.3 \\
+SAFE\_120: TG-POR / IPOR & 200 & 171.3 / 165.2 & 6.92 / 7.14$\times$ & 174 / 173 \\
+SAFE\_120: Basic / Hybrid & 1 & 1.28 / 1.37 & 925 / 859$\times$ & 6.2 / 7.2 \\
+\textbf{SAFE\_120: TG-ENV-JOINT} & \textbf{1} & \textbf{1.23} & \textbf{986.40$\times$} & \textbf{6.2} \\
 \midrule
-UNSAFE\_80 ($E_2/E_3$) & TG-EXACT / HYBRID & 17 / 25 & 6.39 / 17.22 & 1.00$\times$ / 0.38$\times$ & 10.35 / 16.51 & Hist.\ \texttt{f69ab28} \\
-UNSAFE\_80 ($E_2/E_3$) & TG-ENV-BASIC / JOINT & 17 & 7.48 / 7.88 & 0.77$\times$ / 0.75$\times$ & 10.45 / 10.34 & Hist.\ \texttt{f69ab28} \\
+UNSAFE\_80: Exact / Hybrid & 17 / 25 & 6.39 / 17.22 & 1.00 / 0.38$\times$ & 10.4 / 16.5 \\
+UNSAFE\_80: Basic / Joint & 17 & 7.48 / 7.88 & 0.77 / 0.75$\times$ & 10.5 / 10.3 \\
 \midrule
-Class H (20 inst.) & Basic / Joint (search+cert) & 3,410 / 1 & 1,422.120 / 0.457 & --- & --- & Final \texttt{1dc8f59} \\
-Class H (20 inst.) & Joint (cert check) & --- & 0.201 & --- & --- & Final \texttt{1dc8f59} \\
-Class H (20 inst.) & Basic / Joint (indep.\ search+chk) & 3,410 / 1 & 308.292 / 0.392 & --- & --- & Indep.\ repro. \\
+Class H (\texttt{1dc8f59}): Basic (gen) & 3,410 & 1,422.120 & --- & --- \\
+Class H (\texttt{1dc8f59}): Joint (gen / chk) & 1 & 0.457 / 0.201 & --- & --- \\
+Class H (Reprod.): Basic (gen) & 3,410 & 308.292 & --- & --- \\
+Class H (Reprod.): Joint (gen / chk) & 1 & 0.332 / 0.061 & --- & --- \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}

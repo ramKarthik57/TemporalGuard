@@ -1,7 +1,14 @@
-# TemporalGuard — Technical Manuscript Review
+# Manuscript Review — TemporalGuard ICICC 2027 Final 6-Page A4 Revision
 
-1. **Mathematical Consistency:** Definitions of $\mathrm{Select}_d$, $\mathrm{Permit}_d$, $\mathrm{DirAllowed}_d$, $\mathrm{Block}_k$, $\mathrm{JointLower}_d$, and $\mathrm{Upper}_d$ match `connectivity_bounds.py` and `theorems_and_proofs.md`. Theorem 1 explicitly states exactness over nonempty independent product domains $D = \prod_k D_{e,k}$; Theorem 2 distinguishes this from conservative overapproximation over correlated concrete reachable states $\mathrm{Reach}(s) \subseteq D(s)$.
-2. **Provenance Separation:** Historical campaign (`f69ab28`, 9,390 CPU runs) is strictly separated from the final corrective release (`1dc8f59`) and independent reproduction.
-3. **Timing Separation:** Search+certificate creation (`1,422.120 ms` Basic vs. `0.457 ms` Joint) is reported separately from `CertificateChecker` validation (`0.201 ms`), alongside independent reproduction timings (`308.292 ms` vs. `0.332 + 0.061 = 0.392 ms`).
-4. **Negative Results & Limitations:** Preserves `0.75x` UNSAFE\_80 slowdown, `9/10` `TG-EXACT` `UNKNOWN` outcomes in $E_7$, zero observed lab leaks without claiming impossibility or CNI bugs, and all 8 validity threats.
-5. **Conference Length Note:** Exact 6-page length satisfies the author's directive; conference-specific confirmation is noted as required because ICICC pages list 10–12 pages (or max 10 pages).
+- **Format & Page Budget:** `\documentclass[a4paper,runningheads]{llncs}`, `\usepackage[hidelinks]{hyperref}`. Verified `Pages: 6`, `Page size: 595.276 x 841.89 pts (A4)`. No margin, font, or spacing overrides.
+- **Abstract:** 161 words (within 150–180 word target).
+- **Figures & Tables:**
+  - `Fig. 1`: Modeled `S31` rollout (`M_2`) vs. atomic check (`M_0`), visually verified with no overlapping labels.
+  - `Fig. 2`: Basic vs. Joint ICEP (`Block_k`), visually verified.
+  - `Fig. 3`: (a) Historical `E_2/E_3` speedup (`f69ab28`); (b) Class H 3-operation search+certificate generation and separate checking (`1dc8f59` vs. independent reproduction), visually verified.
+  - `Table 1` (`tables/table2_performance.tex`): Fits within column width with zero `Overfull \hbox` and no `resizebox`.
+- **Prose & Terminology:** Removed `indep.` and `certs` abbreviations from the compiled manuscript; standardized `0.75x median paired speedup, indicating a slowdown` and `no observed successful forbidden connections`.
+- **Pending Human Author Actions:**
+  1. Replace anonymized `authors.tex` before camera-ready submission (or keep anonymized if double-blind applies).
+  2. Confirm 6-page paper eligibility with ICICC 2027 organizers (regular paper length vs. extra-page policy).
+  3. Complete human author verification and sign-off for Springer Nature AI-use policy.

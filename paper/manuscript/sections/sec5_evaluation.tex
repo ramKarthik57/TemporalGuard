@@ -1,7 +1,5 @@
 \section{Experimental Evaluation}
 \label{sec:eval}
 
-We separate the \emph{historical campaign} (\texttt{f69ab28}, 9,390 CPU runs, config SHA-256 \texttt{4790a0cd...}) from the \emph{final release} (\texttt{1dc8f59}), which fixed audit defects and separated certificate checking without rerunning historical jobs. Template-generated TCP instances compare \texttt{TG-EXACT}, \texttt{TG-POR}, \texttt{TG-IPOR}, \texttt{TG-ENV-BASIC}, \texttt{TG-ENV-JOINT}, and \texttt{TG-HYBRID} under fail-closed limits (\textsc{Unknown} on exhaustion). In $E_2/E_3$ (120 safe, 80 unsafe), 30 scenarios used 5 reps/algorithm and 170 used 1 rep (1,920 runs); heap was measured via \texttt{tracemalloc} in KiB ($/1024$, not RSS). In \texttt{1dc8f59} Class~H (20 three-op instances), search+cert creation is timed separately from \texttt{CertificateChecker}.
-
-\input{tables/table1_correctness.tex}
+We separate the \emph{historical campaign} (\texttt{f69ab28}, 9,390 CPU runs, 15.4\,GB RAM, Python 3.14.7, SHA-256 \texttt{4790a0cd...}) from the \emph{final release} (\texttt{1dc8f59}), which fixed audit defects and separated certificate checking without rerunning historical jobs. Workloads are template-generated TCP instances, not 1,000 independent designs. We evaluate \texttt{TG-EXACT}, \texttt{TG-POR}, \texttt{TG-IPOR}, \texttt{TG-ENV-BASIC}, \texttt{TG-ENV-JOINT}, and \texttt{TG-HYBRID} under fail-closed limits (\textsc{Unknown} on exhaustion; $E_7$: 5,000 states, 3\,s), reporting $\mathrm{Vis}$, generation/checking times (ms), \texttt{tracemalloc} peak heap (KiB, $/1{,}024$, not RSS), and paired speedup. In $E_2/E_3$ (120 safe, 80 unsafe; 1,920 runs, corpus CIs), 30 scenarios had 5 runs/algorithm and 170 had 1; $E_8$ has 6,000 runs.
 \input{tables/table2_performance.tex}
