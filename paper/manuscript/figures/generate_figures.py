@@ -54,30 +54,30 @@ def draw_arrow(ax, x1, y1, x2, y2, label="", color="#2C3E50", dy=0.06, fontsize=
 
 
 def make_fig1():
-    fig, ax = plt.subplots(figsize=(4.8, 1.55))
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 3.60)
+    fig, ax = plt.subplots(figsize=(4.8, 1.85))
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 4.2)
     ax.axis("off")
 
-    draw_box(ax, 0.05, 1.15, 2.35, 1.30,
-             "Initial $C_0$ (SAFE)\npol-a isolates db\nfrontend->db:5432 denied",
-             fc="#E8F4FD", ec="#1F618D", fontweight="bold", fontsize=7.3)
+    draw_box(ax, 0.10, 1.35, 3.10, 1.45,
+             "Initial $C_0$ (SAFE)\npol-a isolates db\nfrontend $\\rightarrow$ db:5432\ndenied",
+             fc="#E8F4FD", ec="#1F618D", fontweight="bold", fontsize=6.8)
 
-    draw_box(ax, 3.50, 2.40, 2.95, 1.02,
+    draw_box(ax, 4.25, 2.85, 3.50, 1.15,
              "Atomic $M_0$ Check\nSees only $\\{C_0, C^\\star\\}$\nMisses intermediate skew",
-             fc="#F9EBEA", ec="#922B21", fontsize=7.2)
-    draw_arrow(ax, 2.42, 2.08, 3.47, 2.85, "Atomic jump", color="#922B21", dy=0.26, fontsize=7.0)
+             fc="#F9EBEA", ec="#922B21", fontsize=6.8)
+    draw_arrow(ax, 3.24, 2.45, 4.21, 3.35, "Atomic jump", color="#922B21", dy=0.30, fontsize=6.5)
 
-    draw_box(ax, 3.10, 0.12, 3.75, 1.45,
-             "Modeled $M_2$ State (UNSAFE)\nDELETE(pol-a) commits on db\nbefore CREATE(pol-b) commits\nSEC-001: frontend->db:5432 allowed",
-             fc="#FDEDEC", ec="#C0392B", lw=1.3, fontsize=7.1)
-    draw_arrow(ax, 2.42, 1.42, 3.07, 0.85, "Async commit", color="#C0392B", dy=-0.28, fontsize=7.0)
+    draw_box(ax, 3.75, 0.15, 4.50, 1.65,
+             "Modeled $M_2$ State (UNSAFE)\nDELETE(pol-a) commits on db\nbefore CREATE(pol-b) commits\nSEC-001: frontend $\\rightarrow$ db:5432 allowed",
+             fc="#FDEDEC", ec="#C0392B", lw=1.3, fontsize=6.7)
+    draw_arrow(ax, 3.24, 1.65, 3.71, 1.00, "Async commit", color="#C0392B", dy=-0.34, fontsize=6.5)
 
-    draw_box(ax, 7.60, 1.15, 2.35, 1.30,
-             "Target $C^\\star$ (SAFE)\npol-b isolates db\nfrontend->db:5432 denied",
-             fc="#EAFAF1", ec="#1E8449", fontweight="bold", fontsize=7.3)
-    draw_arrow(ax, 6.48, 2.85, 7.57, 2.08, "", color="#922B21")
-    draw_arrow(ax, 6.88, 0.85, 7.57, 1.42, "pol-b commits", color="#1E8449", dy=-0.28, fontsize=7.0)
+    draw_box(ax, 8.80, 1.35, 3.10, 1.45,
+             "Target $C^\\star$ (SAFE)\npol-b isolates db\nfrontend $\\rightarrow$ db:5432\ndenied",
+             fc="#EAFAF1", ec="#1E8449", fontweight="bold", fontsize=6.8)
+    draw_arrow(ax, 7.79, 3.35, 8.76, 2.45, "", color="#922B21")
+    draw_arrow(ax, 8.29, 1.00, 8.76, 1.65, "pol-b commits", color="#1E8449", dy=-0.34, fontsize=6.5)
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig1_async_transition.pdf", bbox_inches="tight")
@@ -85,34 +85,34 @@ def make_fig1():
 
 
 def make_fig2():
-    fig, ax = plt.subplots(figsize=(4.8, 1.45))
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 3.40)
+    fig, ax = plt.subplots(figsize=(4.8, 1.70))
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 3.85)
     ax.axis("off")
 
-    draw_box(ax, 0.05, 0.85, 2.60, 1.70,
+    draw_box(ax, 0.10, 0.95, 3.10, 1.95,
              "Future Domain $D_{e,k}$\n$v_0$: $\\mathrm{Sel}=0, \\mathrm{Perm}=0$\n$v_1$: $\\mathrm{Sel}=1, \\mathrm{Perm}=1$\n$\\mathrm{Block}_k(v)=0$ for all $v$",
-             fc="#F4F6F9", ec="#2C3E50", fontsize=7.3)
+             fc="#F4F6F9", ec="#2C3E50", fontsize=6.8)
 
-    draw_box(ax, 3.20, 1.92, 3.45, 1.28,
+    draw_box(ax, 3.85, 2.15, 4.15, 1.45,
              "Basic ICEP (Decoupled)\n$\\mathrm{MaySelect}=1,\\; \\mathrm{MustPermit}=0$\n$\\mathrm{BasicLower}=\\neg 1 \\vee 0 = \\mathbf{False}$",
-             fc="#FDEDEC", ec="#C0392B", fontsize=7.2)
-    draw_arrow(ax, 2.68, 2.00, 3.17, 2.50, "", color="#C0392B")
+             fc="#FDEDEC", ec="#C0392B", fontsize=6.7)
+    draw_arrow(ax, 3.24, 2.25, 3.81, 2.85, "", color="#C0392B")
 
-    draw_box(ax, 7.25, 1.92, 2.70, 1.28,
-             "Class H Basic\n3,410 disc. states\n1,610 certs (1,422.1 ms)",
-             fc="#F9EBEA", ec="#922B21", fontsize=7.1)
-    draw_arrow(ax, 6.68, 2.56, 7.22, 2.56, "No prune", color="#922B21", dy=0.25, fontsize=7.0)
+    draw_box(ax, 8.75, 2.15, 3.15, 1.45,
+             "Class H Basic\n3,410 disc. states\n1,610 certificates\n(1,422.1 ms)",
+             fc="#F9EBEA", ec="#922B21", fontsize=6.7)
+    draw_arrow(ax, 8.04, 2.88, 8.71, 2.88, "No prune", color="#922B21", dy=0.30, fontsize=6.4)
 
-    draw_box(ax, 3.20, 0.16, 3.45, 1.32,
+    draw_box(ax, 3.85, 0.20, 4.15, 1.50,
              "Joint ICEP (Per-Version Block)\n$\\mathrm{MayBlock}=0$ across $D_{e,k}$\n$\\mathrm{JointLower}=\\mathrm{MustPermit}\\vee\\neg 0=\\mathbf{True}$",
-             fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=7.1)
-    draw_arrow(ax, 2.68, 1.35, 3.17, 0.82, "", color="#1E8449")
+             fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=6.6)
+    draw_arrow(ax, 3.24, 1.55, 3.81, 0.95, "", color="#1E8449")
 
-    draw_box(ax, 7.25, 0.16, 2.70, 1.32,
-             "Class H Joint\n1 disc. state, 1 cert.\n0.457 ms (+0.201 chk)",
-             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=7.1)
-    draw_arrow(ax, 6.68, 0.82, 7.22, 0.82, "Pruned", color="#117864", dy=0.25, fontsize=7.0)
+    draw_box(ax, 8.75, 0.20, 3.15, 1.50,
+             "Class H Joint\n1 disc. state\n1 certificate\n0.457 ms (+0.201 chk)",
+             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=6.7)
+    draw_arrow(ax, 8.04, 0.95, 8.71, 0.95, "Pruned", color="#117864", dy=0.30, fontsize=6.4)
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig2_basic_vs_joint_icep.pdf", bbox_inches="tight")
