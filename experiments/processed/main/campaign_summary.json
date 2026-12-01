@@ -1,0 +1,52 @@
+{
+  "environment_start": {
+    "timestamp": "2026-12-01T10:46:40",
+    "git_commit": "b397bf9",
+    "config_sha256": "4790a0cdaa436ea852c5bf504450ed785433f87a6f6d3076238c70aa1d540f7a",
+    "cpu_percent": 19.2,
+    "ram_total_gb": 15.4,
+    "ram_available_gb": 5.68,
+    "disk_free_gb": 38.51
+  },
+  "E0": {
+    "unique_fixture_count": 1000,
+    "agreement_count": 1000,
+    "disagreement_count": 0
+  },
+  "E8": {
+    "unique_scenarios": 1000,
+    "total_runs": 6000,
+    "safe_scenarios": 466,
+    "unsafe_scenarios": 534,
+    "conclusive_disagreements": 0,
+    "validated_counterexamples": 3204
+  },
+  "E1": {
+    "corpus_scenarios": 70,
+    "m2_unsafe": 59,
+    "missed_by_final_state_only": 36
+  },
+  "E2_E3": {
+    "paired_instances": 200,
+    "total_timed_runs": 1920
+  },
+  "E4": {
+    "unique_planning_scenarios": 109,
+    "optimality_matches": 109
+  },
+  "E7": {
+    "scalability_runs": 35
+  },
+  "E9_E10_E12": {
+    "extended_runs": 7
+  },
+  "environment_end": {
+    "timestamp": "2026-12-01T10:59:33",
+    "git_commit": "b397bf9",
+    "config_sha256": "4790a0cdaa436ea852c5bf504450ed785433f87a6f6d3076238c70aa1d540f7a",
+    "cpu_percent": 25.9,
+    "ram_total_gb": 15.4,
+    "ram_available_gb": 3.66,
+    "disk_free_gb": 38.29
+  }
+}

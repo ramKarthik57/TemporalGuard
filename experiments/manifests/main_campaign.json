@@ -1,0 +1,39 @@
+{
+  "campaign_id": "TG-C6-MAIN-2026",
+  "git_commit": "b397bf9",
+  "config_path": "experiments/configs/main/main_config.json",
+  "config_sha256": "4790a0cdaa436ea852c5bf504450ed785433f87a6f6d3076238c70aa1d540f7a",
+  "eligible_verifiers": [
+    "FINAL_STATE_ONLY",
+    "TG-EXACT",
+    "TG-ENV-BASIC",
+    "TG-ENV-JOINT",
+    "TG-POR",
+    "TG-IPOR",
+    "TG-HYBRID"
+  ],
+  "eligible_planners": [
+    "P0_NO_BARRIER",
+    "P1_EVERY_OP",
+    "P2_EXHAUSTIVE",
+    "BMRUP_EXACT",
+    "BMRUP_BASIC",
+    "BMRUP_JOINT"
+  ],
+  "experiments": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5_analysis",
+    "E6",
+    "E7",
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12"
+  ],
+  "conservative_deadline": "2026-12-05"
+}

@@ -1,0 +1,40 @@
+{
+  "campaign_id": "TG-C6-MAIN-2026",
+  "git_commit": "b397bf9",
+  "python_version": "3.14.7",
+  "operational_models": {
+    "M0": "M0_ATOMIC",
+    "M1": "M1_SEQUENTIAL",
+    "M2": "M2_ASYNCHRONOUS",
+    "M4": "M4_BARRIER"
+  },
+  "verifier_config": {
+    "search_strategy": "BFS",
+    "invariant_evaluation_timing": "eager_on_successor",
+    "termination_objective": "first_unsafe_witness_or_exhaustive_safe",
+    "state_metric_definitions": {
+      "states_discovered": "unique_states_entered_visited_including_s0_and_witness",
+      "states_expanded": "states_popped_from_bfs_queue",
+      "states_evaluated": "states_checked_against_invariants"
+    },
+    "timeout_seconds": 30.0,
+    "max_states": 50000,
+    "max_transitions": 250000
+  },
+  "seeds": {
+    "E0_semantic": 1001,
+    "E8_heldout_verification": 2027,
+    "E2_E3_paired_performance": 3027,
+    "E4_planning": 4027,
+    "E7_scalability": 5027,
+    "E9_dependency": 6027,
+    "E10_relevance": 7027,
+    "E11_precision": 8027
+  },
+  "resource_budget": {
+    "concurrent_workers": 1,
+    "timing_repetitions_E3": 5,
+    "warmup_runs": 1,
+    "campaign_cpu_cap_hours": 6.0
+  }
+}

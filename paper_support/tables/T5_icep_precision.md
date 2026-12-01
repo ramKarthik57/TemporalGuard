@@ -1,0 +1,22 @@
+| workload_class          | algorithm_id   |   scenarios |   median_certified_regions |   median_discovered |   median_runtime_ms |
+|:------------------------|:---------------|------------:|---------------------------:|--------------------:|--------------------:|
+| A_SAFE                  | TG-ENV-BASIC   |          20 |                          1 |                   1 |             1.3098  |
+| A_SAFE                  | TG-ENV-JOINT   |          20 |                          1 |                   1 |             1.23615 |
+| B_ASYNC_RACE            | TG-ENV-BASIC   |          20 |                          0 |                  17 |             7.4579  |
+| B_ASYNC_RACE            | TG-ENV-JOINT   |          20 |                          0 |                  17 |             7.849   |
+| D_UNSAFE_TARGET         | TG-ENV-BASIC   |          20 |                          0 |                   4 |             1.8611  |
+| D_UNSAFE_TARGET         | TG-ENV-JOINT   |          20 |                          0 |                   4 |             1.91685 |
+| E_EARLY_CE              | TG-ENV-BASIC   |          20 |                          0 |                  17 |             7.9025  |
+| E_EARLY_CE              | TG-ENV-JOINT   |          20 |                          0 |                  17 |             7.87545 |
+| F_LATE_CE               | TG-ENV-BASIC   |          20 |                          0 |                  24 |            14.3514  |
+| F_LATE_CE               | TG-ENV-JOINT   |          20 |                          0 |                  24 |            13.7279  |
+| G_BASIC_ICEP_SAFE       | TG-ENV-BASIC   |          20 |                          1 |                   1 |             1.242   |
+| G_BASIC_ICEP_SAFE       | TG-ENV-JOINT   |          20 |                          1 |                   1 |             1.2529  |
+| H_JOINT_ICEP_PRECISION  | TG-ENV-BASIC   |          20 |                        324 |                 729 |          1164.25    |
+| H_JOINT_ICEP_PRECISION  | TG-ENV-JOINT   |          20 |                          1 |                   1 |             1.19915 |
+| J_INDEPENDENT_OPS       | TG-ENV-BASIC   |          20 |                          1 |                   1 |             1.1202  |
+| J_INDEPENDENT_OPS       | TG-ENV-JOINT   |          20 |                          1 |                   1 |             1.27175 |
+| L_INVARIANT_IRRELEVANT  | TG-ENV-BASIC   |          20 |                          1 |                   1 |             1.12915 |
+| L_INVARIANT_IRRELEVANT  | TG-ENV-JOINT   |          20 |                          1 |                   1 |             1.0854  |
+| M_REQUIRED_INTERRUPTION | TG-ENV-BASIC   |          20 |                          1 |                   1 |             1.2405  |
+| M_REQUIRED_INTERRUPTION | TG-ENV-JOINT   |          20 |                          1 |                   1 |             1.45325 |
