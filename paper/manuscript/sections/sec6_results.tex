@@ -4,7 +4,7 @@
 \subsection{Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$)}
 Historical runs (Baseline~v1) recorded 1,000/1,000 oracle matches ($E_0$), 28,224/28,224 containment checks (0 violations), 2,801/2,801 Boolean checks (26 strict Joint gains), and 6,000 $E_8$ runs (5,000 optimized-vs-exact, 0 disagreements, 3,204 replays). In $E_1$ (S01--S70), $M_0$ flagged 23 unsafe and $M_1$ 34, whereas $M_2$ found 59 (36 $M_0$-safe/$M_2$-unsafe; 25 $M_1$-safe/$M_2$-unsafe). At Revised~v2, 89/89 local tests pass (83/83 independent).
 
-In Kind v0.27.0 / Kubernetes v1.32.2 / Cilium v1.17.0 ($E_5$), 24/24 static probes matched. Across 10 natural rollout trials, 3,379 forbidden-flow attempts were logged at 28.1\,Hz denied-flow sampling ($\approx 35.6$\,ms mean interval) with no observed successful forbidden connections, and all 5,668 required-flow attempts had matching server receipts. Because probe sampling occurs at finite rate, these trials provide empirical correspondence for static and steady-state behavior but cannot exclude sub-35.6\,ms transient windows or prove an $M_4$ barrier.
+In Kind v0.27.0 / Kubernetes v1.32.2 / Cilium v1.17.0 ($E_5$), 24/24 static probes matched. Across 10 natural rollout trials, 3,379 forbidden-flow attempts were logged at 28.1\,Hz denied-flow sampling ($\approx 35.6$\,ms mean interval) with no observed successful forbidden connections, and all 5,668 required-flow attempts had matching server receipts. Because probe sampling occurs at finite rate, finite-rate sampling and connection-establishment delays prevent ruling out transient exposure windows of any duration or proving an $M_4$ barrier.
 
 \begin{figure}[t]
 \centering
@@ -19,14 +19,15 @@ On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{
 \subsection{Historical Performance, Slowdowns, and Complementary Methods}
 On SAFE\_120 (Baseline~v1), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB (986.40$\times$ speedup; corpus 95\% CI $[945.04\times, 1016.64\times]$); in $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown}. On UNSAFE\_80, Joint ICEP yields \textbf{0.75$\times$ median paired speedup, indicating a slowdown} (7.88 vs.\ 6.39\,ms; counterexamples within 17 states), because envelope construction adds overhead when violations occur early.
 
-Among complementary methods, \texttt{TG-IPOR} reached 7.14$\times$ on SAFE\_120 (0.61$\times$ on UNSAFE\_80) by commuting independent endpoint commits, while \texttt{TG-HYBRID} achieved 859$\times$ on SAFE\_120 (0.38$\times$ on UNSAFE\_80). Experimental \texttt{BMRUP} matched 109 historical planning instances (83 feasible, 26 infeasible) under $M_4$ without claiming unrestricted optimality or completion certificates.
+Among complementary methods, \texttt{TG-IPOR} reached 7.14$\times$ on SAFE\_120 (0.61$\times$ on UNSAFE\_80) under its dependency-based reduction, while \texttt{TG-HYBRID} achieved 859$\times$ on SAFE\_120 (0.38$\times$ on UNSAFE\_80). Experimental \texttt{BMRUP} matched 109 historical planning instances (83 feasible, 26 infeasible) under $M_4$ without claiming unrestricted optimality or completion certificates.
 
 \subsection{Reproducibility and Artifact Availability}
-All historical measurements (Baseline~v1) and final corrective release artifacts (Revised~v2) are preserved in self-contained release archives with SHA-256 checksums. Independent verification confirmed 83/83 applicable CPU-only automated tests passing (5.40\,s), 20/20 reproduced three-operation Class~H instances, and 20/20 validated Joint ICEP certificates via \texttt{CertificateChecker}.
+Historical measurements (Baseline~v1, \texttt{f69ab28}) and final corrective artifacts (Revised~v2, \texttt{1dc8f59}) are preserved locally in \texttt{TemporalGuard\_Core\_Artifact.zip}, \texttt{TemporalGuard\_Experimental\_Evidence.zip}, and \texttt{TemporalGuard\_Paper\_Support.zip} with \texttt{SHA256SUMS.txt} (available upon request for anonymized review). Independent execution extracts all three archives into a common directory and runs \texttt{pytest} on the 83 applicable CPU-only tests (6 property/dashboard tests excluded), plus the 20 Class~H instances and 20 validated Joint ICEP certificates.
 
 \subsection{Threats to Validity}
 \begin{itemize}
-    \item \textbf{Construct Validity:} We model fixed inventories and Layer~4 TCP semantics (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, and pod churn).
-    \item \textbf{Internal Validity:} Historical runs (Baseline~v1) reflect the campaign model rather than Revised~v2; \texttt{TG-EXACT} and baselines run under bounded budgets.
-    \item \textbf{External Validity:} Workloads are template-generated rather than 1,000 independent cluster designs; $M_2$ is an abstract model, finite-rate CNI sampling gives partial correspondence, and \texttt{BMRUP} remains experimental.
+    \item \textbf{Construct:} Fixed inventories and Layer~4 TCP semantics (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, pod churn).
+    \item \textbf{Internal:} Baseline~v1 reflects the campaign model rather than Revised~v2; \texttt{TG-EXACT} and baselines use bounded budgets.
+    \item \textbf{External:} Template-generated workloads (not 1,000 independent designs), abstract $M_2$, finite-rate CNI sampling, and experimental \texttt{BMRUP}.
+    \item \textbf{Conclusion:} Unequal $E_2/E_3$ repetitions (5 vs.\ 1), template-induced dependence in bootstrap CIs, and 99.86\% as a ratio of cohort medians.
 \end{itemize}

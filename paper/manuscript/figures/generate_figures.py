@@ -65,9 +65,9 @@ def make_fig1():
 
     draw_box(ax, 5.10, 3.15, 3.80, 1.25,
              "Atomic $M_0$ Check\nSees only $\\{C_0, C^\\star\\}$\nMisses intermediate skew",
-             fc="#F9EBEA", ec="#922B21", fontsize=6.8)
-    draw_arrow(ax, 3.24, 2.65, 5.06, 3.70, "", color="#922B21")
-    ax.text(3.85, 3.60, "Atomic jump", ha="center", va="center", fontsize=6.4, color="#922B21",
+             fc="#F4F6F9", ec="#2C3E50", fontsize=6.8)
+    draw_arrow(ax, 3.24, 2.65, 5.06, 3.70, "", color="#2C3E50")
+    ax.text(3.85, 3.60, "Atomic jump", ha="center", va="center", fontsize=6.4, color="#2C3E50",
             bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
     draw_box(ax, 4.50, 0.15, 5.00, 1.75,
@@ -157,8 +157,8 @@ def make_fig3():
                  f"{val:.0f}x" if val > 20 else f"{val:.1f}x",
                  ha="center", va="bottom", fontsize=5.8, color="#1F618D")
     for b, val in zip(bars2, unsafe_spd):
-        ax1.text(b.get_x() + b.get_width() / 2, val * 0.72, f"{val:.2f}x",
-                 ha="center", va="top", fontsize=5.8, color="#922B21")
+        ax1.text(b.get_x() + b.get_width() / 2, val * 0.65, f"{val:.2f}x",
+                 ha="center", va="top", fontsize=6.0, color="#111111")
 
     # Panel B: Apples-to-apples Search+Cert Gen vs. Separate Cert Check
     cats = ["Basic\nLocal", "Joint\nLocal", "Basic\nReprod.", "Joint\nReprod."]

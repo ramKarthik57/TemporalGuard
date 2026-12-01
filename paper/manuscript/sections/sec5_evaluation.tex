@@ -1,7 +1,7 @@
 \section{Experimental Evaluation}
 \label{sec:eval}
 
-We separate the \emph{historical campaign} (Baseline~v1, 9,390 CPU runs, 15.4\,GB RAM host, Python 3.14.7) from the \emph{final release} (Revised~v2), which fixed audit defects and separated certificate checking without rerunning historical jobs. Workloads are template-generated TCP instances rather than 1,000 independent designs.
+We separate the \emph{historical campaign} (Baseline~v1, commit \texttt{f69ab28}, 9,390 CPU runs, 15.4\,GB RAM host, Python 3.14.7) from the \emph{final release} (Revised~v2, commit \texttt{1dc8f59}), which fixed audit defects and separated certificate checking without rerunning historical jobs. Workloads are template-generated TCP instances rather than 1,000 independent designs.
 
 We evaluate \texttt{TG-EXACT}, \texttt{TG-POR}, \texttt{TG-IPOR}, \texttt{TG-ENV-BASIC}, \texttt{TG-ENV-JOINT}, and \texttt{TG-HYBRID} under fail-closed resource limits (\textsc{Unknown} on budget exhaustion; $E_7$: 5,000 states, 3\,s). We report discovered states ($\mathrm{Vis}$), search and certificate-generation time (ms), separate certificate-checking time (ms), peak traced heap via \texttt{tracemalloc} (KiB, bytes divided by 1,024, not RSS), and \emph{median paired speedup} (median across scenarios of each scenario's exact-verifier median runtime divided by its optimized-verifier median runtime).
 
