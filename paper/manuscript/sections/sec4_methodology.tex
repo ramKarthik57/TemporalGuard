@@ -41,12 +41,12 @@ For any nonempty independent product domain $D = \prod_{k\in K} D_{e,k}$:\\
 (3)~$\mathrm{Block}_k(v)\Rightarrow\mathrm{Select}_k(v)$ yields $\neg\mathrm{MaySelect}_d(D)\Rightarrow\neg\mathrm{MayBlock}_d(D)$. \qed
 \end{proof}
 
-Though exact over independent $D(s)$, $\mathrm{JointLower}_d$ and $\mathrm{Upper}_d$ remain conservative over correlated $\mathrm{Reach}_{M_2}(s) \subseteq D(s)$ and do not establish Kubernetes-wide correctness.
+Though exact over independent $D(s)$, $\mathrm{JointLower}_d$ and $\mathrm{Upper}_d$ remain conservative over correlated $\Pi_{\mathcal{E}}(\mathrm{Reach}_{M_2}(s)) \subseteq D(s)$ (projection onto effective endpoint policy-version assignments) and do not establish Kubernetes-wide correctness.
 
 \subsection{Safe-Region Pruning, Certificates, and Complementary Methods}
 If $\mathrm{JointLower}_{\mathrm{eg}}\land\mathrm{JointLower}_{\mathrm{in}}$ holds on $\mathcal{F}_{\mathrm{req}}$ and $\neg(\mathrm{Upper}_{\mathrm{eg}}\land\mathrm{Upper}_{\mathrm{in}})$ holds on $\mathcal{F}_{\mathrm{forb}}$, Domain Containment guarantees no $t\in\mathrm{Reach}_{M_2}(s)$ violates $I$; Joint ICEP prunes the sub-tree and emits a certificate (Fig.~\ref{fig:alg1}).
 
-Separately, \texttt{CertificateChecker} validates each emitted certificate against the trusted scenario, model, state, and invariant context by independently recomputing $D(s,e,k)$, $\mathrm{JointLower}_d$, and $\mathrm{Upper}_d$, ensuring that pruning decisions do not rely on unverified search-engine state. TemporalGuard also includes \texttt{TG-IPOR}, \texttt{TG-HYBRID}, and experimental \texttt{BMRUP} ($M_4$).
+Separately, \texttt{CertificateChecker} validates each emitted certificate against the trusted scenario, model, state, and invariant context using separate validation logic that recomputes $D(s,e,k)$, $\mathrm{JointLower}_d$, and $\mathrm{Upper}_d$. TemporalGuard also includes \texttt{TG-IPOR}, \texttt{TG-HYBRID}, and experimental \texttt{BMRUP} ($M_4$).
 
 \begin{figure}[t]
 \centering

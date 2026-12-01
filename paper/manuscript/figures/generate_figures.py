@@ -108,17 +108,17 @@ def make_fig2():
     draw_box(ax, 10.75, 2.25, 3.15, 1.55,
              "Class H Basic\n3,410 disc. states\n1,610 certificates\n(1,422.1 ms)",
              fc="#F9EBEA", ec="#922B21", fontsize=6.4)
-    draw_arrow(ax, 9.34, 3.02, 10.71, 3.02, "No prune", color="#922B21", dy=0.40, fontsize=6.2)
+    draw_arrow(ax, 9.34, 3.02, 10.71, 3.02, "Initial not\npruned", color="#922B21", dy=0.45, fontsize=6.0)
 
     draw_box(ax, 4.00, 0.20, 5.30, 1.60,
              "Joint ICEP (Per-Version Block)\n$\\mathrm{MayBlock}=0$ across $D_{e,k}$\n$\\mathrm{JointLower}=\\mathrm{MustPerm}\\vee\\neg 0=\\mathbf{True}$",
              fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=6.3)
     draw_arrow(ax, 3.44, 1.65, 3.96, 1.00, "", color="#1E8449")
 
-    draw_box(ax, 10.75, 0.20, 3.15, 1.60,
+    draw_box(ax, 10.65, 0.20, 3.25, 1.60,
              "Class H Joint\n1 disc. state\n1 certificate\n0.457 ms (+0.201 chk)",
-             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=6.4)
-    draw_arrow(ax, 9.34, 1.00, 10.71, 1.00, "Pruned", color="#117864", dy=0.40, fontsize=6.2)
+             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=6.3)
+    draw_arrow(ax, 9.34, 1.00, 10.61, 1.00, "Pruned", color="#117864", dy=0.40, fontsize=6.2)
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig2_basic_vs_joint_icep.pdf", bbox_inches="tight")
@@ -143,24 +143,24 @@ def make_fig3():
     unsafe_spd = [unsafe[a]["median_paired_speedup"] for a in algs]
 
     x = list(range(len(algs)))
-    w = 0.36
-    bars1 = ax1.bar([i - w / 2 for i in x], safe_spd, width=w, color="#1F618D", label="SAFE_120")
-    bars2 = ax1.bar([i + w / 2 for i in x], unsafe_spd, width=w, color="#C0392B", label="UNSAFE_80")
+    ax1.scatter(x, safe_spd, s=36, color="#1F618D", marker="o", zorder=3, label="SAFE_120")
+    ax1.scatter(x, unsafe_spd, s=36, color="#C0392B", marker="s", zorder=3, label="UNSAFE_80")
     ax1.axhline(1.0, color="#555555", linestyle="--", linewidth=0.7, label="TG-EXACT (1x)")
     ax1.set_yscale("log")
-    ax1.set_ylim(0.03, 60000)
+    ax1.set_ylim(0.08, 60000)
+    ax1.set_xlim(-0.5, 4.5)
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, fontsize=6.8)
     ax1.set_ylabel("Median Paired Speedup", fontsize=7.8)
     ax1.set_title("(a) E2/E3 (Baseline v1)", fontsize=8.2)
     ax1.legend(loc="upper right", frameon=True, handlelength=0.9, fontsize=6.0)
-    for b, val in zip(bars1, safe_spd):
-        ax1.text(b.get_x() + b.get_width() / 2, val * 1.18,
+    for xi, val in zip(x, safe_spd):
+        ax1.text(xi, val * 1.45,
                  f"{val:.0f}x" if val > 20 else f"{val:.1f}x",
                  ha="center", va="bottom", fontsize=5.8, color="#1F618D")
-    for b, val in zip(bars2, unsafe_spd):
-        ax1.text(b.get_x() + b.get_width() / 2, val * 1.18, f"{val:.2f}x",
-                 ha="center", va="bottom", fontsize=5.8, color="#111111")
+    for xi, val in zip(x, unsafe_spd):
+        ax1.text(xi, val * 0.62, f"{val:.2f}x",
+                 ha="center", va="top", fontsize=5.8, color="#922B21")
 
     # Panel B: Apples-to-apples Search+Cert Gen vs. Separate Cert Check
     cats = ["Basic\nLocal", "Joint\nLocal", "Basic\nReprod.", "Joint\nReprod."]

@@ -1,13 +1,13 @@
 \section{Problem Formulation}
 \label{sec:problem}
 
-We consider fixed pod and namespace inventories $(P, N)$, policy identities $K$, and finite policy versions $V_k \cup \{\bot\}$ where $\bot$ denotes policy absence~\cite{k8s2025netpol}. Each version $v \in V_k$ specifies directional pod selectors and additive Layer~4 TCP allow rules (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, and pod churn), satisfying $\mathrm{Permit}_k(v) \Rightarrow \mathrm{Select}_k(v)$ for each direction $d \in \{\mathrm{egress}, \mathrm{ingress}\}$.
+We consider fixed pod and namespace inventories $(P, N)$, policy identities $k = (\mathrm{namespace}, \mathrm{name}) \in K$, and finite policy versions $V_k \cup \{\bot\}$ where $\bot$ denotes policy absence ($\mathrm{Select}_k(\bot)=\mathrm{Permit}_k(\bot)=\mathrm{false}$)~\cite{k8s2025netpol}. Each version $v \in V_k$ specifies directional pod selectors and additive Layer~4 TCP allow rules (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, and pod churn), satisfying $\mathrm{Permit}_k(v) \Rightarrow \mathrm{Select}_k(v)$ for each direction $d \in \{\mathrm{egress}, \mathrm{ingress}\}$.
 
-Over a configuration $C$, let $\mathrm{Select}_{d}(C, p) = \bigvee_{k \in K} \mathrm{Select}_{d}(C[k], p)$ and $\mathrm{Permit}_{d}(C, f) = \bigvee_{k \in K} \mathrm{Rule}_{d}(C[k], f)$. Directional permission is
+Over a configuration $C$, let $\mathrm{Select}_{d}(C, p) = \bigvee_{k \in K} \mathrm{Select}_{d}(C[k], p)$ and $\mathrm{Permit}_{d}(C, f) = \bigvee_{k \in K} \mathrm{Rule}_{d}(C[k], f)$, where $\mathrm{Rule}_d$ evaluates the directional allow rules of $C[k]$ on $f$. Directional permission is
 \begin{equation}
 \mathrm{DirAllowed}_{d}(C, f) = \neg\mathrm{Select}_{d}(C, p_d) \lor \mathrm{Permit}_{d}(C, f),
 \end{equation}
-where $p_{\mathrm{eg}} = p_{\mathrm{src}}$ and $p_{\mathrm{in}} = p_{\mathrm{dst}}$. A fresh TCP flow $f = (p_{\mathrm{src}}, p_{\mathrm{dst}}, \mathrm{port})$ is allowed iff
+where $p_{\mathrm{eg}} = p_{\mathrm{src}}$ and $p_{\mathrm{in}} = p_{\mathrm{dst}}$. For effective source and destination endpoint views $S_{\mathrm{src}}, S_{\mathrm{dst}}$ in state $s$, a fresh TCP flow $f = (p_{\mathrm{src}}, p_{\mathrm{dst}}, \mathrm{port})$ (destination TCP port) is allowed iff
 \begin{equation}
 \mathrm{Allowed}(s, f) = \mathrm{DirAllowed}_{\mathrm{eg}}(S_{\mathrm{src}}, f) \land \mathrm{DirAllowed}_{\mathrm{in}}(S_{\mathrm{dst}}, f).
 \end{equation}
