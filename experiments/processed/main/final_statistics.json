@@ -1,0 +1,230 @@
+{
+  "total_main_runs": 9390,
+  "e1_sets": {
+    "m2_unsafe": 59,
+    "m1_unsafe": 34,
+    "final_unsafe": 23,
+    "m2_minus_final": 36,
+    "m2_minus_m1": 25
+  },
+  "e2_e3_paired_statistics": {
+    "SAFE_100": {
+      "TG-ENV-BASIC": {
+        "median_states_discovered": 1.0,
+        "median_paired_reduction_pct": 99.8628,
+        "reduction_ci95": [
+          99.86,
+          99.86
+        ],
+        "median_runtime_ms": 1.2914,
+        "median_paired_speedup": 971.88,
+        "speedup_ci95": [
+          929.41,
+          1029.34
+        ],
+        "iqr_runtime_ms": 0.699,
+        "median_traced_mem_kb": 6.24
+      },
+      "TG-ENV-JOINT": {
+        "median_states_discovered": 1.0,
+        "median_paired_reduction_pct": 99.8628,
+        "reduction_ci95": [
+          99.86,
+          99.86
+        ],
+        "median_runtime_ms": 1.2064,
+        "median_paired_speedup": 1015.67,
+        "speedup_ci95": [
+          986.4,
+          1036.88
+        ],
+        "iqr_runtime_ms": 0.2537,
+        "median_traced_mem_kb": 6.24
+      },
+      "TG-EXACT": {
+        "median_states_discovered": 729.0,
+        "median_paired_reduction_pct": 0.0,
+        "reduction_ci95": [
+          0.0,
+          0.0
+        ],
+        "median_runtime_ms": 1226.6815,
+        "median_paired_speedup": 1.0,
+        "speedup_ci95": [
+          1.0,
+          1.0
+        ],
+        "iqr_runtime_ms": 137.242,
+        "median_traced_mem_kb": 878.29
+      },
+      "TG-HYBRID": {
+        "median_states_discovered": 1.0,
+        "median_paired_reduction_pct": 99.8628,
+        "reduction_ci95": [
+          99.86,
+          99.86
+        ],
+        "median_runtime_ms": 1.3672,
+        "median_paired_speedup": 918.79,
+        "speedup_ci95": [
+          860.69,
+          944.66
+        ],
+        "iqr_runtime_ms": 0.331,
+        "median_traced_mem_kb": 7.15
+      },
+      "TG-IPOR": {
+        "median_states_discovered": 200.0,
+        "median_paired_reduction_pct": 72.5652,
+        "reduction_ci95": [
+          72.57,
+          72.57
+        ],
+        "median_runtime_ms": 169.1895,
+        "median_paired_speedup": 7.25,
+        "speedup_ci95": [
+          7.15,
+          7.35
+        ],
+        "iqr_runtime_ms": 17.6553,
+        "median_traced_mem_kb": 173.43
+      },
+      "TG-POR": {
+        "median_states_discovered": 200.0,
+        "median_paired_reduction_pct": 72.5652,
+        "reduction_ci95": [
+          72.57,
+          72.57
+        ],
+        "median_runtime_ms": 174.8505,
+        "median_paired_speedup": 7.06,
+        "speedup_ci95": [
+          6.94,
+          7.14
+        ],
+        "iqr_runtime_ms": 16.3841,
+        "median_traced_mem_kb": 173.53
+      }
+    },
+    "UNSAFE_100": {
+      "TG-ENV-BASIC": {
+        "median_states_discovered": 17.0,
+        "median_paired_reduction_pct": 0.0,
+        "reduction_ci95": [
+          0.0,
+          0.0
+        ],
+        "median_runtime_ms": 6.5597,
+        "median_paired_speedup": 0.81,
+        "speedup_ci95": [
+          0.77,
+          0.87
+        ],
+        "iqr_runtime_ms": 7.8966,
+        "median_traced_mem_kb": 10.4
+      },
+      "TG-ENV-JOINT": {
+        "median_states_discovered": 17.0,
+        "median_paired_reduction_pct": 0.0,
+        "reduction_ci95": [
+          0.0,
+          0.0
+        ],
+        "median_runtime_ms": 6.8613,
+        "median_paired_speedup": 0.82,
+        "speedup_ci95": [
+          0.75,
+          0.87
+        ],
+        "iqr_runtime_ms": 9.1096,
+        "median_traced_mem_kb": 10.34
+      },
+      "TG-EXACT": {
+        "median_states_discovered": 17.0,
+        "median_paired_reduction_pct": 0.0,
+        "reduction_ci95": [
+          0.0,
+          0.0
+        ],
+        "median_runtime_ms": 7.0946,
+        "median_paired_speedup": 1.0,
+        "speedup_ci95": [
+          1.0,
+          1.0
+        ],
+        "iqr_runtime_ms": 6.6397,
+        "median_traced_mem_kb": 10.35
+      },
+      "TG-HYBRID": {
+        "median_states_discovered": 25.0,
+        "median_paired_reduction_pct": -37.5,
+        "reduction_ci95": [
+          -42.28,
+          -31.25
+        ],
+        "median_runtime_ms": 16.0993,
+        "median_paired_speedup": 0.41,
+        "speedup_ci95": [
+          0.38,
+          0.47
+        ],
+        "iqr_runtime_ms": 19.3333,
+        "median_traced_mem_kb": 16.51
+      },
+      "TG-IPOR": {
+        "median_states_discovered": 27.0,
+        "median_paired_reduction_pct": -37.5,
+        "reduction_ci95": [
+          -48.16,
+          -31.25
+        ],
+        "median_runtime_ms": 13.4313,
+        "median_paired_speedup": 0.64,
+        "speedup_ci95": [
+          0.61,
+          0.68
+        ],
+        "iqr_runtime_ms": 6.5041,
+        "median_traced_mem_kb": 16.58
+      },
+      "TG-POR": {
+        "median_states_discovered": 27.0,
+        "median_paired_reduction_pct": -37.5,
+        "reduction_ci95": [
+          -48.16,
+          -31.25
+        ],
+        "median_runtime_ms": 12.5572,
+        "median_paired_speedup": 0.64,
+        "speedup_ci95": [
+          0.59,
+          0.69
+        ],
+        "iqr_runtime_ms": 5.9136,
+        "median_traced_mem_kb": 16.76
+      }
+    }
+  },
+  "e4_planning": {
+    "total": 109,
+    "feasible": 83,
+    "infeasible": 26,
+    "optimality_matches": 109
+  },
+  "e5_lab": {
+    "natural_trials": 10,
+    "natural_forbidden_attempts": 3379,
+    "natural_forbidden_allowed": 0,
+    "natural_required_attempts": 5668,
+    "natural_required_allowed": 5668,
+    "planned_trials": 1,
+    "planned_forbidden_attempts": 450,
+    "planned_required_attempts": 756,
+    "conformance_rows": 24
+  },
+  "e7_unknown_count": 9,
+  "e8_status_counts": {
+    "UNSAFE_WITHIN_MODEL": 3204,
+    "SAFE_WITHIN_MODEL": 2796
+  }
+}

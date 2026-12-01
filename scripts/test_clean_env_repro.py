@@ -33,7 +33,7 @@ def main():
 
         # 3. CLI startup & validate
         results.append(run_step([cli_bin, "--help"]))
-        results.append(run_step([cli_bin, "validate", "--scenario", "scenarios/s31"]))
+        results.append(run_step([cli_bin, "validate", "scenarios/s31/initial.yaml"]))
 
         # 4. Exact & Joint verification via CLI
         out_s31 = tmp_dir / "s31_out.json"
@@ -49,7 +49,7 @@ def main():
             "-q",
         ]))
 
-        out_dir = Path("reports/reproducibility")
+        out_dir = Path("reports/final")
         out_dir.mkdir(parents=True, exist_ok=True)
         with open(out_dir / "reproduction_log.json", "w", encoding="utf-8") as f:
             json.dump({"python_version": sys.version, "venv_path": str(venv_dir), "steps": results}, f, indent=2)

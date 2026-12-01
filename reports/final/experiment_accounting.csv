@@ -1,0 +1,8 @@
+experiment_id,unique_input_count,algorithm_count,attempted_runs,completed_runs,unknown_runs,timeout_runs,failed_runs,invalid_runs,excluded_runs,timing_repetitions,reused_run_count,raw_evidence_path
+E0,1000,1,1000,1000,0,0,0,0,0,1,0,experiments/raw/main/E0/e0_semantic_results.csv
+E8,1000,6,6000,6000,0,0,0,0,0,1,0,experiments/raw/main/E8/e8_differential_runs.csv
+E1,70,3,210,210,0,0,0,0,0,1,0,experiments/raw/main/E1/e1_detection_results.csv
+E2/E3/E6/E11,200,6,1920,1920,0,0,0,0,0,5,1920,experiments/raw/main/E2/e2_e3_paired_runs.csv
+E4,109,2,218,218,0,0,0,0,0,1,0,experiments/raw/main/E4/e4_planning_results.csv
+E7,10,4,35,26,9,9,0,0,0,1,0,experiments/raw/main/E7/e7_scalability_results.csv
+E9/E10/E12,3,3,7,7,0,0,0,0,0,1,0,experiments/raw/main/E9/e9_e10_e12_results.csv
