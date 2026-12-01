@@ -110,15 +110,15 @@ def make_fig2():
              fc="#F9EBEA", ec="#922B21", fontsize=6.4)
     draw_arrow(ax, 9.34, 3.02, 10.71, 3.02, "Initial not\npruned", color="#922B21", dy=0.45, fontsize=6.0)
 
-    draw_box(ax, 4.00, 0.20, 5.30, 1.60,
-             "Joint ICEP (Per-Version Block)\n$\\mathrm{MayBlock}=0$ across $D_{e,k}$\n$\\mathrm{JointLower}=\\mathrm{MustPerm}\\vee\\neg 0=\\mathbf{True}$",
-             fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=6.3)
-    draw_arrow(ax, 3.44, 1.65, 3.96, 1.00, "", color="#1E8449")
+    draw_box(ax, 3.95, 0.20, 5.40, 1.60,
+             "Joint ICEP (Per-Version Block)\n$\\mathrm{MayBlock}=0$ across $D_{e,k}$\n$\\mathrm{JointLower}=\\mathrm{MustPermit}\\vee\\neg 0=\\mathbf{True}$",
+             fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=6.0)
+    draw_arrow(ax, 3.44, 1.65, 3.91, 1.00, "", color="#1E8449")
 
-    draw_box(ax, 10.65, 0.20, 3.25, 1.60,
+    draw_box(ax, 10.55, 0.20, 3.35, 1.60,
              "Class H Joint\n1 disc. state\n1 certificate\n0.457 ms (+0.201 chk)",
              fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=6.3)
-    draw_arrow(ax, 9.34, 1.00, 10.61, 1.00, "Pruned", color="#117864", dy=0.40, fontsize=6.2)
+    draw_arrow(ax, 9.39, 1.00, 10.51, 1.00, "Pruned", color="#117864", dy=0.40, fontsize=6.2)
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig2_basic_vs_joint_icep.pdf", bbox_inches="tight")
@@ -147,7 +147,7 @@ def make_fig3():
     ax1.scatter(x, unsafe_spd, s=36, color="#C0392B", marker="s", zorder=3, label="UNSAFE_80")
     ax1.axhline(1.0, color="#555555", linestyle="--", linewidth=0.7, label="TG-EXACT (1x)")
     ax1.set_yscale("log")
-    ax1.set_ylim(0.08, 60000)
+    ax1.set_ylim(0.08, 300000)
     ax1.set_xlim(-0.5, 4.5)
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels, fontsize=6.8)

@@ -46,7 +46,7 @@ Though exact over independent $D(s)$, $\mathrm{JointLower}_d$ and $\mathrm{Upper
 \subsection{Safe-Region Pruning, Certificates, and Complementary Methods}
 If $\mathrm{JointLower}_{\mathrm{eg}}\land\mathrm{JointLower}_{\mathrm{in}}$ holds on $\mathcal{F}_{\mathrm{req}}$ and $\neg(\mathrm{Upper}_{\mathrm{eg}}\land\mathrm{Upper}_{\mathrm{in}})$ holds on $\mathcal{F}_{\mathrm{forb}}$, Domain Containment guarantees no $t\in\mathrm{Reach}_{M_2}(s)$ violates $I$; Joint ICEP prunes the sub-tree and emits a certificate (Fig.~\ref{fig:alg1}).
 
-Separately, \texttt{CertificateChecker} validates each emitted certificate against the trusted scenario, model, state, and invariant context using separate validation logic that recomputes $D(s,e,k)$, $\mathrm{JointLower}_d$, and $\mathrm{Upper}_d$. TemporalGuard also includes \texttt{TG-IPOR}, \texttt{TG-HYBRID}, and experimental \texttt{BMRUP} ($M_4$).
+Separately, \texttt{CertificateChecker} validates each emitted certificate against the trusted scenario, model, state, and invariant context using separate validation logic (sharing core model/predicate implementations) that recomputes $D(s,e,k)$, $\mathrm{JointLower}_d$, and $\mathrm{Upper}_d$. A valid local certificate guarantees safety only for its pruned region; global \textsc{Safe} requires all unexplored regions to be covered. TemporalGuard also includes \texttt{TG-IPOR}, \texttt{TG-HYBRID}, and experimental \texttt{BMRUP} ($M_4$).
 
 \begin{figure}[t]
 \centering

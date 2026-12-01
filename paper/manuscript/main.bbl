@@ -33,7 +33,7 @@ Kang, H., Shin, S.: Verikube: Automatic and efficient verification for
 \bibitem{k8s2025netpol}
 {Kubernetes Documentation}: Network policies.
   \url{https://kubernetes.io/docs/concepts/services-networking/network-policies/}
-  (2025), accessed: 2026-12-01
+  (2025), accessed Dec. 1, 2026
 
 \bibitem{larsen2023allsynth}
 Larsen, K.G., Mariegaard, A., Schmid, S., Srba, J.: {AllSynth}: A {BDD}-based
