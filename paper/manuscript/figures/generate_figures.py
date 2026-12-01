@@ -66,7 +66,9 @@ def make_fig1():
     draw_box(ax, 5.10, 3.15, 3.80, 1.25,
              "Atomic $M_0$ Check\nSees only $\\{C_0, C^\\star\\}$\nMisses intermediate skew",
              fc="#F9EBEA", ec="#922B21", fontsize=6.8)
-    draw_arrow(ax, 3.24, 2.65, 5.06, 3.70, "Atomic jump", color="#922B21", dy=0.38, fontsize=6.4)
+    draw_arrow(ax, 3.24, 2.65, 5.06, 3.70, "", color="#922B21")
+    ax.text(3.85, 3.60, "Atomic jump", ha="center", va="center", fontsize=6.4, color="#922B21",
+            bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
     draw_box(ax, 4.50, 0.15, 5.00, 1.75,
              "Modeled $M_2$ State (UNSAFE)\nDELETE(pol-a) commits on db\nbefore CREATE(pol-b) commits\nSEC-001: frontend $\\rightarrow$ db:5432 allowed",
@@ -77,7 +79,9 @@ def make_fig1():
              "Target $C^\\star$ (SAFE)\npol-b isolates db\nfrontend $\\rightarrow$ db:5432\ndenied",
              fc="#EAFAF1", ec="#1E8449", fontweight="bold", fontsize=6.8)
     draw_arrow(ax, 8.94, 3.70, 10.76, 2.65, "", color="#922B21")
-    draw_arrow(ax, 9.54, 1.05, 10.76, 1.85, "pol-b commits", color="#1E8449", dy=-0.42, fontsize=6.4)
+    draw_arrow(ax, 9.54, 1.05, 10.76, 1.85, "", color="#1E8449")
+    ax.text(10.55, 0.95, "pol-b commits", ha="center", va="center", fontsize=6.4, color="#1E8449",
+            bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig1_async_transition.pdf", bbox_inches="tight")
