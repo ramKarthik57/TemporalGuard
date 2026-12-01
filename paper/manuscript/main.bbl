@@ -1,0 +1,64 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{cousot1977abstract}
+Cousot, P., Cousot, R.: Abstract interpretation: A unified lattice model for
+  static analysis of programs by construction or approximation of fixpoints.
+  In: 4th ACM SIGACT-SIGPLAN Symposium on Principles of Programming Languages
+  (POPL). pp. 238--252. ACM (1977). \doi{10.1145/512950.512973}
+
+\bibitem{dong2024npv}
+Dong, S., Xie, Y., Zhao, J., Qiu, K.: {NPV}: Fast network policy verification
+  for cloud-native networking. In: IEEE 44th International Conference on
+  Distributed Computing Systems (ICDCS). pp. 461--472. IEEE (2024).
+  \doi{10.1109/ICDCS60910.2024.00050}
+
+\bibitem{flanagan2005dynamic}
+Flanagan, C., Godefroid, P.: Dynamic partial-order reduction for model checking
+  software. In: 32nd ACM SIGPLAN-SIGACT Symposium on Principles of Programming
+  Languages (POPL). pp. 110--121. ACM (2005). \doi{10.1145/1040305.1040315}
+
+\bibitem{foerster2018survey}
+Foerster, K.T., Schmid, S., Vissicchio, S.: Survey of consistent
+  software-defined network updates. IEEE Communications Surveys \& Tutorials
+  \textbf{21}(2),  1435--1461 (2018). \doi{10.1109/COMST.2018.2876749}
+
+\bibitem{kang2022verikube}
+Kang, H., Shin, S.: Verikube: Automatic and efficient verification for
+  container network policies. IEICE Transactions on Information and Systems
+  \textbf{E105-D}(12),  2131--2134 (2022). \doi{10.1587/transinf.2022EDL8046}
+
+\bibitem{li2022kano}
+Li, Y., Hu, X., Jia, C., Wang, K., Li, J.: Kano: Efficient cloud native network
+  policy verification. IEEE Transactions on Network and Service Management
+  \textbf{20}(3),  3747--3764 (2022). \doi{10.1109/TNSM.2022.3217438}
+
+\bibitem{li2020kano}
+Li, Y., Jia, C., Hu, X., Li, J.: Kano: Efficient cloud native network policy
+  verification. In: 2020 IEEE Symposium on High-Performance Interconnects
+  (HOTI). pp. 27--34. IEEE (2020). \doi{10.1109/HOTI51249.2020.00024}
+
+\bibitem{mcclurg2015efficient}
+McClurg, J., Hojjat, H., Cern{\'y}, P., Foster, N.: Efficient synthesis of
+  network updates. In: ACM SIGPLAN Conference on Programming Language Design
+  and Implementation (PLDI). pp. 196--207. ACM (2015).
+  \doi{10.1145/2737924.2737984}
+
+\bibitem{peled1993all}
+Peled, D.: All from one, one for all: On model checking using representatives.
+  In: Computer Aided Verification (CAV). LNCS, vol.~697, pp. 409--423. Springer
+  (1993). \doi{10.1007/3-540-56922-7_34}
+
+\bibitem{reitblatt2012abstractions}
+Reitblatt, M., Foster, N., Rexford, J., Schlesinger, C., Walker, D.:
+  Abstractions for network update. In: ACM SIGCOMM Conference. pp. 323--334.
+  ACM (2012). \doi{10.1145/2342356.2342427}
+
+\bibitem{schmid2023allsynth}
+Schmid, S., Canini, M., Foerster, K.T.: {AllSynth}: A {BDD}-based approach for
+  network update synthesis. Computer Networks  \textbf{224},  109587 (2023).
+  \doi{10.1016/j.comnet.2023.109587}
+
+\end{thebibliography}

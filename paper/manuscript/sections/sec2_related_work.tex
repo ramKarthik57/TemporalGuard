@@ -1,0 +1,4 @@
+\section{Related Work}
+\label{sec:related}
+
+Kano~\cite{li2020kano,li2022kano}, Verikube~\cite{kang2022verikube}, and NPV~\cite{dong2024npv} verify Kubernetes or container policies over converged snapshots using selector graphs or SMT/BDD encodings, but omit per-endpoint asynchronous skew during multi-op rollouts. Consistent SDN update synthesis~\cite{reitblatt2012abstractions,foerster2018survey,mcclurg2015efficient,schmid2023allsynth} preserves invariants across switch updates, whereas Kubernetes isolation is non-monotonic under policy addition/removal. Joint ICEP adapts abstract interpretation~\cite{cousot1977abstract} to future-version domains, complemented by partial-order reduction~\cite{peled1993all,flanagan2005dynamic} (\texttt{TG-IPOR}).

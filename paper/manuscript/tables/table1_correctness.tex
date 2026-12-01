@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Correctness, Detection, and Laboratory Conformance Summary.}
+\label{tab:correctness}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Study / Suite} & \textbf{Scope} & \textbf{Observed Outcome} & \textbf{Provenance} \\
+\midrule
+Semantic oracle ($E_0$) / Containment & 1,000 (+30 edge) / 28,224 checks & 1,000/1,000 exact; 0 containment viol. & Hist.\ (\texttt{f69ab28}) \\
+Boolean domain / Differential ($E_8$) & 2,801 tuples / 6,000 runs & 26 strict Joint gains; 0 diff.\ discr.\ (3,204 replays) & Hist.\ (\texttt{f69ab28}) \\
+Detection ($E_1$, S01--S70) & $M_0$ vs.\ $M_1$ vs.\ $M_2$ & 36 $M_0$-safe/$M_2$-unsafe; 25 $M_1$-safe/$M_2$-unsafe & Hist.\ (\texttt{f69ab28}) \\
+Automated regression & CPU-only test suite & 89/89 passing (83/83 indep.) & Final (\texttt{1dc8f59}) \\
+Lab static / natural ($E_5$) & Kind/K8s v1.32.2/Cilium v1.17.0 & 24/24 static; 10 trials, 0/3,379 leaks, 5,668/5,668 req. & Hist.\ pilot \\
+\bottomrule
+\end{tabular}}
+\end{table}

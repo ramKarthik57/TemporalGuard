@@ -1,0 +1,13 @@
+\section{Introduction}
+\label{sec:intro}
+
+Kubernetes \texttt{NetworkPolicy} resources govern east-west traffic via label selectors and additive allow rules. During multi-policy rollouts, the API server and CNI agents propagate creates, updates, and deletions asynchronously to per-endpoint views, so transitioning from a safe initial configuration $C_0$ to a safe target $C^\star$ can expose intermediate invariant violations (Fig.~\ref{fig:async_problem}).
+
+Existing verifiers such as Kano~\cite{li2020kano,li2022kano}, Verikube~\cite{kang2022verikube}, and NPV~\cite{dong2024npv} primarily check converged snapshots, leaving asynchronous endpoint-view skew unmodeled. Consistent SDN update synthesis~\cite{reitblatt2012abstractions,foerster2018survey,mcclurg2015efficient,schmid2023allsynth} handles multi-step forwarding updates, but not Kubernetes semantics where policy absence defaults to allow-all and adding one selecting policy flips an endpoint to default-deny. We formalize an asynchronous endpoint-view model ($M_2$) for Layer~4 TCP \texttt{NetworkPolicy} rollouts and introduce \emph{Joint ICEP} (Invariant-Guided Connectivity Envelope Pruning), TemporalGuard's primary contribution, which builds conservative future-version domains and correlates selection and permission via $\mathrm{Block}_k$ and $\mathrm{JointLower}$ to prune safe sub-trees with checkable certificates.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/fig1_async_transition.pdf}
+\caption{Asynchronous rollout ($M_2$) vs.\ atomic verification ($M_0$). Out-of-order endpoint commits expose transient violations missed by initial/target checks.}
+\label{fig:async_problem}
+\end{figure}

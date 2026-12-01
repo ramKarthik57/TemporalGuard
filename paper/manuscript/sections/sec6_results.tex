@@ -1,0 +1,18 @@
+\section{Results and Discussion}
+\label{sec:results}
+
+\paragraph{Correctness, Detection, and Laboratory Findings ($E_0,E_1,E_5,E_8$).}
+Historical runs achieved 1,000/1,000 oracle matches ($E_0$), 28,224/28,224 containment checks, 2,801/2,801 Boolean checks (26 strict Joint gains), and 6,000/6,000 differential agreements ($E_8$, 0 discrepancies, 3,204 replays). In $E_1$ (S01--S70), $M_0$ flagged 23 unsafe and $M_1$ 34, whereas $M_2$ found 59---exposing 36 $M_0$-safe/$M_2$-unsafe and 25 $M_1$-safe/$M_2$-unsafe races (Table~\ref{tab:correctness}). At \texttt{1dc8f59}, 89/89 tests pass (83/83 indep.). In the Kind v0.27.0/K8s v1.32.2/Cilium v1.17.0 pilot ($E_5$), 24/24 static probes matched, and 10 natural trials had 3,379 forbidden (0 leaks) and 5,668 required (all received) attempts; this neither proves a Cilium bug nor rules out sub-35.6\,ms (28.1\,Hz) windows or equates a 1,020\,ms wait to an $M_4$ barrier.
+
+\paragraph{Class H Precision (Final \texttt{1dc8f59} \& Independent Reproduction).}
+On 20 Class~H three-op instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP explores 3,410 states and 1,610 certs (1,422.120\,ms local search+cert; 308.292\,ms indep.\ search). Joint ICEP collapses this to \textbf{1 state} and \textbf{1 cert} (\textbf{99.9707\% reduction}) in 0.457\,ms search+cert plus 0.201\,ms checking (20/20 valid); indep.\ reproduction confirmed 1 state, 0.332\,ms search, 0.061\,ms checking (0.392\,ms total), and 20/20 accepted certs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\linewidth]{figures/fig3_eval_performance.pdf}
+\caption{(a) Historical $E_2/E_3$ speedup (\texttt{f69ab28}). (b) Class~H 3-op precision (\texttt{1dc8f59} \& indep.).}
+\label{fig:eval_perf}
+\end{figure}
+
+\paragraph{Historical Speedup, Negative Results, and Threats to Validity.}
+On SAFE\_120 (\texttt{f69ab28}), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB, yielding 986.40$\times$ speedup (conditional bootstrap 95\% CI $[945.04\times, 1016.64\times]$). In $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown}. On UNSAFE\_80, Joint ICEP drops to \textbf{0.75$\times$} (7.88 vs.\ 6.39\,ms) as counterexamples occur in 17 states. \texttt{TG-IPOR} reached 7.14$\times$ (SAFE\_120) and 0.61$\times$ (UNSAFE\_80); experimental \texttt{BMRUP} matched 109/109 fixed-order $M_4$ plans (83 feasible, 26 infeasible). Threats to validity: fixed inventories, restricted TCP semantics, abstract $M_2$ transitions, template-shared workloads (not 1,000 independent graphs), historical \texttt{f69ab28} provenance, resource-limited baselines, partial CNI correspondence, and experimental \texttt{BMRUP} guarantees.

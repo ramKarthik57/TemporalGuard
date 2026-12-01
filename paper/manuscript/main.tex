@@ -1,0 +1,38 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+
+\emergencystretch 1.5em
+
+\begin{document}
+
+\title{Temporal Invariant-Guided Verification of Transient Network Policy Violations in Kubernetes}
+\titlerunning{TemporalGuard: Transient Network Policy Verification}
+
+\input{authors.tex}
+
+\maketitle
+
+\begin{abstract}
+\texttt{NetworkPolicy} updates in Kubernetes propagate asynchronously across per-endpoint views, creating intermediate states where required traffic may be blocked or forbidden traffic exposed even when initial and target snapshots are safe. Static or converged-state verifiers miss these rollout races, while exact exploration suffers from interleaving explosion. We formalize an asynchronous endpoint-view model ($M_2$) for Layer~4 TCP \texttt{NetworkPolicy} rollouts and introduce \emph{Joint ICEP} (Invariant-Guided Connectivity Envelope Pruning), which builds conservative future-version domains and correlates selection and permission via $\mathrm{Block}_k = \mathrm{Select}_k \land \neg\mathrm{Permit}_k$ and $\mathrm{JointLower} = \mathrm{MustPermit} \lor \neg\mathrm{MayBlock}$ to prune safe sub-trees with checkable certificates. On 20 targeted three-operation Class~H instances, Joint ICEP cuts discovered states from 3,410 to 1 (99.9707\%, independently reproduced) with 20/20 validated certificates. Within our fixed-inventory TCP model, historical evaluation (9,390 CPU runs) also shows 986.40$\times$ median speedup on safe workloads and a 0.75$\times$ slowdown on early-unsafe workloads.
+\keywords{Kubernetes \and NetworkPolicy \and Asynchronous Verification \and Safe-Region Pruning}
+\end{abstract}
+
+\input{sections/sec1_introduction.tex}
+\input{sections/sec2_related_work.tex}
+\input{sections/sec3_problem_formulation.tex}
+\input{sections/sec4_methodology.tex}
+\input{sections/sec5_evaluation.tex}
+\input{sections/sec6_results.tex}
+\input{sections/sec7_conclusion.tex}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,7 @@
+\section{Experimental Evaluation}
+\label{sec:eval}
+
+We separate the \emph{historical campaign} (\texttt{f69ab28}, 9,390 CPU runs, config SHA-256 \texttt{4790a0cd...}) from the \emph{final release} (\texttt{1dc8f59}), which fixed audit defects and separated certificate checking without rerunning historical jobs. Template-generated TCP instances compare \texttt{TG-EXACT}, \texttt{TG-POR}, \texttt{TG-IPOR}, \texttt{TG-ENV-BASIC}, \texttt{TG-ENV-JOINT}, and \texttt{TG-HYBRID} under fail-closed limits (\textsc{Unknown} on exhaustion). In $E_2/E_3$ (120 safe, 80 unsafe), 30 scenarios used 5 reps/algorithm and 170 used 1 rep (1,920 runs); heap was measured via \texttt{tracemalloc} in KiB ($/1024$, not RSS). In \texttt{1dc8f59} Class~H (20 three-op instances), search+cert creation is timed separately from \texttt{CertificateChecker}.
+
+\input{tables/table1_correctness.tex}
+\input{tables/table2_performance.tex}

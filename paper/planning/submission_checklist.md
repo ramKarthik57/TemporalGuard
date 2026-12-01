@@ -1,11 +1,12 @@
-# ICICC 2027 Submission-Readiness Checklist
+# TemporalGuard — ICICC 2027 Submission Checklist
 
-- [x] Official Springer proceedings LaTeX template downloaded (`paper/template/springer_proceedings_latex_v8.zip`).
-- [x] `llncs.cls` (v2.25) and `splncs04.bst` verified compiling in WSL2 `pdflatex` + `bibtex`.
-- [x] All 11 core bibliography DOIs/authors/venues verified via web search (`references.bib` corrected).
-- [x] 6-page manuscript budget and outline aligned to authoritative `research_factsheet.md`.
-- [ ] Draft complete 6-page LaTeX manuscript (`paper/manuscript/main.tex`) after Phase 9A approval.
-- [ ] Verify exact 6-page A4 PDF output with zero overfull/underfull errors.
-- [ ] Double-blind anonymization check (zero author/affiliation/repo leaks in review PDF).
-- [ ] Turnitin / iThenticate similarity check (`< 15%`) by author prior to CMT upload.
-- [ ] Confirm active CMT submission deadline (December 5, 2026 working deadline) and track page-limit policy with ICICC 2027 chairs.
+- [x] Official Springer LNNS template (`llncs.cls` v2.25, `splncs04.bst`) verified.
+- [x] Complete 6-page manuscript compiled (`paper/manuscript/main.pdf`, 6 pages exact).
+- [x] All 11 bibliography entries verified and cited (`paper/manuscript/references.bib`).
+- [x] Historical (`f69ab28`) vs. final (`1dc8f59`) vs. independent results strictly separated.
+- [x] Negative results (`0.75x` UNSAFE\_80, `9/10` `UNKNOWN` in $E_7$) and threats to validity retained.
+- [x] Visual inspection of all 6 PDF pages completed (`compilation_report.md`).
+- [x] Review PDF & clean LaTeX source archive exported to `paper/exports/`.
+- [ ] **Author Action:** Confirm 6-page submission eligibility with ICICC 2027 chairs.
+- [ ] **Author Action:** Populate real author metadata in `paper/manuscript/authors.tex`, recompile, and re-verify 6-page count.
+- [ ] **Author Action:** Run Turnitin/iThenticate similarity check (`< 15%` required) via an approved service before CMT submission.
