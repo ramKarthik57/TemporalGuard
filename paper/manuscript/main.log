@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.19)  1 DEC 2026 12:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.19)  1 DEC 2026 12:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -504,30 +504,27 @@ Underfull \hbox (badness 1314) in paragraph at lines 23--24
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
 dvips/cm-super/cm-super-t1.enc}{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-su
 per-ts1.enc}]
-<figures/fig1_async_transition.pdf, id=37, 356.20679pt x 147.12968pt>
+<figures/fig1_async_transition.pdf, id=37, 345.8711pt x 161.58366pt>
 File: figures/fig1_async_transition.pdf Graphic file (type pdf)
 <use figures/fig1_async_transition.pdf>
 Package pdftex.def Info: figures/fig1_async_transition.pdf  used on input line 
 10.
-(pdftex.def)             Requested size: 347.12354pt x 143.38463pt.
+(pdftex.def)             Requested size: 347.12354pt x 162.17993pt.
 )
-(./sections/sec2_related_work.tex
-Underfull \vbox (badness 2418) has occurred while \output is active []
-
- [2 <./figures/fig1_async_transition.pdf>]) (./sections/sec3_problem_formulatio
-n.tex
+(./sections/sec2_related_work.tex [2 <./figures/fig1_async_transition.pdf>])
+(./sections/sec3_problem_formulation.tex
 Overfull \hbox (38.95648pt too wide) in paragraph at lines 18--19
 \T1/cmr/m/n/10 Canonical state $\OML/cmm/m/it/10 s \OT1/cmr/m/n/10 = ([]\OML/cm
 m/m/it/10 ; []; []; [];
  []
 
 [3]) (./sections/sec4_methodology.tex
-<figures/fig2_basic_vs_joint_icep.pdf, id=142, 358.46523pt x 136.28917pt>
+<figures/fig2_basic_vs_joint_icep.pdf, id=142, 353.09402pt x 147.12968pt>
 File: figures/fig2_basic_vs_joint_icep.pdf Graphic file (type pdf)
 <use figures/fig2_basic_vs_joint_icep.pdf>
 Package pdftex.def Info: figures/fig2_basic_vs_joint_icep.pdf  used on input li
 ne 9.
-(pdftex.def)             Requested size: 347.12354pt x 131.98613pt.
+(pdftex.def)             Requested size: 347.12354pt x 144.65306pt.
  [4]
 Overfull \hbox (30.64064pt too wide) in paragraph at lines 31--37
 []\T1/cmr/m/it/10 For any nonempty in-de-pen-dent prod-uct do-main $\OML/cmm/m/
@@ -581,14 +578,14 @@ ches ($\OML/cmm/m/it/10 E[]$\T1/cmr/m/n/10 ),
  []
 
 [7]
-<figures/fig3_eval_performance.pdf, id=231, 358.05182pt x 135.74709pt>
+<figures/fig3_eval_performance.pdf, id=230, 354.68199pt x 157.3179pt>
 File: figures/fig3_eval_performance.pdf Graphic file (type pdf)
 <use figures/fig3_eval_performance.pdf>
 Package pdftex.def Info: figures/fig3_eval_performance.pdf  used on input line 
 11.
-(pdftex.def)             Requested size: 347.12354pt x 131.61028pt.
- [8 <./figures/fig3_eval_performance.pdf>]) (./sections/sec7_conclusion.tex) (.
-/main.bbl [9]
+(pdftex.def)             Requested size: 347.12354pt x 153.97604pt.
+ [8 <./figures/fig3_eval_performance.pdf>]) (./sections/sec7_conclusion.tex) [9
+] (./main.bbl
 Underfull \hbox (badness 1087) in paragraph at lines 34--37
 []\T1/cmr/m/n/9 Kubernetes Doc-u-men-ta-tion: Net-work poli-cies. []$\T1/cmtt/m
 /n/9 https : / / kubernetes . io / docs /
@@ -605,11 +602,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  10680 strings out of 469514
  159666 string characters out of 5470071
- 577181 words of memory out of 5000000
+ 578185 words of memory out of 5000000
  39099 multiletter control sequences out of 15000+600000
  646659 words of font info for 86 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,19n,79p,1406b,592s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,19n,79p,1406b,458s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texli
@@ -635,10 +632,10 @@ onts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm
 -super/sfti0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb>
 </usr/share/texmf/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf/fo
 nts/type1/public/cm-super/sftt1000.pfb>
-Output written on main.pdf (10 pages, 572090 bytes).
+Output written on main.pdf (10 pages, 576190 bytes).
 PDF statistics:
- 432 PDF objects out of 1000 (max. 8388607)
- 305 compressed objects within 4 object streams
+ 439 PDF objects out of 1000 (max. 8388607)
+ 309 compressed objects within 4 object streams
  62 named destinations out of 1000 (max. 500000)
  24 words of extra memory for PDF output out of 10000 (max. 10000000)
 

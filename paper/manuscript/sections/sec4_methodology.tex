@@ -37,7 +37,7 @@ For any nonempty independent product domain $D = \prod_{k\in K} D_{e,k}$:
 \end{theorem}
 \begin{proof}
 (1)~$(\Rightarrow)$ $\mathrm{MustPermit}_d(D)$ gives a permitting $k^\star$ on $D_{e,k^\star}$; $\neg\mathrm{MayBlock}_d(D)$ ensures $\mathrm{Select}_k(v)$ implies $\mathrm{Permit}_k(v)$, so $\mathrm{DirAllowed}_d(\pi,f)=1$. $(\Leftarrow)$ If $\neg\mathrm{MustPermit}_d(D)\land\mathrm{MayBlock}_d(D)$, pick blocking $v_{k^\star}$ and nonpermitting $v_k$ ($k\neq k^\star$); by independence $\pi\in D$ denies $f$.
-(2)~$(\Rightarrow)$ $\mathrm{MayPermit}_d(D)$ gives permitting $v_{k^\star}$, or $\neg\mathrm{MustSelect}_d(D)$ gives nonselecting $v_k$ for all $k$; independence yields an allowing $\pi\in D$. $(\Leftarrow)$ Otherwise $\mathrm{MustSelect}_d(D)\land\neg\mathrm{MayPermit}_d(D)$ makes all $\pi\in D$ deny $f$.
+(2)~$(\Rightarrow)$ $\mathrm{MayPermit}_d(D)$ gives permitting $v_{k^\star}$, or $\neg\mathrm{MustSelect}_d(D)$ gives nonselecting $v_k$ for all $k$; independence yields an allowing $\pi\in D$. $(\Leftarrow)$ Otherwise $\neg\mathrm{Upper}_d(D) \iff \mathrm{MustSelect}_d(D)\land\neg\mathrm{MayPermit}_d(D)$, making all $\pi\in D$ deny $f$.
 (3)~$\mathrm{Block}_k(v)\Rightarrow\mathrm{Select}_k(v)$ yields $\neg\mathrm{MaySelect}_d(D)\Rightarrow\neg\mathrm{MayBlock}_d(D)$. \qed
 \end{proof}
 

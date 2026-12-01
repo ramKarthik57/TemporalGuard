@@ -9,12 +9,12 @@ In Kind v0.27.0 / Kubernetes v1.32.2 / Cilium v1.17.0 ($E_5$), 24/24 static prob
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig3_eval_performance.pdf}
-\caption{(a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search+certificate generation and separate checking (Revised~v2).}
+\caption{(a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search and certificate generation and separate checking (Revised~v2).}
 \label{fig:eval_perf}
 \end{figure}
 
 \subsection{Targeted Class H Precision (Revised~v2 \& Independent)}
-On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP visits 3,410 states and emits 1,610 certificates (1,422.120\,ms local; 308.292\,ms independent). Joint ICEP visits \textbf{1 state} (\textbf{99.9707\%} reduction) and emits \textbf{1 certificate}, with separate medians of 0.457\,ms search+generation and 0.201\,ms checking (20/20 valid). Independent reproduction confirmed 1 state, 0.332\,ms search+generation, 0.061\,ms checking, and 20/20 valid certificates.
+On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP visits 3,410 states and emits 1,610 certificates (1,422.120\,ms local; 308.292\,ms independent). Joint ICEP visits \textbf{1 state} (\textbf{99.9707\%} reduction) and emits \textbf{1 certificate}, with separate medians of 0.457\,ms search + generation and 0.201\,ms checking (20/20 valid). Independent reproduction confirmed 1 state, 0.332\,ms search + generation, 0.061\,ms checking, and 20/20 valid certificates.
 
 \subsection{Historical Performance, Slowdowns, and Complementary Methods}
 On SAFE\_120 (Baseline~v1), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB (986.40$\times$ speedup; corpus 95\% CI $[945.04\times, 1016.64\times]$); in $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown}. On UNSAFE\_80, Joint ICEP yields \textbf{0.75$\times$ median paired speedup, indicating a slowdown} (7.88 vs.\ 6.39\,ms; counterexamples within 17 states), because envelope construction adds overhead when violations occur early.
