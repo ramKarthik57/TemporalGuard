@@ -1,0 +1,12 @@
+{
+  "random_seed": 2026,
+  "unique_scenarios": 1000,
+  "total_algorithm_runs": 6000,
+  "completed_exact_runs": 1000,
+  "completed_optimized_runs": 5000,
+  "unknown_runs": 0,
+  "failed_runs": 0,
+  "conclusive_agreements": 5000,
+  "conclusive_disagreements": 0,
+  "validated_counterexamples": 5580
+}

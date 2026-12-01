@@ -87,7 +87,14 @@ class HybridVerifier:
         if not ok and inv_v and flow_v:
             now_ns = perf_counter_ns()
             metrics.runtime_ns = now_ns - start_ns
-            ce = CounterexampleTrace(inv_v.invariant_id, flow_v, self._model.model_name, s0, s0, ())
+            ce = CounterexampleTrace(
+                invariant_id=inv_v.invariant_id,
+                violating_flow=flow_v,
+                initial_state=s0,
+                steps=(),
+                final_violating_state=s0,
+                model_name=self._model.model_name,
+            )
             return VerificationResult(
                 status=VerificationStatus.UNSAFE_WITHIN_MODEL,
                 model_name=self._model.model_name,
@@ -249,7 +256,10 @@ class HybridVerifier:
             ep = invisible_commits[0].endpoint
             ample = [a for a in invisible_commits if a.endpoint == ep]
             other_actions = [a for a in enabled if a not in ample]
-            if all(all(self.analyzer.are_actions_independent(a_amp, a_oth) for a_oth in other_actions) for a_amp in ample):
+            if (
+                not self.analyzer.has_future_dependent_op(state, ample, self._model)
+                and all(all(self.analyzer.are_actions_independent(a_amp, a_oth) for a_oth in other_actions) for a_amp in ample)
+            ):
                 return ample
 
         return enabled

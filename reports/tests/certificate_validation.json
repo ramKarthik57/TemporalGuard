@@ -1,0 +1,36 @@
+{
+  "adversarial_dimensions_tested": 7,
+  "all_tampered_certificates_rejected": true,
+  "tamper_defense_class": "Zero-Trust Independent Mathematical Recomputation",
+  "recomputed_hash_bypass_possible": false,
+  "results": {
+    "state_hash_mismatch": {
+      "rejected": true,
+      "reason": "STATE_MISMATCH: Certificate state_hash 0000000000000000000000000000000000000000000000000000000000000000 != f4e81c0b67fa8e713caa282bdcf9eb41538fd80c83239700ea0dce4ab742e5fe"
+    },
+    "model_mismatch": {
+      "rejected": true,
+      "reason": "MODEL_MISMATCH: Certificate model M1_CONVERGED != M2_ASYNCHRONOUS"
+    },
+    "missing_invariants": {
+      "rejected": true,
+      "reason": "INCOMPLETE_INVARIANTS: Missing invariants {'INV-1'}"
+    },
+    "unsafe_proof": {
+      "rejected": true,
+      "reason": "UNSAFE_PROOF: Flow default/web->default/api:80 marked is_safe=False"
+    },
+    "invalid_upper_bound": {
+      "rejected": true,
+      "reason": "INVALID_BOUND: forbidden-connectivity requires upper_bound=False, got True"
+    },
+    "missing_flow_proof": {
+      "rejected": true,
+      "reason": "MISSING_FLOW_PROOF: Flow default/web->default/api:80 has no proof in certificate"
+    },
+    "recalculation_discrepancy": {
+      "rejected": true,
+      "reason": "CLAIMED_BOUND_MISMATCH: For flow default/web->default/api:80, certificate claimed (low=False, up=False) but recomputation yielded (low=False, up=True)"
+    }
+  }
+}

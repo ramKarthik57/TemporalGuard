@@ -1,0 +1,17 @@
+{
+  "localhost_only": true,
+  "bind_address": "127.0.0.1",
+  "port": 8509,
+  "startup_time_seconds": 7.136,
+  "rss_memory_mb": 151.37,
+  "screenshots_captured": [
+    "reports\\dashboard\\01_research_overview.png"
+  ],
+  "module_checks": [
+    {
+      "module": "1. Research Overview",
+      "status": "PASSED",
+      "screenshot": "reports\\dashboard\\01_research_overview.png"
+    }
+  ]
+}

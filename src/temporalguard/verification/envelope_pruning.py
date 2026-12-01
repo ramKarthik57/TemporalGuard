@@ -89,7 +89,14 @@ class EnvelopePruningVerifier:
         if not ok and inv_v and flow_v:
             now_ns = perf_counter_ns()
             metrics.runtime_ns = now_ns - start_ns
-            ce = CounterexampleTrace(inv_v.invariant_id, flow_v, self._model.model_name, s0, s0, ())
+            ce = CounterexampleTrace(
+                invariant_id=inv_v.invariant_id,
+                violating_flow=flow_v,
+                initial_state=s0,
+                steps=(),
+                final_violating_state=s0,
+                model_name=self._model.model_name,
+            )
             return VerificationResult(
                 status=VerificationStatus.UNSAFE_WITHIN_MODEL,
                 model_name=self._model.model_name,

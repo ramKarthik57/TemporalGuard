@@ -1,5 +1,5 @@
 from __future__ import annotations
-from typing import Sequence, Mapping
+from typing import Sequence, Mapping, TYPE_CHECKING
 from temporalguard.models.pod import Pod
 from temporalguard.models.policy import (
     PolicyIdentity,
@@ -9,8 +9,10 @@ from temporalguard.models.policy import (
 )
 from temporalguard.models.state import CanonicalState, PendingEvent
 from temporalguard.models.transition import Action, ActionType
-from temporalguard.planning.models import DeploymentPlan, PlanBatch
 from temporalguard.transitions.base import TransitionModel
+
+if TYPE_CHECKING:
+    from temporalguard.planning.models import DeploymentPlan, PlanBatch
 
 
 class ModelM4(TransitionModel):

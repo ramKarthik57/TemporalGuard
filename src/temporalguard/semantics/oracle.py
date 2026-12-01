@@ -2,15 +2,45 @@ from __future__ import annotations
 from typing import Mapping, Sequence
 from temporalguard.models.namespace import Namespace
 from temporalguard.models.pod import Pod
-from temporalguard.models.policy import PolicyVersion
+from temporalguard.models.policy import PolicyVersion, LabelSelector
 from temporalguard.models.flow import Flow
 
 
 class IndependentSemanticOracle:
     """
     Independent reference semantic oracle for differential testing.
-    Uses an independent, direct rule-evaluation logic without shared code paths.
+    Uses completely separate, direct rule-evaluation logic without shared code paths,
+    implementing an independent matcher for both matchLabels and matchExpressions.
     """
+
+    @staticmethod
+    def _oracle_matches_selector(sel: LabelSelector | None, labels: Mapping[str, str]) -> bool:
+        if sel is None or sel.is_empty:
+            return True
+        # Direct matchLabels check
+        for k, v in sel.match_labels:
+            if labels.get(k) != v:
+                return False
+        # Direct matchExpressions check
+        for expr in sel.match_expressions:
+            k = expr.key
+            op = expr.operator
+            val = labels.get(k)
+            if op == "In":
+                if val is None or val not in expr.values:
+                    return False
+            elif op == "NotIn":
+                if val is not None and val in expr.values:
+                    return False
+            elif op == "Exists":
+                if k not in labels:
+                    return False
+            elif op == "DoesNotExist":
+                if k in labels:
+                    return False
+            else:
+                return False
+        return True
 
     @classmethod
     def evaluate_oracle_connectivity(
@@ -33,13 +63,7 @@ class IndependentSemanticOracle:
             if pol.identity.namespace != src_ns:
                 continue
             if "Egress" in pol.policy_types:
-                # Direct matchLabels check
-                match = True
-                for k, v in pol.pod_selector.match_labels:
-                    if src_labels.get(k) != v:
-                        match = False
-                        break
-                if match:
+                if cls._oracle_matches_selector(pol.pod_selector, src_labels):
                     egress_isolating_policies.append(pol)
 
         if not egress_isolating_policies:
@@ -74,16 +98,10 @@ class IndependentSemanticOracle:
                             if peer.namespace_selector is None and dest_pod.namespace != pol.identity.namespace:
                                 pod_ok = False
                             else:
-                                for k, v in peer.pod_selector.match_labels:
-                                    if dest_pod.get_labels_dict().get(k) != v:
-                                        pod_ok = False
-                                        break
+                                pod_ok = cls._oracle_matches_selector(peer.pod_selector, dest_pod.get_labels_dict())
                         ns_ok = True
                         if peer.namespace_selector is not None:
-                            for k, v in peer.namespace_selector.match_labels:
-                                if dest_ns_labels.get(k) != v:
-                                    ns_ok = False
-                                    break
+                            ns_ok = cls._oracle_matches_selector(peer.namespace_selector, dest_ns_labels)
                         if pod_ok and ns_ok:
                             egress_decision = True
                             break
@@ -106,12 +124,7 @@ class IndependentSemanticOracle:
             if pol.identity.namespace != dst_ns:
                 continue
             if "Ingress" in pol.policy_types:
-                match = True
-                for k, v in pol.pod_selector.match_labels:
-                    if dst_labels.get(k) != v:
-                        match = False
-                        break
-                if match:
+                if cls._oracle_matches_selector(pol.pod_selector, dst_labels):
                     ingress_isolating_policies.append(pol)
 
         if not ingress_isolating_policies:
@@ -144,20 +157,14 @@ class IndependentSemanticOracle:
                             if peer.namespace_selector is None and source_pod.namespace != pol.identity.namespace:
                                 pod_ok = False
                             else:
-                                for k, v in peer.pod_selector.match_labels:
-                                    if source_pod.get_labels_dict().get(k) != v:
-                                        pod_ok = False
-                                        break
+                                pod_ok = cls._oracle_matches_selector(peer.pod_selector, source_pod.get_labels_dict())
                         ns_ok = True
                         if peer.namespace_selector is not None:
-                            for k, v in peer.namespace_selector.match_labels:
-                                if src_ns_labels.get(k) != v:
-                                    ns_ok = False
-                                    break
+                            ns_ok = cls._oracle_matches_selector(peer.namespace_selector, src_ns_labels)
                         if pod_ok and ns_ok:
                             ingress_decision = True
                             break
-                    if ingress_decision:
+                    if egress_decision:
                         break
                 if ingress_decision:
                     break

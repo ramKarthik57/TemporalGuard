@@ -66,23 +66,28 @@ class DependencyAnalyzer:
         """
         An action is visible to invariant set if its execution can alter connectivity
         for any monitored invariant flow.
+        Conservative C2 check: any action on a monitored endpoint is treated as visible
+        (including REPLACE/DELETE that may remove isolation), while COMMIT_ENDPOINT on
+        unmonitored endpoints is guaranteed property-invisible.
         """
         if action.action_type == ActionType.COMMIT_ENDPOINT:
-            # If the endpoint is not monitored in any invariant flow, action is property-invisible!
             if action.endpoint not in self.monitored_endpoints:
                 return False
-
-            # If endpoint is monitored, check if the policy applies to the endpoint
-            evt = action.event
-            if evt and evt.version:
-                pod = self.pods_map.get(action.endpoint)
-                if pod:
-                    ingress_applies = policy_applies(evt.version, pod, "Ingress")
-                    egress_applies = policy_applies(evt.version, pod, "Egress")
-                    if not (ingress_applies or egress_applies):
-                        return False
-
             return True
 
-        # API submissions change API server state and queue events; if they affect monitored policies, visible
+        # API submissions change API server state and queue events; conservatively visible
         return True
+
+    def has_future_dependent_op(self, state, ample: Sequence[Action], model) -> bool:
+        """
+        Checks C1 future-path dependency preservation against uncompleted operations.
+        Returns True if any uncompleted operation in the model shares a policy_identity
+        with an action in the candidate ample set.
+        """
+        operations = getattr(model, "_operations", ())
+        ample_policies = {a.policy_identity for a in ample if a.policy_identity is not None}
+        for op in operations:
+            if not (state.completed_ops & (1 << op.op_id)):
+                if op.identity in ample_policies:
+                    return True
+        return False

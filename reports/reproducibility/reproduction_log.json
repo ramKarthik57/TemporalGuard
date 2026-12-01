@@ -1,0 +1,48 @@
+{
+  "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "venv_path": "C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv",
+  "steps": [
+    {
+      "command": "C:\\Python314\\python.exe -m venv C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv",
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv\\Scripts\\python.exe -m pip install setuptools wheel pyyaml pytest hypothesis",
+      "exit_code": 0,
+      "stdout_tail": "\nUsing cached pygments-2.21.0-py3-none-any.whl (1.3 MB)\nInstalling collected packages: sortedcontainers, setuptools, pyyaml, pygments, pluggy, packaging, iniconfig, hypothesis, colorama, wheel, pytest\n\nSuccessfully installed colorama-0.4.6 hypothesis-6.170.27 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 pyyaml-6.0.4 setuptools-84.2.1 sortedcontainers-2.4.0 wheel-0.48.0\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 26.2.1 -> 26.3\n[notice] To update, run: C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+    },
+    {
+      "command": "C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv\\Scripts\\python.exe -m pip install --no-build-isolation --no-deps -e .",
+      "exit_code": 0,
+      "stdout_tail": "oralguard-0.1.0-0.editable-py3-none-any.whl size=1727 sha256=48c561e7fba5e4a933c38d285f822b1b5173424aa466420067cee6b6c8c761b9\n  Stored in directory: C:\\Users\\Ram\\AppData\\Local\\Temp\\pip-ephem-wheel-cache-uzqvqex0\\wheels\\54\\5b\\97\\becd521f54f29e990e56d81785a826ebf96d96eff96b90e2d5\nSuccessfully built temporalguard\nInstalling collected packages: temporalguard\nSuccessfully installed temporalguard-0.1.0\n",
+      "stderr_tail": "\n[notice] A new release of pip is available: 26.2.1 -> 26.3\n[notice] To update, run: C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv\\Scripts\\python.exe -m pip install --upgrade pip\n"
+    },
+    {
+      "command": "C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv\\Scripts\\temporalguard.exe --help",
+      "exit_code": 0,
+      "stdout_tail": "ments:\n  {validate,normalize,verify,replay}\n    validate            Validate a Kubernetes NetworkPolicy YAML manifest\n    normalize           Normalize and print canonical policy structure\n    verify              Verify a scenario against security invariants\n    replay              Replay a previously exported counterexample report\n\noptions:\n  -h, --help            show this help message and exit\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv\\Scripts\\temporalguard.exe validate --scenario scenarios/s31",
+      "exit_code": 2,
+      "stdout_tail": "",
+      "stderr_tail": "usage: temporalguard [-h] {validate,normalize,verify,replay} ...\ntemporalguard: error: unrecognized arguments: --scenario\n"
+    },
+    {
+      "command": "C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv\\Scripts\\temporalguard.exe verify --scenario scenarios/s31 --model m2 --algorithm env-joint --output C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\s31_out.json",
+      "exit_code": 3,
+      "stdout_tail": " saved to: C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\s31_out.json\nVERDICT: UNSAFE_WITHIN_MODEL\nModel: M2_ASYNCHRONOUS | States Discovered: 12 | Expanded: 3 | Time: 1.38 ms\nCounterexample Trace (3 steps) demonstrating violation of SEC-001\n  Step 1: Action(SUBMIT_CREATE op=1 pol=prod/pol-b)\n  Step 2: Action(SUBMIT_DELETE op=2 pol=prod/pol-a)\n  Step 3: Action(COMMIT_ENDPOINT evt=20003)\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "C:\\Users\\Ram\\AppData\\Local\\Temp\\tg_clean_repro_w2y593ga\\venv\\Scripts\\python.exe -m pytest tests/unit/test_semantics.py tests/unit/test_planning.py tests/unit/test_certificates_adversarial_tamper.py tests/differential/test_joint_envelope_exhaustive.py -q",
+      "exit_code": 0,
+      "stdout_tail": "................                                                         [100%]\n16 passed in 3.21s\n",
+      "stderr_tail": ""
+    }
+  ]
+}

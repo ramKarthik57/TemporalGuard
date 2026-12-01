@@ -149,13 +149,28 @@ class BarrierOptimizer:
 
         if cost_ub is None:
             total_ns = time.monotonic_ns() - start_time
+            if cost_lb is not None:
+                return PlanningResult(
+                    status=PlanningStatus.PLAN_SEARCH_INCOMPLETE,
+                    plan=None,
+                    optimality_status=OptimalityStatus.OPTIMALITY_NOT_APPLICABLE,
+                    internal_barrier_count=-1,
+                    optimality_lower_bound=cost_lb - 1,
+                    optimality_upper_bound=n - 1,
+                    candidate_plans_tested=1,
+                    batch_verification_calls=self.batch_verifier.verification_calls,
+                    cache_hits=self.cache.hits,
+                    planning_runtime_ns=plan_ns,
+                    total_runtime_ns=total_ns,
+                    reason="UNRESOLVED_CANDIDATE_BATCHES_PREVENT_INFEASIBILITY_PROOF",
+                )
             return PlanningResult(
                 status=PlanningStatus.NO_SAFE_PLAN_WITHIN_MODEL,
                 plan=None,
                 optimality_status=opt_status,
                 internal_barrier_count=-1,
-                optimality_lower_bound=cost_lb if cost_lb is not None else n,
-                optimality_upper_bound=n,
+                optimality_lower_bound=-1,
+                optimality_upper_bound=-1,
                 candidate_plans_tested=1,
                 batch_verification_calls=self.batch_verifier.verification_calls,
                 cache_hits=self.cache.hits,

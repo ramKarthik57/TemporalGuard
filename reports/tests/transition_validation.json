@@ -1,0 +1,18 @@
+{
+  "transition_models_validated": [
+    "M1_CONVERGED",
+    "M2_ASYNCHRONOUS",
+    "M4_CONTROLLED"
+  ],
+  "state_identity_dimensions_checked": [
+    "completed_ops",
+    "desired_generation",
+    "pending_events",
+    "sync_stage",
+    "endpoint_views"
+  ],
+  "ranking_function": "Lexicographical (unsubmitted_ops, pending_events)",
+  "transitions_verified_strictly_decreasing": 5,
+  "acyclicity_status": "PROVEN",
+  "deadlock_freedom": "PROVEN_UNDER_PROGRESS"
+}

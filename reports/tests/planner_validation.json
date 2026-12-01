@@ -1,0 +1,50 @@
+{
+  "principal_scenarios_tested": [
+    "s31",
+    "s51",
+    "s52",
+    "s56",
+    "s69",
+    "s70"
+  ],
+  "fixed_order_optimality_matches": 5,
+  "optimality_agreement_rate": 100.0,
+  "scenarios": {
+    "s31": {
+      "status": "ROBUST_SAFE_PLAN_FOUND",
+      "barrier_count": 1,
+      "validated": true,
+      "planning_time_ms": 6.16
+    },
+    "s51": {
+      "status": "ROBUST_SAFE_PLAN_FOUND",
+      "barrier_count": 1,
+      "validated": true,
+      "planning_time_ms": 3.211
+    },
+    "s52": {
+      "status": "ROBUST_SAFE_PLAN_FOUND",
+      "barrier_count": 1,
+      "validated": true,
+      "planning_time_ms": 2.648
+    },
+    "s56": {
+      "status": "NO_SAFE_PLAN_WITHIN_MODEL",
+      "barrier_count": -1,
+      "validated": false,
+      "planning_time_ms": 0.811
+    },
+    "s69": {
+      "status": "ROBUST_SAFE_PLAN_FOUND",
+      "barrier_count": 1,
+      "validated": true,
+      "planning_time_ms": 1.645
+    },
+    "s70": {
+      "status": "ROBUST_SAFE_PLAN_FOUND",
+      "barrier_count": 1,
+      "validated": true,
+      "planning_time_ms": 1.424
+    }
+  }
+}

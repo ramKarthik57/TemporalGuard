@@ -1,0 +1,7 @@
+{
+  "reachable_states_evaluated": 196,
+  "total_containment_checks": 28224,
+  "containment_violations": 0,
+  "average_overapproximation_ratio": 1.0,
+  "containment_theorem_status": "PROVEN_EXHAUSTIVE"
+}

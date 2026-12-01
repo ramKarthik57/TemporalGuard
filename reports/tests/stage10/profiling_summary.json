@@ -1,0 +1,258 @@
+[
+  {
+    "workload": "s31_TG-EXACT",
+    "total_calls": 2534,
+    "primitive_calls": 2258,
+    "total_tt_sec": 0.0037,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "1    0.000    0.000    0.004    0.004 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\exhaustive.py:48(verify)",
+      "511/271    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "368    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "42    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)",
+      "6    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:53(get_enabled_actions)",
+      "78/42    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "9    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:143(_handle_commit_action)"
+    ]
+  },
+  {
+    "workload": "s31_TG-ENV-JOINT",
+    "total_calls": 3291,
+    "primitive_calls": 2979,
+    "total_tt_sec": 0.0039,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "689/413    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "1    0.000    0.000    0.004    0.004 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\envelope_pruning.py:68(verify)",
+      "510    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "9    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:143(_handle_commit_action)",
+      "93/57    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "3    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "42    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)"
+    ]
+  },
+  {
+    "workload": "s31_TG-HYBRID",
+    "total_calls": 5010,
+    "primitive_calls": 4689,
+    "total_tt_sec": 0.0055,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "7    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "1    0.000    0.000    0.005    0.005 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\hybrid.py:66(verify)",
+      "989/707    0.000    0.000    0.001    0.000 {built-in method builtins.hash}",
+      "792    0.000    0.000    0.001    0.000 <string>:22(__hash__)",
+      "128/89    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "14    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\connectivity_bounds.py:100(compute_joint_bounds)",
+      "49    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)"
+    ]
+  },
+  {
+    "workload": "s31_BMRUP",
+    "total_calls": 10200,
+    "primitive_calls": 9445,
+    "total_tt_sec": 0.0115,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "1599    0.001    0.000    0.001    0.000 <string>:22(__hash__)",
+      "1931/1305    0.001    0.000    0.001    0.000 {built-in method builtins.hash}",
+      "319/190    0.001    0.000    0.001    0.000 {built-in method builtins.sorted}",
+      "1    0.001    0.001    0.006    0.006 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\planning\\exact_plan_validator.py:55(validate)",
+      "44    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\semantics\\ingress.py:18(ingress_permitted)",
+      "87    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\barrier_model.py:239(get_effective_policies)",
+      "43    0.000    0.000    0.002    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\models\\state.py:42(create)"
+    ]
+  },
+  {
+    "workload": "s51_TG-EXACT",
+    "total_calls": 2534,
+    "primitive_calls": 2258,
+    "total_tt_sec": 0.0031,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "511/271    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "1    0.000    0.000    0.003    0.003 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\exhaustive.py:48(verify)",
+      "13    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\semantics\\ingress.py:18(ingress_permitted)",
+      "368    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "78/42    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "42    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)",
+      "6    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:53(get_enabled_actions)"
+    ]
+  },
+  {
+    "workload": "s51_TG-ENV-JOINT",
+    "total_calls": 3291,
+    "primitive_calls": 2979,
+    "total_tt_sec": 0.0035,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "689/413    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "510    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "1    0.000    0.000    0.004    0.004 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\envelope_pruning.py:68(verify)",
+      "93/57    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "3    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "42    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)",
+      "12    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\models\\state.py:42(create)"
+    ]
+  },
+  {
+    "workload": "s51_TG-HYBRID",
+    "total_calls": 5010,
+    "primitive_calls": 4689,
+    "total_tt_sec": 0.0052,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "7    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "989/707    0.000    0.000    0.001    0.000 {built-in method builtins.hash}",
+      "792    0.000    0.000    0.001    0.000 <string>:22(__hash__)",
+      "1    0.000    0.000    0.005    0.005 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\hybrid.py:66(verify)",
+      "128/89    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "49    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)",
+      "14    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\connectivity_bounds.py:100(compute_joint_bounds)"
+    ]
+  },
+  {
+    "workload": "s51_BMRUP",
+    "total_calls": 10200,
+    "primitive_calls": 9445,
+    "total_tt_sec": 0.0106,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "1931/1305    0.001    0.000    0.001    0.000 {built-in method builtins.hash}",
+      "1599    0.001    0.000    0.001    0.000 <string>:22(__hash__)",
+      "319/190    0.001    0.000    0.001    0.000 {built-in method builtins.sorted}",
+      "1    0.000    0.000    0.005    0.005 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\planning\\exact_plan_validator.py:55(validate)",
+      "44    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\semantics\\ingress.py:18(ingress_permitted)",
+      "87    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\barrier_model.py:239(get_effective_policies)",
+      "5    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)"
+    ]
+  },
+  {
+    "workload": "s69_TG-EXACT",
+    "total_calls": 1474,
+    "primitive_calls": 1341,
+    "total_tt_sec": 0.0018,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "1    0.000    0.000    0.002    0.002 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\exhaustive.py:48(verify)",
+      "6    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:53(get_enabled_actions)",
+      "287/172    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "212    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "51/33    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "24    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)",
+      "9    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\models\\state.py:42(create)"
+    ]
+  },
+  {
+    "workload": "s69_TG-ENV-JOINT",
+    "total_calls": 1997,
+    "primitive_calls": 1840,
+    "total_tt_sec": 0.002,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "408/269    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "309    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "1    0.000    0.000    0.002    0.002 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\envelope_pruning.py:68(verify)",
+      "3    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "60/42    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "24    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)",
+      "6    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\connectivity_bounds.py:100(compute_joint_bounds)"
+    ]
+  },
+  {
+    "workload": "s69_TG-HYBRID",
+    "total_calls": 2046,
+    "primitive_calls": 1889,
+    "total_tt_sec": 0.0023,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "408/269    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "1    0.000    0.000    0.002    0.002 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\hybrid.py:66(verify)",
+      "309    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "3    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "60/42    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "6    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\connectivity_bounds.py:100(compute_joint_bounds)",
+      "24    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)"
+    ]
+  },
+  {
+    "workload": "s69_BMRUP",
+    "total_calls": 4827,
+    "primitive_calls": 4516,
+    "total_tt_sec": 0.0054,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "720    0.000    0.000    0.001    0.000 <string>:22(__hash__)",
+      "892/629    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "163/115    0.000    0.000    0.001    0.000 {built-in method builtins.sorted}",
+      "3    0.000    0.000    0.003    0.001 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\envelope_pruning.py:68(verify)",
+      "5    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "1    0.000    0.000    0.002    0.002 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\planning\\exact_plan_validator.py:55(validate)",
+      "24    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\models\\state.py:42(create)"
+    ]
+  },
+  {
+    "workload": "s70_TG-EXACT",
+    "total_calls": 1474,
+    "primitive_calls": 1341,
+    "total_tt_sec": 0.0017,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "1    0.000    0.000    0.002    0.002 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\exhaustive.py:48(verify)",
+      "287/172    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "6    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:53(get_enabled_actions)",
+      "212    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "24    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)",
+      "51/33    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "9    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\models\\state.py:42(create)"
+    ]
+  },
+  {
+    "workload": "s70_TG-ENV-JOINT",
+    "total_calls": 1997,
+    "primitive_calls": 1840,
+    "total_tt_sec": 0.002,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "408/269    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "1    0.000    0.000    0.002    0.002 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\envelope_pruning.py:68(verify)",
+      "309    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "3    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "60/42    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "24    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)",
+      "6    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\connectivity_bounds.py:100(compute_joint_bounds)"
+    ]
+  },
+  {
+    "workload": "s70_TG-HYBRID",
+    "total_calls": 2046,
+    "primitive_calls": 1889,
+    "total_tt_sec": 0.0021,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "408/269    0.000    0.000    0.000    0.000 {built-in method builtins.hash}",
+      "309    0.000    0.000    0.000    0.000 <string>:22(__hash__)",
+      "1    0.000    0.000    0.002    0.002 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\hybrid.py:66(verify)",
+      "3    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "60/42    0.000    0.000    0.000    0.000 {built-in method builtins.sorted}",
+      "6    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\connectivity_bounds.py:100(compute_joint_bounds)",
+      "24    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\transitions\\asynchronous_model.py:175(get_effective_policies)"
+    ]
+  },
+  {
+    "workload": "s70_BMRUP",
+    "total_calls": 4827,
+    "primitive_calls": 4516,
+    "total_tt_sec": 0.0066,
+    "top_functions": [
+      "ncalls  tottime  percall  cumtime  percall filename:lineno(function)",
+      "720    0.000    0.000    0.001    0.000 <string>:22(__hash__)",
+      "892/629    0.000    0.000    0.001    0.000 {built-in method builtins.hash}",
+      "163/115    0.000    0.000    0.001    0.000 {built-in method builtins.sorted}",
+      "85    0.000    0.000    0.000    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\semantics\\selectors.py:6(matches_selector)",
+      "3    0.000    0.000    0.004    0.001 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\envelope_pruning.py:68(verify)",
+      "5    0.000    0.000    0.001    0.000 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\verification\\version_domains.py:17(build_future_domains)",
+      "1    0.000    0.000    0.002    0.002 C:\\Users\\Ram\\Desktop\\TemporalGuard\\src\\temporalguard\\planning\\exact_plan_validator.py:55(validate)"
+    ]
+  }
+]
