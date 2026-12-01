@@ -3,7 +3,7 @@ import hashlib
 import json
 from typing import Any
 from dataclasses import dataclass
-from temporalguard.models.result import VerificationResult, VerificationStatus
+from temporalguard.planning.boundary_graph import EdgeValidity
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,24 +34,25 @@ class BatchCacheKey:
 
 
 class PlanVerificationCache:
-    """Memoization cache storing conclusive batch verification results."""
+    """Memoization cache storing final conclusive batch validity decisions (validity, reason)."""
 
     def __init__(self) -> None:
-        self._cache: dict[BatchCacheKey, VerificationResult] = {}
+        self._cache: dict[BatchCacheKey, tuple[EdgeValidity, str]] = {}
         self.hits: int = 0
         self.misses: int = 0
 
-    def get(self, key: BatchCacheKey) -> VerificationResult | None:
+    def get(self, key: BatchCacheKey) -> tuple[EdgeValidity, str] | None:
         if key in self._cache:
             self.hits += 1
             return self._cache[key]
         self.misses += 1
         return None
 
-    def put(self, key: BatchCacheKey, result: VerificationResult) -> None:
+    def put(self, key: BatchCacheKey, decision: tuple[EdgeValidity, str]) -> None:
+        validity, _ = decision
         # Never cache incomplete/UNKNOWN outcomes as reusable results
-        if result.status in (VerificationStatus.SAFE_WITHIN_MODEL, VerificationStatus.UNSAFE_WITHIN_MODEL):
-            self._cache[key] = result
+        if validity in (EdgeValidity.VALID, EdgeValidity.INVALID):
+            self._cache[key] = decision
 
     def clear(self) -> None:
         self._cache.clear()

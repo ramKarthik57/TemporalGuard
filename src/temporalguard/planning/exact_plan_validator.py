@@ -54,7 +54,73 @@ class ExactPlanValidator:
 
     def validate(self, plan: DeploymentPlan) -> PlanValidationResult:
         start_time = time.monotonic_ns()
-        
+
+        # Validate plan membership, uniqueness, non-empty batches, and dependency order
+        required_op_ids = {op.op_id for op in self.operations}
+        ops_by_id = {op.op_id: op for op in self.operations}
+        seen_op_ids: set[int] = set()
+        op_batch_index: dict[int, int] = {}
+
+        for b_idx, batch in enumerate(plan.batches):
+            if not batch.operation_ids:
+                return PlanValidationResult(
+                    is_valid=False,
+                    safety_verified=False,
+                    universal_completion_verified=False,
+                    target_reachability_verified=False,
+                    deadlock_freedom_verified=False,
+                    reason=f"EMPTY_BATCH_IN_PLAN (batch {b_idx})",
+                    states_evaluated=0,
+                )
+            for op_id in batch.operation_ids:
+                if op_id not in required_op_ids:
+                    return PlanValidationResult(
+                        is_valid=False,
+                        safety_verified=False,
+                        universal_completion_verified=False,
+                        target_reachability_verified=False,
+                        deadlock_freedom_verified=False,
+                        reason=f"UNKNOWN_OPERATION_IN_PLAN ({op_id})",
+                        states_evaluated=0,
+                    )
+                if op_id in seen_op_ids:
+                    return PlanValidationResult(
+                        is_valid=False,
+                        safety_verified=False,
+                        universal_completion_verified=False,
+                        target_reachability_verified=False,
+                        deadlock_freedom_verified=False,
+                        reason=f"DUPLICATE_OPERATION_IN_PLAN ({op_id})",
+                        states_evaluated=0,
+                    )
+                seen_op_ids.add(op_id)
+                op_batch_index[op_id] = b_idx
+
+        if seen_op_ids != required_op_ids:
+            missing = sorted(required_op_ids - seen_op_ids)
+            return PlanValidationResult(
+                is_valid=False,
+                safety_verified=False,
+                universal_completion_verified=False,
+                target_reachability_verified=False,
+                deadlock_freedom_verified=False,
+                reason=f"MISSING_REQUIRED_OPERATIONS ({missing})",
+                states_evaluated=0,
+            )
+
+        for op_id, b_idx in op_batch_index.items():
+            for dep_id in ops_by_id[op_id].depends_on:
+                if dep_id not in op_batch_index or op_batch_index[dep_id] > b_idx:
+                    return PlanValidationResult(
+                        is_valid=False,
+                        safety_verified=False,
+                        universal_completion_verified=False,
+                        target_reachability_verified=False,
+                        deadlock_freedom_verified=False,
+                        reason=f"INVALID_DEPENDENCY_ORDER (op {op_id} depends on {dep_id})",
+                        states_evaluated=0,
+                    )
+
         # Build M4 model instance for this plan
         model = ModelM4(
             initial_policies=self.initial_policies,

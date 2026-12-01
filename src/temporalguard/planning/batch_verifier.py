@@ -153,16 +153,16 @@ class BatchVerifier:
         self.verification_calls += 1
 
         cache_key = self._build_canonical_key(initial_policies, batch_operations)
-        cached_res = self.cache.get(cache_key)
-        if cached_res is not None:
-            if cached_res.status == VerificationStatus.SAFE_WITHIN_MODEL:
-                return EdgeValidity.VALID, f"CACHED_SAFE ({cached_res.algorithm})"
-            elif cached_res.status == VerificationStatus.UNSAFE_WITHIN_MODEL:
-                return EdgeValidity.INVALID, f"CACHED_UNSAFE ({cached_res.algorithm})"
+        cached_decision = self.cache.get(cache_key)
+        if cached_decision is not None:
+            validity, orig_reason = cached_decision
+            return validity, f"CACHED_{validity.value} ({orig_reason})"
 
         feasible, f_reason, norm_ops = self._check_batch_completion_feasible(initial_policies, batch_operations)
         if not feasible:
-            return EdgeValidity.INVALID, f_reason
+            decision = (EdgeValidity.INVALID, f_reason)
+            self.cache.put(cache_key, decision)
+            return decision
 
         model_m2 = ModelM2(
             initial_policies=initial_policies,
@@ -193,13 +193,16 @@ class BatchVerifier:
             )
 
         res = verifier.verify()
-        self.cache.put(cache_key, res)
 
         if res.status == VerificationStatus.SAFE_WITHIN_MODEL:
             if res.metrics.deadlocks_observed > 0:
-                return EdgeValidity.INVALID, f"{res.algorithm}_DEADLOCK_DETECTED"
-            return EdgeValidity.VALID, f"{res.algorithm}_SAFE"
+                decision = (EdgeValidity.INVALID, f"{res.algorithm}_DEADLOCK_DETECTED")
+            else:
+                decision = (EdgeValidity.VALID, f"{res.algorithm}_SAFE")
         elif res.status == VerificationStatus.UNSAFE_WITHIN_MODEL:
-            return EdgeValidity.INVALID, f"{res.algorithm}_UNSAFE"
+            decision = (EdgeValidity.INVALID, f"{res.algorithm}_UNSAFE")
         else:
-            return EdgeValidity.UNKNOWN, f"{res.algorithm}_{res.status.value}"
+            decision = (EdgeValidity.UNKNOWN, f"{res.algorithm}_{res.status.value}")
+
+        self.cache.put(cache_key, decision)
+        return decision

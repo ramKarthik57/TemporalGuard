@@ -32,7 +32,9 @@
 ---
 
 ## 3. Final Test Suite, Reproducibility & Artifact Packaging
-- **Final Automated Test Suite**: **84 passed, 0 failed, 0 skipped in 28.67s** ([test_results_s12r2.xml](file:///c:/Users/Ram/Desktop/TemporalGuard/reports/final/test_results_s12r2.xml)).
+- **Final Automated Test Suite**: **89 passed, 0 failed, 0 skipped in 31.51s** ([test_results_s12r2_final.xml](file:///c:/Users/Ram/Desktop/TemporalGuard/reports/final/test_results_s12r2_final.xml)), including regression tests for `ExactPlanValidator` membership/dependencies, `BatchVerifier` deadlock-cache preservation, `ModelM1`/`ModelM2` non-consecutive `op_id` completion masks, `ModelM4` domain compatibility, and submission-order FIFO event generation (`test_final_s12r2_edge_cases.py`).
+- **Separated E11 Benchmark**: `TG-ENV-JOINT` search+cert-create = `0.457 ms` (`1` state) + separate zero-trust `CertificateChecker` validation = `0.201 ms` (`20/20` valid), distinct from `TG-ENV-BASIC` search+cert-create (`1,422.12 ms`, `3,410` states, `1,610` certs on `num_ops=3`).
+- **Release Restrictions**: All 3 archives must be extracted into a common root directory; live cluster mutations remain disabled when cluster identity cannot be verified; `BMRUP` is positioned as an experimental supporting mechanism within fixed contiguous batching.
 - **ContextGuard & Dependencies**: `ContextGuard` checks kubeconfig existence and context name (does not independently verify remote cluster UUID); `pyproject.toml` updated with `reporting` and `dashboard` optional dependency groups.
 - **Updated Authoritative Documents**:
   - [research_factsheet.md](file:///c:/Users/Ram/Desktop/TemporalGuard/reports/final/research_factsheet.md)

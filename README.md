@@ -48,6 +48,19 @@ python -m experiments.runners.postprocess_main
 streamlit run src/temporalguard/dashboard/app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
+## Supported Verification-Model Compatibility Matrix
+
+| Model | `TG-EXACT` | `TG-ENV-BASIC` / `TG-ENV-JOINT` | `TG-POR` / `TG-IPOR` / `TG-HYBRID` | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| `M0_ATOMIC` | Supported | Supported (fixed in S12-R2) | Supported | Atomic initial $\to$ target transition |
+| `M1_SEQUENTIAL` | Supported | Supported | Supported | Converged sequential operations |
+| `M2_ASYNCHRONOUS` | Supported | Supported | Supported | Principal asynchronous endpoint-view model |
+| `M4_BARRIER` | Supported (via `ExactPlanValidator`) | Domain builder supported | Experimental | Synchronized batch execution |
+
+## Release Archive Extraction & Laboratory Restrictions
+- **Archive Extraction**: The three release archives (`TemporalGuard_Core_Artifact.zip`, `TemporalGuard_Experimental_Evidence.zip`, `TemporalGuard_Paper_Support.zip`) **must be extracted into a common project root directory** so relative paths to `src/`, `experiments/`, `reports/`, and `paper_support/` resolve consistently.
+- **Laboratory Safety**: Live Kubernetes mutations remain disabled unless `ContextGuard` validates an authorized local laboratory context; `ContextGuard` checks kubeconfig existence and context name, not remote cluster UUID identity.
+
 ## Documentation & Research Artifacts
 - Final Factsheet: `reports/final/research_factsheet.md`
 - S12-R Final Review: `reports/milestones/s12_r_final_acceptance_review.md`

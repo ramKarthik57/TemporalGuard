@@ -176,7 +176,7 @@ class ModelM1(TransitionModel):
 
     def is_goal(self, state: CanonicalState) -> bool:
         # All operations completed
-        target_mask = (1 << (len(self._operations) + 1)) - 2
+        target_mask = sum(1 << op.op_id for op in self._operations)
         return (state.completed_ops & target_mask) == target_mask
 
     def get_effective_policies(self, state: CanonicalState, endpoint_qualified_name: str) -> list[PolicyVersion]:

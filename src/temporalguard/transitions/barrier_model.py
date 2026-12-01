@@ -170,9 +170,10 @@ class ModelM4(TransitionModel):
         target_ver_id = target_ver.version_id if target_ver else "None"
         new_desired[op.identity] = (target_ver_id, cur_gen)
 
+        submission_seq = bin(state.completed_ops).count("1") + 1
         new_events = list(state.pending_events)
         for pod_idx, pod in enumerate(self._pods):
-            evt_id = op_id * 10000 + (pod_idx + 1)
+            evt_id = submission_seq * 10000 + (pod_idx + 1)
             evt = PendingEvent(
                 event_id=evt_id,
                 op_id=op_id,

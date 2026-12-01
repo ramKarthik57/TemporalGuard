@@ -66,8 +66,11 @@ class FutureVersionDomainBuilder:
             return result
 
         # M1, M2, M4 operation-based models
-        operations: tuple[PolicyOperation, ...] = getattr(
-            model, "_operations", getattr(model, "_all_operations", ())
+        raw_ops = getattr(model, "_all_operations", None)
+        if raw_ops is None:
+            raw_ops = getattr(model, "_operations", ())
+        operations: tuple[PolicyOperation, ...] = (
+            tuple(raw_ops.values()) if isinstance(raw_ops, dict) else tuple(raw_ops)
         )
 
         # Collect all policies across operations and registry

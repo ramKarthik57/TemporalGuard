@@ -14,37 +14,37 @@
       "status": "ROBUST_SAFE_PLAN_FOUND",
       "barrier_count": 1,
       "validated": true,
-      "planning_time_ms": 2.834
+      "planning_time_ms": 2.914
     },
     "s51": {
       "status": "ROBUST_SAFE_PLAN_FOUND",
       "barrier_count": 1,
       "validated": true,
-      "planning_time_ms": 3.694
+      "planning_time_ms": 3.398
     },
     "s52": {
       "status": "ROBUST_SAFE_PLAN_FOUND",
       "barrier_count": 1,
       "validated": true,
-      "planning_time_ms": 3.938
+      "planning_time_ms": 2.718
     },
     "s56": {
       "status": "NO_SAFE_PLAN_WITHIN_MODEL",
       "barrier_count": -1,
       "validated": false,
-      "planning_time_ms": 0.7
+      "planning_time_ms": 0.729
     },
     "s69": {
       "status": "ROBUST_SAFE_PLAN_FOUND",
       "barrier_count": 1,
       "validated": true,
-      "planning_time_ms": 2.794
+      "planning_time_ms": 1.898
     },
     "s70": {
       "status": "ROBUST_SAFE_PLAN_FOUND",
       "barrier_count": 1,
       "validated": true,
-      "planning_time_ms": 3.092
+      "planning_time_ms": 2.042
     }
   }
 }

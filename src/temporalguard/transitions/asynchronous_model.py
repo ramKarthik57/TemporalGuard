@@ -115,10 +115,11 @@ class ModelM2(TransitionModel):
         target_ver_id = target_ver.version_id if target_ver else "None"
         new_desired[op.identity] = (target_ver_id, cur_gen)
 
-        # Enqueue pending events for all endpoints (deterministic event IDs: op_id * 10000 + pod_index)
+        # Enqueue pending events for all endpoints using actual submission sequence for FIFO ordering
+        submission_seq = bin(state.completed_ops).count("1") + 1
         new_events = list(state.pending_events)
         for pod_idx, pod in enumerate(self._pods):
-            evt_id = op_id * 10000 + (pod_idx + 1)
+            evt_id = submission_seq * 10000 + (pod_idx + 1)
             evt = PendingEvent(
                 event_id=evt_id,
                 op_id=op_id,
@@ -167,7 +168,7 @@ class ModelM2(TransitionModel):
         return [succ]
 
     def is_goal(self, state: CanonicalState) -> bool:
-        target_mask = (1 << (len(self._operations) + 1)) - 2
+        target_mask = sum(1 << op.op_id for op in self._operations)
         all_ops_done = (state.completed_ops & target_mask) == target_mask
         no_pending = len(state.pending_events) == 0
         return all_ops_done and no_pending
