@@ -81,6 +81,30 @@ class BarrierOptimizer:
                 operational_model="M4-BARRIER",
                 batches=(),
             )
+            val_start = time.monotonic_ns()
+            val_result = self.validator.validate(plan)
+            val_ns = time.monotonic_ns() - val_start
+            total_ns = time.monotonic_ns() - start_time
+            if not val_result.is_valid:
+                status = (
+                    PlanningStatus.PLAN_SEARCH_INCOMPLETE
+                    if ("TIMEOUT" in val_result.reason or "LIMIT" in val_result.reason)
+                    else PlanningStatus.PLAN_VALIDATION_FAILED
+                )
+                return PlanningResult(
+                    status=status,
+                    plan=None,
+                    optimality_status=OptimalityStatus.OPTIMALITY_NOT_APPLICABLE,
+                    internal_barrier_count=-1,
+                    optimality_lower_bound=-1,
+                    optimality_upper_bound=-1,
+                    candidate_plans_tested=1,
+                    planning_runtime_ns=val_start - start_time,
+                    validation_runtime_ns=val_ns,
+                    total_runtime_ns=total_ns,
+                    reason=f"EMPTY_PLAN_VALIDATION_FAILED: {val_result.reason}",
+                    validation_result=val_result,
+                )
             return PlanningResult(
                 status=PlanningStatus.ROBUST_SAFE_PLAN_FOUND,
                 plan=plan,
@@ -89,9 +113,11 @@ class BarrierOptimizer:
                 optimality_lower_bound=0,
                 optimality_upper_bound=0,
                 candidate_plans_tested=1,
-                planning_runtime_ns=time.monotonic_ns() - start_time,
-                total_runtime_ns=time.monotonic_ns() - start_time,
+                planning_runtime_ns=val_start - start_time,
+                validation_runtime_ns=val_ns,
+                total_runtime_ns=total_ns,
                 reason="EMPTY_PLAN_SUCCEEDED",
+                validation_result=val_result,
             )
 
         # Precompute converged policy configurations C_0, C_1, ..., C_n

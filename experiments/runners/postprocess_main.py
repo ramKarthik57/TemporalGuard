@@ -60,15 +60,17 @@ def main():
         )
     )
 
-    # Compute paired reduction & speedup vs TG-EXACT
+    # Compute paired reduction & speedup vs TG-EXACT using ACTUAL TG-EXACT verdict
     exact_ref = df_e2_agg[df_e2_agg["algorithm_id"] == "TG-EXACT"][
-        ["scenario_id", "states_discovered", "states_expanded", "runtime_ns"]
+        ["scenario_id", "states_discovered", "states_expanded", "runtime_ns", "status"]
     ].rename(columns={
         "states_discovered": "exact_discovered",
         "states_expanded": "exact_expanded",
         "runtime_ns": "exact_runtime_ns",
+        "status": "exact_status",
     })
     df_paired = df_e2_agg.merge(exact_ref, on="scenario_id", how="left")
+    df_paired["actual_safe"] = df_paired["exact_status"] == "SAFE_WITHIN_MODEL"
     df_paired["state_reduction_pct"] = 100.0 * (df_paired["exact_discovered"] - df_paired["states_discovered"]) / df_paired["exact_discovered"].clip(lower=1)
     df_paired["speedup"] = df_paired["exact_runtime_ns"] / df_paired["runtime_ns"].clip(lower=1)
     df_paired.to_csv(PROC_ROOT / "e2_e3_paired_summary.csv", index=False)
@@ -94,22 +96,22 @@ def main():
     # T3: Detection (E1)
     t3 = pd.DataFrame([{
         "Total_Corpus": len(df_e1),
-        "Final_State_Only_Unsafe": int((~df_e1["final_state_only_safe"]).sum()),
-        "M1_Unsafe": int((df_e1["m1_verdict"] == "UNSAFE_WITHIN_MODEL").sum()),
-        "M2_Unsafe": int((df_e1["m2_verdict"] == "UNSAFE_WITHIN_MODEL").sum()),
-        "Missed_By_Final_State": int(df_e1["final_state_only_missed"].sum()),
+        "Atomic_Initial_Target_M0_Unsafe": int((df_e1["m0_verdict"] == "UNSAFE_WITHIN_MODEL").sum()),
+        "M1_Sequential_Unsafe": int((df_e1["m1_verdict"] == "UNSAFE_WITHIN_MODEL").sum()),
+        "M2_Asynchronous_Unsafe": int((df_e1["m2_verdict"] == "UNSAFE_WITHIN_MODEL").sum()),
+        "M2_Unsafe_Missed_By_M0": int(((df_e1["m2_verdict"] == "UNSAFE_WITHIN_MODEL") & (df_e1["m0_verdict"] == "SAFE_WITHIN_MODEL")).sum()),
     }])
     save_table(t3, "T3_detection_evaluation")
 
-    # T4: Verification performance (E2/E3)
-    t4 = df_paired.groupby(["is_safe_ground_truth", "algorithm_id"], as_index=False).agg(
+    # T4: Verification performance (E2/E3) grouped by actual TG-EXACT verdict (SAFE_120 vs UNSAFE_80)
+    t4 = df_paired.groupby(["actual_safe", "algorithm_id"], as_index=False).agg(
         scenarios=("scenario_id", "count"),
         median_discovered=("states_discovered", "median"),
         median_expanded=("states_expanded", "median"),
-        median_reduction_pct=("state_reduction_pct", "median"),
+        median_paired_reduction_pct=("state_reduction_pct", "median"),
         median_runtime_ms=("runtime_ns", lambda x: np.median(x) / 1e6),
-        median_speedup=("speedup", "median"),
-        median_peak_kb=("peak_memory_bytes", lambda x: np.median(x) / 1024),
+        median_paired_speedup=("speedup", "median"),
+        median_traced_mem_kb=("peak_memory_bytes", lambda x: np.median(x) / 1024),
     )
     save_table(t4, "T4_verification_performance")
 
@@ -138,8 +140,8 @@ def main():
     t7["runtime_ms"] = t7["runtime_ns"] / 1e6
     save_table(t7, "T7_scalability")
 
-    # T8: Ablation (E6)
-    t8 = df_paired[df_paired["is_safe_ground_truth"] == True].groupby("algorithm_id", as_index=False).agg(
+    # T8: Ablation (E6) on actual SAFE_120
+    t8 = df_paired[df_paired["actual_safe"] == True].groupby("algorithm_id", as_index=False).agg(
         median_discovered=("states_discovered", "median"),
         median_reduction_pct=("state_reduction_pct", "median"),
         median_runtime_ms=("runtime_ns", lambda x: np.median(x) / 1e6),
@@ -160,26 +162,26 @@ def main():
     save_table(neg, "T10_negative_results")
 
     # --- Figures F01..F14 ---
-    # F01: Final-state vs Async detection
+    # F01: Atomic Initial/Target (M0) vs Sequential (M1) vs Async (M2) detection
     fig, ax = plt.subplots(figsize=(6, 4))
-    cats = ["Final-State-Only", "M1 Sequential", "M2 Asynchronous"]
+    cats = ["Atomic Init/Target (M0)", "M1 Sequential", "M2 Asynchronous"]
     vals = [
-        int((~df_e1["final_state_only_safe"]).sum()),
+        int((df_e1["m0_verdict"] == "UNSAFE_WITHIN_MODEL").sum()),
         int((df_e1["m1_verdict"] == "UNSAFE_WITHIN_MODEL").sum()),
         int((df_e1["m2_verdict"] == "UNSAFE_WITHIN_MODEL").sum()),
     ]
     ax.bar(cats, vals, color=["#64748b", "#0284c7", "#dc2626"])
     ax.set_ylabel("Unsafe Scenarios Detected (out of 70)")
-    ax.set_title("F01: Final-State vs. Asynchronous Detection (E1)")
+    ax.set_title("F01: Atomic (M0) vs. Sequential (M1) vs. Async (M2) Detection (E1)")
     save_fig(fig, "F01_detection_comparison")
 
-    # F02: Explored states by verification algorithm (Safe instances)
+    # F02: Explored states by verification algorithm (Actual SAFE_120 instances)
     fig, ax = plt.subplots(figsize=(7, 4))
-    safe_df = df_paired[df_paired["is_safe_ground_truth"] == True]
+    safe_df = df_paired[df_paired["actual_safe"] == True]
     med_states = safe_df.groupby("algorithm_id")["states_discovered"].median().sort_values(ascending=False)
     ax.bar(med_states.index, med_states.values, color="#0d9488")
     ax.set_ylabel("Median Discovered States")
-    ax.set_title("F02: Explored States on Safe Instances (E2)")
+    ax.set_title("F02: Discovered States on Actual SAFE_120 Instances (E2)")
     plt.xticks(rotation=25, ha="right")
     save_fig(fig, "F02_explored_states")
 

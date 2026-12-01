@@ -1,25 +1,18 @@
-# Stage 12 Statistical Methodology & Estimator Audit
+# Stage 12 Statistical Methodology & Estimator Audit (Reconciled S12-R2)
 
 **Dataset:** `experiments/processed/main/final_statistics.json`  
 **Script:** `scripts/audit_stage12_evidence.py`
 
 ---
 
-## 1. Experimental Units
-- **CPU Benchmarks (`E0`, `E1`, `E2/E3/E6/E11`, `E4`, `E8`)**: The **independent generated/corpus scenario** is the experimental unit. Where 5 timing repetitions were collected (first 30 scenarios of `E2/E3`), repetitions were first aggregated to a per-scenario median before computing group medians and 95% bootstrap confidence intervals (`n_boot=1,000` scenario-level resamples).
-- **Laboratory Observations (`E5`)**: The **rollout trial** (`10` natural, `1` planned) is the experimental unit, distinct from individual TCP probe attempts (`3,379` forbidden, `5,668` required in natural trials).
+## 1. Experimental Units & Uneven Repetition Disclosure
+- **CPU Benchmarks (`E2/E3/E6/E11`)**: `200` unique scenario IDs (`120` actual `SAFE_WITHIN_MODEL`, `80` actual `UNSAFE_WITHIN_MODEL` under `TG-EXACT`). The first `30` scenarios received `5` timing repetitions across `6` algorithms (`900` runs); the remaining `170` scenarios received `1` repetition (`1,020` runs), totaling `1,920` shared runs. Repetitions were aggregated to per-scenario medians before computing group medians and 1,000-resample bootstrap 95% CIs.
+- **Laboratory Observations (`E5`)**: `10` natural rollout trials (`3,379` forbidden, `5,668` required attempts) + `1` planned trial (`450` forbidden, `756` required attempts), verified against server-side payload receipts.
 
-## 2. Estimator Reconciliation (`1015.67x` vs `1013.79x` / `1016.81x`)
-- **Median of Paired Speedups** ($\text{median}_i(\text{Exact}_i / \text{Joint}_i)$): **`1015.67x`** (95% CI: `[986.40x, 1036.88x]`).
-- **Ratio of Aggregate Medians** ($\text{median}(\text{Exact}) / \text{median}(\text{Joint})$): `1226.6815 / 1.2064 = 1016.81x`.
-- Both estimators agree within `<0.12%`; Stage 12 standardizes on **median of paired speedups** with 95% bootstrap CIs.
+## 2. Corrected SAFE_120 & UNSAFE_80 Estimators
+- **SAFE_120 (`TG-ENV-JOINT`)**: Median discovered states = `1.0` (`99.8628%` paired reduction), median runtime = `1.2293 ms` (vs `1,195.8047 ms` for `TG-EXACT`), **median paired speedup = `986.40x` (95% bootstrap CI: `[945.04x, 1016.64x]`)**.
+- **UNSAFE_80 (`TG-POR / TG-IPOR / TG-HYBRID`)**: `TG-EXACT` median = `17.0` states (`6.3886 ms`) vs `TG-POR`/`TG-IPOR` `27.0` states (`-48.16%` median paired reduction, `0.59x–0.61x` speedup) and `TG-HYBRID` `25.0` states (`-42.28%` median paired reduction, `0.38x` speedup).
 
-## 3. Unsafe State Reduction (`17` vs `25–27` -> `-37.5%`)
-- On the 100 UNSAFE scenarios, `TG-EXACT` has a median of `17.0` discovered states (`16` on `F_LATE_CE`, `17` on `B_ASYNC_RACE`/`E_EARLY_CE`), while `TG-POR`/`TG-IPOR`/`TG-HYBRID` have medians of `25.0–27.0` states (`22` on `F_LATE_CE`).
-- Computing the **median of paired reductions** $100 \times (\text{Exact}_i - \text{Opt}_i)/\text{Exact}_i$ yields **`-37.5%`** (95% CI: `[-48.16%, -31.25%]`), accurately reflecting the extra states explored when POR defers violating commits in BFS.
-
-## 4. Memory Metric Definition
-- Reported memory (`878.29 KB` for `TG-EXACT` vs `6.24 KB` for `TG-ENV-JOINT` on SAFE_100) measures **Python `tracemalloc` peak traced heap allocations** during the verification call (algorithm-owned objects), **not** total OS process RSS (~35–151 MB).
-
-## 5. Certificate Checking Overhead
-- In `EnvelopePruningVerifier` and `HybridVerifier`, runtime includes future-domain construction, directional envelope evaluation, and `SafetyCertificate.create(...)` SHA-256 hashing. Standalone zero-trust `CertificateChecker.check_certificate` cost is measured separately in Stage 10R profiling (`<0.2 ms` per certificate).
+## 3. Memory & Certificate Overhead Definitions
+- Reported memory (`878.29 KB` for `TG-EXACT` vs `6.24 KB` for `TG-ENV-JOINT` on `SAFE_120`) measures **Python `tracemalloc` peak traced heap allocations**, not total OS process RSS (~35–151 MB).
+- Historical `E2/E3/E11` runtimes include certificate construction (`SafetyCertificate.create`), while standalone zero-trust validation overhead (`CertificateChecker.check_certificate`) was separately measured in `cert_validated_e11_benchmark.json` (`0.193 ms` median per certificate, `0.549 ms` total end-to-end).

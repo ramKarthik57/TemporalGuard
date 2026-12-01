@@ -38,10 +38,12 @@ class SafetyCertificate:
         algorithm: str,
         certified_invariants: Sequence[str],
         flow_proofs: Sequence[FlowBoundProof],
-        model_name: str = "M1_SEQUENTIAL",
+        model_name: str,
     ) -> SafetyCertificate:
+        if not model_name:
+            raise ValueError("Explicit model_name is required for SafetyCertificate.create")
         invs_tuple = tuple(sorted(certified_invariants))
-        proofs_tuple = tuple(sorted(flow_proofs, key=lambda x: x.flow_key))
+        proofs_tuple = tuple(sorted(flow_proofs, key=lambda x: (x.invariant_id, x.flow_key)))
 
         # Compute tamper-evident digest over certificate fields
         hasher = hashlib.sha256()

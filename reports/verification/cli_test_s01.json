@@ -14,7 +14,7 @@
     "goal_states_observed": 0,
     "deadlocks_observed": 0,
     "certified_regions": 0,
-    "runtime_ms": 0.358,
+    "runtime_ms": 0.411,
     "timeout_triggered": false,
     "state_limit_triggered": false
   },

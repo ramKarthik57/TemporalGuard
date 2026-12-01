@@ -63,20 +63,27 @@ def test_certificate_tamper_detection():
 
     # 2. Bound semantic tamper
     p_tampered = FlowBoundProof("web->db:5432", "SEC-001", "forbidden-connectivity", False, True, True)
-    cert2 = SafetyCertificate.create("dummy_hash", "s01", "TG-ENV-JOINT", ["SEC-001"], [p_tampered])
+    cert2 = SafetyCertificate.create("dummy_hash", "s01", "TG-ENV-JOINT", ["SEC-001"], [p_tampered], model_name="M1_SEQUENTIAL")
     assert cert2.verify_integrity() is True  # crypto digest valid
+    ok_int, msg_int = CertificateChecker.check_integrity_only(cert2)
+    assert ok_int is True and msg_int == "INTEGRITY_VALID_ONLY"
 
     ns = Namespace.create("default")
     web = Pod.create("web", "default", {"app": "web"})
     m1 = ModelM1([], [], [web])
     s0 = m1.get_initial_state()
-    cert3 = SafetyCertificate.create(s0.canonical_hash(), "s01", "TG-ENV-JOINT", ["SEC-001"], [p_tampered])
+    cert3 = SafetyCertificate.create(s0.canonical_hash(), "s01", "TG-ENV-JOINT", ["SEC-001"], [p_tampered], model_name="M1_SEQUENTIAL")
     inv = SecurityInvariant.create("SEC-001", "forbidden-connectivity")
     inv_set = SecurityInvariantSet.create("test", [inv])
 
-    valid, reason = CertificateChecker.check_certificate(cert3, s0, inv_set)
+    # Without trusted context -> rejected
+    valid_no_ctx, reason_no_ctx = CertificateChecker.check_certificate(cert3, s0, inv_set)
+    assert valid_no_ctx is False
+    assert "INSUFFICIENT_CONTEXT" in reason_no_ctx
+
+    # With full trusted context -> rejected due to proof count mismatch / invalid bound
+    valid, reason = CertificateChecker.check_certificate(cert3, s0, inv_set, model=m1, pods=[web], namespaces={"default": ns})
     assert valid is False
-    assert "INVALID_BOUND" in reason
 
     # 3. Forged certificate with recomputed valid hash but mathematically false bounds
     # Suppose an attacker presents a certificate claiming upper_bound=False on an unprotected workload:

@@ -1,9 +1,17 @@
 from __future__ import annotations
-from typing import Sequence, Mapping
+from typing import Sequence
 from temporalguard.models.pod import Pod
 from temporalguard.models.policy import PolicyIdentity, PolicyVersion, PolicyOperation
 from temporalguard.models.state import CanonicalState
 from temporalguard.transitions.base import TransitionModel
+
+
+SUPPORTED_DOMAIN_MODELS = frozenset({
+    "M0_ATOMIC",
+    "M1_SEQUENTIAL",
+    "M2_ASYNCHRONOUS",
+    "M4_BARRIER",
+})
 
 
 class FutureVersionDomainBuilder:
@@ -25,11 +33,45 @@ class FutureVersionDomainBuilder:
         Builds future candidate version domain per endpoint and policy:
         {pod_qualified_name: {policy_identity: [PolicyVersion | None]}}
         """
-        operations: tuple[PolicyOperation, ...] = getattr(model, "_operations", ())
+        if model.model_name not in SUPPORTED_DOMAIN_MODELS:
+            raise ValueError(f"Unsupported model for future-version domain construction: {model.model_name}")
+
         policy_registry: dict[tuple[PolicyIdentity, str], PolicyVersion] = getattr(model, "_policy_registry", {})
 
+        # Handle ModelM0 (atomic initial -> target transition)
+        if model.model_name == "M0_ATOMIC":
+            target_policies: dict[PolicyIdentity, PolicyVersion] = getattr(model, "_target_policies", {})
+            all_policies: set[PolicyIdentity] = set(target_policies.keys())
+            for (pol_id, _), _ in policy_registry.items():
+                all_policies.add(pol_id)
+
+            result: dict[str, dict[PolicyIdentity, list[PolicyVersion | None]]] = {}
+            for pod in pods:
+                ep_name = pod.qualified_name
+                ep_dict: dict[PolicyIdentity, set[PolicyVersion | None]] = {k: set() for k in all_policies}
+                current_view = state.get_endpoint_view(ep_name)
+                for pol_id in all_policies:
+                    cur_ver_info = current_view.get(pol_id, ("None", 0))
+                    if cur_ver_info[0] == "None":
+                        ep_dict[pol_id].add(None)
+                    else:
+                        ep_dict[pol_id].add(policy_registry.get((pol_id, cur_ver_info[0])))
+                    # If atomic transition not yet completed, target version (or None if deleted) is reachable
+                    if state.completed_ops == 0:
+                        ep_dict[pol_id].add(target_policies.get(pol_id, None))
+                result[ep_name] = {
+                    k: sorted(list(v), key=lambda x: x.version_id if x else "None")
+                    for k, v in ep_dict.items()
+                }
+            return result
+
+        # M1, M2, M4 operation-based models
+        operations: tuple[PolicyOperation, ...] = getattr(
+            model, "_operations", getattr(model, "_all_operations", ())
+        )
+
         # Collect all policies across operations and registry
-        all_policies: set[PolicyIdentity] = set()
+        all_policies = set()
         for op in operations:
             all_policies.add(op.identity)
         for (pol_id, _), _ in policy_registry.items():
@@ -41,11 +83,11 @@ class FutureVersionDomainBuilder:
             if not (state.completed_ops & (1 << op.op_id)):
                 uncompleted_ops.append(op)
 
-        result: dict[str, dict[PolicyIdentity, list[PolicyVersion | None]]] = {}
+        result = {}
 
         for pod in pods:
             ep_name = pod.qualified_name
-            ep_dict: dict[PolicyIdentity, set[PolicyVersion | None]] = {k: set() for k in all_policies}
+            ep_dict = {k: set() for k in all_policies}
             current_view = state.get_endpoint_view(ep_name)
 
             # 1. Current version at this endpoint

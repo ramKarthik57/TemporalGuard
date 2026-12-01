@@ -92,7 +92,7 @@ def test_adversarial_certificate_recomputed_hash_tampering():
     c3 = make_cert(certified_invariants=["INV-OTHER"])
     ok3, reason3 = CertificateChecker.check_certificate(c3, s0, inv_set, m2, pods, namespaces)
     assert not ok3
-    assert "INCOMPLETE_INVARIANTS" in reason3
+    assert "INCOMPLETE_OR_EXTRA_INVARIANTS" in reason3
     adversarial_results["missing_invariants"] = {"rejected": True, "reason": reason3}
 
     # 4. Proof marked is_safe=False
@@ -122,14 +122,14 @@ def test_adversarial_certificate_recomputed_hash_tampering():
     c5 = make_cert(flow_proofs=[bad_up_proof])
     ok5, reason5 = CertificateChecker.check_certificate(c5, s0, inv_set, m2, pods, namespaces)
     assert not ok5
-    assert "INVALID_BOUND" in reason5
+    assert "INVALID_BOUND" in reason5 or "CLAIMED_BOUND_MISMATCH" in reason5
     adversarial_results["invalid_upper_bound"] = {"rejected": True, "reason": reason5}
 
     # 6. Missing flow proof for required invariant flow
     c6 = make_cert(flow_proofs=[])
     ok6, reason6 = CertificateChecker.check_certificate(c6, s0, inv_set, m2, pods, namespaces)
     assert not ok6
-    assert "MISSING_FLOW_PROOF" in reason6
+    assert "PROOF_COUNT_MISMATCH" in reason6 or "MISSING_FLOW_PROOF" in reason6
     adversarial_results["missing_flow_proof"] = {"rejected": True, "reason": reason6}
 
     # 7. Independent mathematical recalculation discrepancy

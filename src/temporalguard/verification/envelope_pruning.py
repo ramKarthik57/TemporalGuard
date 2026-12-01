@@ -141,6 +141,7 @@ class EnvelopePruningVerifier:
                     algorithm=self._algorithm,
                     certified_invariants=[i.invariant_id for i in self._invariant_set.invariants],
                     flow_proofs=proofs,
+                    model_name=self._model.model_name,
                 )
                 self.certificates.append(cert)
                 metrics.certified_regions += 1

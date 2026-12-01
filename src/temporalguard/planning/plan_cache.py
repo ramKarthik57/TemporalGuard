@@ -1,14 +1,21 @@
 from __future__ import annotations
 import hashlib
-from typing import Mapping, Any
+import json
+from typing import Any
 from dataclasses import dataclass
-from temporalguard.models.result import VerificationResult
+from temporalguard.models.result import VerificationResult, VerificationStatus
 
 
 @dataclass(frozen=True, slots=True)
 class BatchCacheKey:
     """Content-addressed SHA-256 hash digest key for candidate policy update batch verification memoization."""
     batch_sig: str
+
+    @classmethod
+    def create_canonical(cls, payload: dict[str, Any]) -> BatchCacheKey:
+        """Creates a collision-resistant SHA-256 key from canonical structured JSON."""
+        canonical_bytes = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return cls(batch_sig=hashlib.sha256(canonical_bytes).hexdigest())
 
     @classmethod
     def create(
@@ -18,17 +25,16 @@ class BatchCacheKey:
         invariant_hash: str,
         operational_model: str = "M4-BARRIER",
     ) -> BatchCacheKey:
-        hasher = hashlib.sha256()
-        hasher.update(initial_config_hash.encode("utf-8"))
-        for op in operation_ids:
-            hasher.update(str(op).encode("utf-8"))
-        hasher.update(invariant_hash.encode("utf-8"))
-        hasher.update(operational_model.encode("utf-8"))
-        return cls(batch_sig=hasher.hexdigest())
+        return cls.create_canonical({
+            "initial": initial_config_hash,
+            "ops": list(operation_ids),
+            "invariants": invariant_hash,
+            "model": operational_model,
+        })
 
 
 class PlanVerificationCache:
-    """Thread-safe memoization cache storing batch verification results and bounds."""
+    """Memoization cache storing conclusive batch verification results."""
 
     def __init__(self) -> None:
         self._cache: dict[BatchCacheKey, VerificationResult] = {}
@@ -43,7 +49,9 @@ class PlanVerificationCache:
         return None
 
     def put(self, key: BatchCacheKey, result: VerificationResult) -> None:
-        self._cache[key] = result
+        # Never cache incomplete/UNKNOWN outcomes as reusable results
+        if result.status in (VerificationStatus.SAFE_WITHIN_MODEL, VerificationStatus.UNSAFE_WITHIN_MODEL):
+            self._cache[key] = result
 
     def clear(self) -> None:
         self._cache.clear()

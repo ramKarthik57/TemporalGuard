@@ -1,3 +1,3 @@
-|   Total_Corpus |   Final_State_Only_Unsafe |   M1_Unsafe |   M2_Unsafe |   Missed_By_Final_State |
-|---------------:|--------------------------:|------------:|------------:|------------------------:|
-|             70 |                        23 |          34 |          59 |                      36 |
+|   Total_Corpus |   Atomic_Initial_Target_M0_Unsafe |   M1_Sequential_Unsafe |   M2_Asynchronous_Unsafe |   M2_Unsafe_Missed_By_M0 |
+|---------------:|----------------------------------:|-----------------------:|-------------------------:|-------------------------:|
+|             70 |                                23 |                     34 |                       59 |                       36 |

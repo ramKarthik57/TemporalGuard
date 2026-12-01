@@ -147,15 +147,16 @@ def make_instance_by_class(
 
     elif w_class == "M_REQUIRED_INTERRUPTION":
         inv_set = SecurityInvariantSet.create(f"set-{idx}", [inv_req])
+        p_guard = PolicyIdentity(dst_pod.namespace, f"pol-req-guard-{idx}")
         p_old = PolicyIdentity(dst_pod.namespace, f"pol-req-old-{idx}")
         p_new = PolicyIdentity(dst_pod.namespace, f"pol-req-new-{idx}")
+        v_guard = PolicyVersion.create(p_guard, "v1", dst_sel, ["Ingress"], ingress_rules=())
         v_old = PolicyVersion.create(p_old, "v1", dst_sel, ["Ingress"], ingress_rules=[allow_src_rule])
         v_new = PolicyVersion.create(p_new, "v1", dst_sel, ["Ingress"], ingress_rules=[allow_src_rule])
-        v_deny = PolicyVersion.create(p_new, "v2", dst_sel, ["Ingress"], ingress_rules=())
-        initial_policies = [v_old]
-        # Replacing with deny then creating allow -> interruption in M2!
-        operations.append(PolicyOperation(1, PolicyOperationType.CREATE, p_new, v_deny))
-        operations.append(PolicyOperation(2, PolicyOperationType.REPLACE, p_new, v_new, depends_on=(1,)))
+        initial_policies = [v_guard, v_old]
+        # Safe initial & target; M2 async race can commit DELETE(p_old) before CREATE(p_new), leaving only v_guard (DENIED)
+        operations.append(PolicyOperation(1, PolicyOperationType.CREATE, p_new, v_new))
+        operations.append(PolicyOperation(2, PolicyOperationType.DELETE, p_old, None, depends_on=(1,)))
 
     elif w_class in ("J_INDEPENDENT_OPS", "K_DEPENDENT_OPS", "L_INVARIANT_IRRELEVANT"):
         p0 = PolicyIdentity(dst_pod.namespace, f"pol-safe-{idx}")

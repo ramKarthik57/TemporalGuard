@@ -14,11 +14,11 @@
     },
     "missing_invariants": {
       "rejected": true,
-      "reason": "INCOMPLETE_INVARIANTS: Missing invariants {'INV-1'}"
+      "reason": "INCOMPLETE_OR_EXTRA_INVARIANTS: missing={'INV-1'}, extra={'INV-OTHER'}"
     },
     "unsafe_proof": {
       "rejected": true,
-      "reason": "UNSAFE_PROOF: Flow default/web->default/api:80 marked is_safe=False"
+      "reason": "UNSAFE_PROOF: Flow default/web->default/api:80 (INV-1) marked is_safe=False"
     },
     "invalid_upper_bound": {
       "rejected": true,
@@ -26,11 +26,11 @@
     },
     "missing_flow_proof": {
       "rejected": true,
-      "reason": "MISSING_FLOW_PROOF: Flow default/web->default/api:80 has no proof in certificate"
+      "reason": "PROOF_COUNT_MISMATCH: Expected 1 flow proofs, got 0"
     },
     "recalculation_discrepancy": {
       "rejected": true,
-      "reason": "CLAIMED_BOUND_MISMATCH: For flow default/web->default/api:80, certificate claimed (low=False, up=False) but recomputation yielded (low=False, up=True)"
+      "reason": "CLAIMED_BOUND_MISMATCH: For flow default/web->default/api:80 (INV-1), certificate claimed (low=False, up=False) but recomputation yielded (low=False, up=True)"
     }
   }
 }

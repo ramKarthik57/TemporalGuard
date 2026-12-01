@@ -1,0 +1,3 @@
+896b314e9c4ff5197dd67d8aac6b1d60d6b0af7fcf8d1c53dfd750e5b60a0cc8  artifacts/TemporalGuard_Core_Artifact.zip (533 files, 0.299 MB)
+4119edf0444944dd07796b7884fff6966ecb71fdb50f20c47aece6142952843f  artifacts/TemporalGuard_Experimental_Evidence.zip (221 files, 2.36 MB)
+237930c208f70063fb142f191ec68925ea16a1494679464d9ecf8a5eb8686bfe  artifacts/TemporalGuard_Paper_Support.zip (76 files, 0.86 MB)

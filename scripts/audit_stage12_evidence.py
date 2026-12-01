@@ -85,25 +85,28 @@ def main():
     df_agg = (
         df_e2.groupby(["scenario_id", "workload_class", "is_safe_ground_truth", "algorithm_id"], as_index=False)
         .agg(states_discovered=("states_discovered", "median"), states_expanded=("states_expanded", "median"),
-             runtime_ns=("runtime_ns", "median"), peak_memory_bytes=("peak_memory_bytes", "median"))
+             runtime_ns=("runtime_ns", "median"), peak_memory_bytes=("peak_memory_bytes", "median"), status=("status", "first"))
     )
-    ex = df_agg[df_agg["algorithm_id"] == "TG-EXACT"][["scenario_id", "states_discovered", "runtime_ns"]].rename(
-        columns={"states_discovered": "ex_states", "runtime_ns": "ex_rt"}
+    ex = df_agg[df_agg["algorithm_id"] == "TG-EXACT"][["scenario_id", "states_discovered", "runtime_ns", "status"]].rename(
+        columns={"states_discovered": "ex_states", "runtime_ns": "ex_rt", "status": "ex_status"}
     )
     paired = df_agg.merge(ex, on="scenario_id")
+    paired["actual_safe"] = paired["ex_status"] == "SAFE_WITHIN_MODEL"
     paired["paired_red_pct"] = 100.0 * (paired["ex_states"] - paired["states_discovered"]) / paired["ex_states"]
     paired["paired_speedup"] = paired["ex_rt"] / paired["runtime_ns"]
 
     stat_summary = {}
     for is_safe in [True, False]:
-        sub = paired[paired["is_safe_ground_truth"] == is_safe]
-        grp_label = "SAFE_100" if is_safe else "UNSAFE_100"
+        sub = paired[paired["actual_safe"] == is_safe]
+        n_scen = sub["scenario_id"].nunique()
+        grp_label = f"SAFE_{n_scen}" if is_safe else f"UNSAFE_{n_scen}"
         stat_summary[grp_label] = {}
         for alg in sorted(sub["algorithm_id"].unique()):
             a_sub = sub[sub["algorithm_id"] == alg]
             sp_ci = bootstrap_ci_median(a_sub["paired_speedup"].to_numpy())
             rd_ci = bootstrap_ci_median(a_sub["paired_red_pct"].to_numpy())
             stat_summary[grp_label][alg] = {
+                "scenarios": int(len(a_sub)),
                 "median_states_discovered": float(a_sub["states_discovered"].median()),
                 "median_paired_reduction_pct": round(float(a_sub["paired_red_pct"].median()), 4),
                 "reduction_ci95": [round(rd_ci[0], 2), round(rd_ci[1], 2)],
@@ -144,8 +147,9 @@ def main():
     print("E8 status counts:", e8_counts)
     print("E4:", final_stats["e4_planning"])
     print("E5 lab:", final_stats["e5_lab"])
-    print("E2/E3 SAFE_100:", json.dumps(stat_summary["SAFE_100"], indent=2))
-    print("E2/E3 UNSAFE_100:", json.dumps(stat_summary["UNSAFE_100"], indent=2))
+    print("E2/E3 SAFE_120:", json.dumps(stat_summary["SAFE_120"], indent=2))
+    print("E2/E3 UNSAFE_80:", json.dumps(stat_summary["UNSAFE_80"], indent=2))
+    print("E7 TG-EXACT status counts:", df_e7[df_e7["algorithm_id"] == "TG-EXACT"]["status"].value_counts().to_dict())
 
 
 if __name__ == "__main__":
