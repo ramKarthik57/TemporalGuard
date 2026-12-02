@@ -14,7 +14,7 @@ In Kind v0.27.0 / Kubernetes v1.32.2 / Cilium v1.17.0 ($E_5$), 24/24 static prob
 \end{figure}
 
 \subsection{Targeted Class H Precision (Revised~v2 \& Independent)}
-On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP visits 3,410 states and emits 1,610 certificates (1,422.120\,ms local; 308.292\,ms independent). Joint ICEP visits \textbf{1 state} (\textbf{99.9707\%} reduction) and emits \textbf{1 certificate}, with separate medians of 0.457\,ms search + generation and 0.201\,ms checking (20/20 valid). Independent reproduction confirmed 1 state, 0.332\,ms search + generation, 0.061\,ms checking, and 20/20 valid certificates.
+On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP discovers 3,410 states and emits 1,610 certificates (1,422.120\,ms local; 308.292\,ms independent). Joint ICEP discovers \textbf{1 state} (\textbf{99.9707\%} reduction) and emits \textbf{1 certificate per instance}, with separate medians of 0.457\,ms search + generation and 0.201\,ms checking (20/20 valid). Independent reproduction confirmed 1 discovered state, 0.332\,ms search + generation, 0.061\,ms checking, and 20/20 valid certificates.
 
 \subsection{Historical Performance, Slowdowns, and Complementary Methods}
 On SAFE\_120 (Baseline~v1), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB (986.40$\times$ speedup; corpus 95\% CI $[945.04\times, 1016.64\times]$); in $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown}. On UNSAFE\_80, Joint ICEP yields \textbf{0.75$\times$ median paired speedup, indicating a slowdown} (7.88 vs.\ 6.39\,ms; median of 17 discovered states), because envelope construction adds overhead when violations occur early.
@@ -22,7 +22,7 @@ On SAFE\_120 (Baseline~v1), Joint ICEP cuts median states from 729 to 1 (99.86\%
 Among complementary methods, \texttt{TG-IPOR} reached 7.14$\times$ on SAFE\_120 (0.61$\times$ on UNSAFE\_80) under its dependency-based reduction, and \texttt{TG-HYBRID} reached 859$\times$ (0.38$\times$ on UNSAFE\_80). Experimental \texttt{BMRUP} matched 109 historical planning instances (83 feasible, 26 infeasible) under $M_4$ without claiming unrestricted optimality or completion certificates.
 
 \subsection{Reproducibility and Artifact Availability}
-Historical measurements (Baseline~v1, \texttt{f69ab28}) and final artifacts (Revised~v2, \texttt{1dc8f59}) are preserved locally in the three release archives (Core Artifact, Experimental Evidence, and Paper Support) with \texttt{SHA256SUMS.txt} (available upon request). Independent execution (Python 3.14.7, 15.4\,GB RAM host) extracts all three archives into one directory and runs \texttt{pytest} on the 83 CPU-only tests (6 property/dashboard tests excluded), plus the 20 Class~H instances and 20 validated certificates.
+Historical measurements (Baseline~v1, \texttt{f69ab28}) and final artifacts (Revised~v2, \texttt{1dc8f59}) are preserved locally in the three release archives (Core Artifact, Experimental Evidence, and Paper Support) with \texttt{SHA256SUMS.txt} (available upon request). Independent execution extracts all three archives into one directory and runs \texttt{pytest} on the 83 CPU-only tests (6 property/dashboard tests excluded), plus the 20 Class~H instances and 20 validated certificates.
 
 \subsection{Threats to Validity}
 \begin{itemize}
