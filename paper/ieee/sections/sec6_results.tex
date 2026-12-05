@@ -22,7 +22,22 @@ On SAFE\_120 (Baseline~v1), Joint ICEP cuts median states from 729 to 1 (99.86\%
 Among complementary methods, \texttt{TG-IPOR} reached 7.14$\times$ on SAFE\_120 (0.61$\times$ on UNSAFE\_80) under its dependency-based reduction, and \texttt{TG-HYBRID} reached 859$\times$ (0.38$\times$ on UNSAFE\_80). Experimental \texttt{BMRUP} matched 109 historical planning instances (83 feasible, 26 infeasible) under $M_4$ without claiming unrestricted optimality or completion certificates.
 
 \subsection{Reproducibility and Artifact Availability}
-Historical measurements (Baseline~v1, \texttt{f69ab28}, frozen configuration SHA-256 \texttt{4790a0cd...}) and final corrective artifacts (Revised~v2, \texttt{1dc8f59}) are preserved locally in the three release archives (Core Artifact, Experimental Evidence, and Paper Support) with \texttt{SHA256SUMS.txt} (available upon request for anonymized review). Independent execution extracts all three archives into a common directory and runs \texttt{pytest} on the 83 applicable CPU-only tests (6 property/dashboard tests excluded due to unavailable optional dependencies), alongside the 20 reproduced Class~H instances and 20 validated Joint ICEP certificates. For example, \texttt{temporalguard verify --scenario scenarios/s31 --model m2 --algorithm env-joint --output s31\_out.json} reproduces \texttt{UNSAFE\_WITHIN\_MODEL} (\texttt{SEC-001}).
+Historical measurements (Baseline~v1, \texttt{f69ab28}, frozen configuration SHA-256 \texttt{4790a0cd...}) and final corrective artifacts (Revised~v2, \texttt{1dc8f59}) are preserved locally in the three release archives (Core Artifact, Experimental Evidence, and Paper Support) with \texttt{SHA256SUMS.txt} (available upon request for anonymized review). Following \texttt{docs/reproduction.md}, independent execution proceeds in four steps:
+\begin{enumerate}
+    \item \textbf{Extraction \& Installation:} Extract all three archives into a common directory and install the package in editable mode (\texttt{pip install -e .}).
+    \item \textbf{CPU-Only Test Suite:} Run \texttt{pytest} on the 83 applicable CPU-only automated tests (excluding 6 property-based and dashboard tests whose optional dependencies are absent).
+    \item \textbf{Class~H \& Certificate Validation:} Execute \texttt{benchmark\_cert\_validated.py} on the 20 Class~H instances under \texttt{env-basic} and \texttt{env-joint}, and validate every emitted \texttt{SafetyCertificate} via \texttt{CertificateChecker.check\_certificate}.
+    \item \textbf{Scenario Verification:} Running \texttt{temporalguard verify --scenario scenarios/s31 --model m2 --algorithm env-joint --output s31\_out.json} reproduces \texttt{UNSAFE\_WITHIN\_MODEL} with violation \texttt{SEC-001}.
+\end{enumerate}
+
+\subsection{Deployment Applicability}
+In CI/CD and GitOps pre-rollout pipelines, TemporalGuard screens multi-policy TCP rollout plans against declared invariants before manifests are applied to a cluster. A typical pipeline stage invokes \texttt{temporalguard verify} on the candidate policy diff and invariant set:
+\begin{itemize}
+    \item \textbf{Safe Rollout (\textsc{Safe}$(\mathcal{C})$):} The emitted \texttt{SafetyCertificate} JSON artifacts are archived alongside the release manifest and independently validated by \texttt{CertificateChecker.check\_certificate} against the trusted scenario context, providing locally checkable inductive bounds for the modeled $M_2$ transition system without re-running full state-space exploration.
+    \item \textbf{Unsafe Rollout (\textsc{Unsafe}$(w)$):} The pipeline blocks automatic deployment and surfaces the counterexample trace $w$, identifying the exact out-of-order commit sequence exposing the transient violation so operators can reorder policy commits or introduce explicit rollout barriers.
+    \item \textbf{Budget Exhaustion (\textsc{Unknown}):} When explicit-state search hits its budget on large policy sets, the pipeline falls back to conservative staged rollout or manual review.
+\end{itemize}
+Operators must still account for features outside $M_2$'s scope (such as \texttt{ipBlock} rules, named ports, \texttt{endPort}, UDP/SCTP, and pod churn), and pair static pre-rollout verification with runtime CNI observability.
 
 \subsection{Threats to Validity}
 \begin{itemize}
