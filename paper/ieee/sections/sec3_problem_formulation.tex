@@ -1,13 +1,13 @@
 \section{Problem Formulation}
 \label{sec:problem}
 
-We consider fixed pod and namespace inventories $(P, N)$, policy identities $K$, and finite policy versions $V_k \cup \{\bot\}$ where $\bot$ denotes policy absence~\cite{k8s2025netpol}. Each version $v \in V_k$ specifies directional pod selectors and additive Layer~4 TCP allow rules (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, and pod churn), satisfying $\mathrm{Permit}_k(v) \Rightarrow \mathrm{Select}_k(v)$ for each direction $d \in \{\mathrm{egress}, \mathrm{ingress}\}$.
+We consider fixed pod and namespace inventories $(P, N)$, policy identities $k = (\mathrm{namespace}, \mathrm{name}) \in K$, and finite policy versions $V_k \cup \{\bot\}$ where $\bot$ denotes policy absence ($\mathrm{Select}_k(\bot)=\mathrm{Permit}_k(\bot)=\mathrm{false}$)~\cite{k8s2025netpol}. Each version $v \in V_k$ specifies directional pod selectors and additive Layer~4 TCP allow rules (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, and pod churn), satisfying $\mathrm{Permit}_k(v) \Rightarrow \mathrm{Select}_k(v)$ for each direction $d \in \{\mathrm{egress}, \mathrm{ingress}\}$.
 
-Over a configuration $C$, let $\mathrm{Select}_{d}(C, p) = \bigvee_{k \in K} \mathrm{Select}_{d}(C[k], p)$ and $\mathrm{Permit}_{d}(C, f) = \bigvee_{k \in K} \mathrm{Rule}_{d}(C[k], f)$. Directional permission is
+Over a configuration $C$, let $\mathrm{Select}_{d}(C, p) = \bigvee_{k \in K} \mathrm{Select}_{d}(C[k], p)$ and $\mathrm{Permit}_{d}(C, f) = \bigvee_{k \in K} \mathrm{Rule}_{d}(C[k], f)$, where $\mathrm{Rule}_d$ evaluates the directional allow rules of selecting policies $C[k]$ on $f$ (rules of nonselecting policies do not apply). Directional permission is
 \begin{equation}
 \mathrm{DirAllowed}_{d}(C, f) = \neg\mathrm{Select}_{d}(C, p_d) \lor \mathrm{Permit}_{d}(C, f),
 \end{equation}
-where $p_{\mathrm{eg}} = p_{\mathrm{src}}$ and $p_{\mathrm{in}} = p_{\mathrm{dst}}$. A fresh TCP flow $f = (p_{\mathrm{src}}, p_{\mathrm{dst}}, \mathrm{port})$ is allowed iff
+where $p_{\mathrm{eg}} = p_{\mathrm{src}}$ and $p_{\mathrm{in}} = p_{\mathrm{dst}}$. For effective source and destination endpoint views $S_{\mathrm{src}}, S_{\mathrm{dst}}$ in state $s$, a fresh TCP flow $f = (p_{\mathrm{src}}, p_{\mathrm{dst}}, \mathrm{port})$ (destination TCP port) is allowed iff
 \begin{equation}
 \mathrm{Allowed}(s, f) = \mathrm{DirAllowed}_{\mathrm{eg}}(S_{\mathrm{src}}, f) \land \mathrm{DirAllowed}_{\mathrm{in}}(S_{\mathrm{dst}}, f).
 \end{equation}
@@ -15,5 +15,30 @@ where $p_{\mathrm{eg}} = p_{\mathrm{src}}$ and $p_{\mathrm{in}} = p_{\mathrm{dst
 An instance specifies initial configuration $C_0$, operations $O=\{o_1,\dots,o_m\}$ (\texttt{CREATE}, \texttt{REPLACE}, \texttt{DELETE}) with dependency relation $\mathrm{depends\_on}$ and preconditions (\texttt{CREATE} requires $\bot$; \texttt{REPLACE}/\texttt{DELETE} require non-$\bot$), and invariants $I=(\mathcal{F}_{\mathrm{req}}, \mathcal{F}_{\mathrm{forb}})$ requiring every $f\in\mathcal{F}_{\mathrm{req}}$ to be allowed and every $g\in\mathcal{F}_{\mathrm{forb}}$ to be denied.
 
 \subsection{Asynchronous Endpoint-View Semantics ($M_2$)}
-Canonical state $s = (\mathrm{completed\_ops}, \mathrm{desired\_versions}, \mathrm{endpoint\_views}, \mathrm{pending\_events}, \mathrm{sync\_stage})$ tracks exactly-once operation submissions, desired policy versions, per-endpoint views, and queued commit events. Under $M_2$, submitting an enabled operation $o \in O$ updates $\mathrm{desired\_versions}$ and enqueues per-endpoint commit events into $\mathrm{pending\_events}$. Each endpoint $e$ and policy $k$ commits queued events in submission-order FIFO. Safety requires $I(s)$ to hold across every reachable state $s \in \mathrm{Reach}_{M_2}(s_0)$, which is strictly stronger than final-state completion. \subsection{Scope and Applicability}
-Our model targets fixed-inventory Layer~4 TCP \texttt{NetworkPolicy} rollouts with additive allow rules. Features outside this scope—including \texttt{ipBlock} CIDR rules, named ports, \texttt{endPort} ranges, UDP/SCTP traffic, and dynamic pod churn—are excluded. Within this scope, $M_2$ captures asynchronous per-endpoint skew without assuming a global barrier across CNI agents.
+Canonical state $s = (\mathcal{O}_s, \mathcal{V}_s, \mathcal{E}_s, \mathcal{Q}_s, \sigma_s)$ tracks submitted operations, desired versions, endpoint views, per-$(e,k)$ FIFO queues, and synchronization stage. Under $M_2$, submitting an enabled operation $o \in O$ updates $\mathcal{V}_s$ and enqueues per-endpoint commit events into $\mathcal{Q}_s$, which commit in submission-order FIFO per $(e,k)$. Safety requires $I(s)$ to hold across every reachable state $s \in \mathrm{Reach}_{M_2}(s_0)$, which is stronger than checking safety only at the final state and distinct from completion (reaching the target configuration). Baseline~v1 runs use the campaign model (pre-audit operation-ID-derived event ordering), while Revised~v2 adds corrected per-endpoint FIFO and lifecycle handling. For comparison, $M_0$ is atomic initial-and-target verification, $M_1$ is per-operation-synchronized verification, and $M_4$ is barrier-synchronized rollout.
+
+\subsection{Scope and Applicability}
+Our model targets fixed-inventory Layer~4 TCP \texttt{NetworkPolicy} rollouts with additive allow rules, excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, and pod churn. Within this scope, $M_2$ captures asynchronous per-endpoint skew without assuming a global barrier across CNI agents.
+
+\begin{table}[t]
+\centering
+\caption{Summary of Principal Formal Notation.}
+\label{tab:notation}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} \\
+\midrule
+$(P, N)$ & Fixed pod and namespace inventories \\
+$k \in K$ & Policy identity $(\mathrm{namespace}, \mathrm{name})$ \\
+$V_k \cup \{\bot\}$ & Finite policy versions and absence ($\bot$) \\
+$S_{\mathrm{src}}, S_{\mathrm{dst}}$ & Effective source/destination views in state $s$ \\
+$f = (p_{\mathrm{src}}, p_{\mathrm{dst}}, \mathrm{port})$ & Fresh TCP flow (destination TCP port) \\
+$I = (\mathcal{F}_{\mathrm{req}}, \mathcal{F}_{\mathrm{forb}})$ & Required and forbidden flow invariants \\
+$D_{e,k} = D(s,e,k)$ & Conservative future-version domain \\
+$\mathrm{Block}_k(v)$ & $\mathrm{Select}_k(v) \land \neg\mathrm{Permit}_k(v)$ \\
+$M_0, M_1, M_2, M_4$ & Atomic, per-op, async-view, barrier models \\
+\bottomrule
+\end{tabular}
+\end{table}

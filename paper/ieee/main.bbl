@@ -24,7 +24,7 @@
 \bibitem{k8s2025netpol}
 {Kubernetes Documentation}, ``Network policies,''
   \url{https://kubernetes.io/docs/concepts/services-networking/network-policies/},
-  2025, accessed: 2026-12-01.
+  2025, accessed Dec. 1, 2026.
 
 \bibitem{li2020kano}
 Y.~Li, C.~Jia, X.~Hu, and J.~Li, ``Kano: Efficient container network policy
