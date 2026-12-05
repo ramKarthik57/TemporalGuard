@@ -27,28 +27,27 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Future-Version Domains and Directional Envelopes}{2}{}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Comparison of Network Policy Verification and Update-Synthesis Approaches.}}{3}{}\protected@file@percent }
 \newlabel{tab:related}{{I}{3}{}{table.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Basic ICEP versus Joint ICEP. Decoupled aggregation yields an inconclusive lower bound at $s_0$ (requiring continued exploration), whereas correlating per-version $\mathrm  {Block}_k(v) = \mathrm  {Select}_k(v) \land \neg \mathrm  {Permit}_k(v)$ certifies safety immediately.}}{3}{}\protected@file@percent }
-\newlabel{fig:basic_vs_joint}{{2}{3}{}{figure.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Summary of Principal Formal Notation.}}{3}{}\protected@file@percent }
 \newlabel{tab:notation}{{II}{3}{}{table.2}{}}
 \newlabel{thm:joint_exact}{{1}{3}{}{theorem.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Safe-Region Pruning, Certificates, and Complementary Methods}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Complexity and Correctness}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Safe-Region Pruning, Certificates, and Complementary Methods}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Complexity and Correctness}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Basic ICEP versus Joint ICEP. Decoupled aggregation yields an inconclusive lower bound at $s_0$ (requiring continued exploration), whereas correlating per-version $\mathrm  {Block}_k(v) = \mathrm  {Select}_k(v) \land \neg \mathrm  {Permit}_k(v)$ certifies safety immediately.}}{4}{}\protected@file@percent }
+\newlabel{fig:basic_vs_joint}{{2}{4}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Joint ICEP FIFO BFS search and local safe-region certificate generation.}}{4}{}\protected@file@percent }
+\newlabel{fig:alg1}{{3}{4}{}{figure.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Illustrative Behavior: \texttt  {S31} vs.\ Class~H}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {V}Experimental Evaluation}{4}{}\protected@file@percent }
 \newlabel{sec:eval}{{V}{4}{}{section.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Historical Campaign Run Accounting (Baseline~v1, \texttt  {f69ab28}).}}{4}{}\protected@file@percent }
-\newlabel{tab:accounting}{{III}{4}{}{table.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Results and Discussion}{4}{}\protected@file@percent }
-\newlabel{sec:results}{{VI}{4}{}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$)}{4}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Joint ICEP FIFO BFS search and local safe-region certificate generation.}}{5}{}\protected@file@percent }
-\newlabel{fig:alg1}{{3}{5}{}{figure.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast $medians across cohort/instances; certificate checking timed separately).}}{5}{}\protected@file@percent }
-\newlabel{tab:performance}{{IV}{5}{}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Historical Campaign Run Accounting (Baseline~v1, \texttt  {f69ab28}).}}{5}{}\protected@file@percent }
+\newlabel{tab:accounting}{{III}{5}{}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Results and Discussion}{5}{}\protected@file@percent }
+\newlabel{sec:results}{{VI}{5}{}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$)}{5}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Targeted Class H Precision (Revised~v2 \& Independent)}{5}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Historical Performance, Slowdowns, and Complementary Methods}{5}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-D}}Reproducibility and Artifact Availability}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-E}}Threats to Validity}{5}{}\protected@file@percent }
 \bibstyle{IEEEtran}
 \bibdata{references}
 \bibcite{k8s2025netpol}{1}
@@ -59,14 +58,15 @@
 \bibcite{reitblatt2012abstractions}{6}
 \bibcite{foerster2018survey}{7}
 \bibcite{mcclurg2015efficient}{8}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast $medians across cohort/instances; certificate checking timed separately).}}{6}{}\protected@file@percent }
+\newlabel{tab:performance}{{IV}{6}{}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search and certificate generation and separate checking (Revised~v2).}}{6}{}\protected@file@percent }
+\newlabel{fig:eval_perf}{{4}{6}{}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{6}{}\protected@file@percent }
+\newlabel{sec:conclusion}{{VII}{6}{}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
 \bibcite{larsen2023allsynth}{9}
 \bibcite{cousot1977abstract}{10}
 \bibcite{peled1993all}{11}
 \bibcite{flanagan2005dynamic}{12}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces (a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search and certificate generation and separate checking (Revised~v2).}}{6}{}\protected@file@percent }
-\newlabel{fig:eval_perf}{{4}{6}{}{figure.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-E}}Threats to Validity}{6}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{6}{}\protected@file@percent }
-\newlabel{sec:conclusion}{{VII}{6}{}{section.7}{}}
-\@writefile{toc}{\contentsline {section}{References}{6}{}\protected@file@percent }
 \gdef \@abspage@last{7}
