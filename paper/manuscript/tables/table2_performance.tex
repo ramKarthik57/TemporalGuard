@@ -1,8 +1,8 @@
 \begin{table}[t]
 \centering
-\caption{Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast$medians across cohort/instances; certificate checking timed separately).}
+\caption{Selected Summary: Median Performance and Class H Precision (Baseline~v1 historical campaign vs.\ Revised~v2 final/reproduced; $^\ast$medians across cohort/instances; single state counts apply to both algorithms in combined rows; s+g: search+generation; chk: separate certificate check, excluded from Basic ICEP).}
 \label{tab:performance}
-\setlength{\tabcolsep}{0.8pt}
+\setlength{\tabcolsep}{2.0pt}
 \footnotesize
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -10,16 +10,16 @@
 \midrule
 SAFE\_120: TG-EXACT & 729 & 1,195.80 & 1.00$\times$ & 878.3 \\
 SAFE\_120: TG-POR / IPOR & 200 & 171.3 / 165.2 & 6.92 / 7.14$\times$ & 174 / 173 \\
-SAFE\_120: Basic / Hybrid & 1 & 1.28 / 1.37 & 925 / 859$\times$ & 6.2 / 7.2 \\
+SAFE\_120: Basic / Hybrid & 1 & 1.28 / 1.36 & 925 / 859$\times$ & 6.2 / 7.2 \\
 \textbf{SAFE\_120: TG-ENV-JOINT} & \textbf{1} & \textbf{1.23} & \textbf{986.40$\times$} & \textbf{6.2} \\
 \midrule
-UNSAFE\_80: Exact / Hybrid & 17 / 25 & 6.39 / 17.22 & 1.00 / 0.38$\times$ & 10.4 / 16.5 \\
+UNSAFE\_80: Exact / Hybrid & 17 / 25 & 6.39 / 17.22 & 1.00 / 0.38$\times$ & 10.3 / 16.5 \\
 UNSAFE\_80: Basic / Joint & 17 & 7.48 / 7.88 & 0.77 / 0.75$\times$ & 10.5 / 10.3 \\
 \midrule
-Class H (Revised~v2): Basic (gen) & 3,410 & 1,422.120 & --- & --- \\
-Class H (Revised~v2): Joint (gen / chk) & 1 & 0.457 / 0.201 & --- & --- \\
-Class H (Reprod.): Basic (gen) & 3,410 & 308.292 & --- & --- \\
-Class H (Reprod.): Joint (gen / chk) & 1 & 0.332 / 0.061 & --- & --- \\
+Class H (Rev.~v2): Basic (s+g) & 3,410 & 1,422.120 & --- & --- \\
+Class H (Rev.~v2): Joint (s+g / chk) & 1 & 0.457 / 0.201 & --- & --- \\
+Class H (Reprod.): Basic (s+g) & 3,410 & 308.292 & --- & --- \\
+Class H (Reprod.): Joint (s+g / chk) & 1 & 0.332 / 0.061 & --- & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
