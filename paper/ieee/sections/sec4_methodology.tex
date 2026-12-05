@@ -39,7 +39,7 @@ For any nonempty independent product domain $D = \prod_{k\in K} D_{e,k}$:\\
 \end{theorem}
 \begin{proof}
 (1)~$(\Rightarrow)$ $\mathrm{MustPermit}_d(D)$ gives a permitting $k^\star$ on $D_{e,k^\star}$; $\neg\mathrm{MayBlock}_d(D)$ ensures $\mathrm{Select}_k(v)$ implies $\mathrm{Permit}_k(v)$, so $\mathrm{DirAllowed}_d(\pi,f)=1$. $(\Leftarrow)$ If $\neg\mathrm{MustPermit}_d(D)\land\mathrm{MayBlock}_d(D)$, pick blocking $v_{k^\star}$ and nonpermitting $v_k$ ($k\neq k^\star$); by independence $\pi\in D$ denies $f$.
-(2)~$(\Rightarrow)$ $\mathrm{MayPermit}_d(D)$ gives permitting $v_{k^\star}$, or $\neg\mathrm{MustSelect}_d(D)$ gives nonselecting $v_k$ for all $k$; independence yields an allowing $\pi\in D$. $(\Leftarrow)$ Otherwise $\neg\mathrm{Upper}_d(D) \iff \mathrm{MustSelect}_d(D)\land\neg\mathrm{MayPermit}_d(D)$, making all $\pi\in D$ deny $f$.
+(2)~$(\Rightarrow)$ $\mathrm{MayPermit}_d(D)$ gives permitting $v_{k^\star}$, or $\neg\mathrm{MustSelect}_d(D)$ gives nonselecting $v_k$ for all $k$; independence yields an allowing $\pi\in D$. $(\Leftarrow\text{, contrapositive})$ Otherwise $\neg\mathrm{Upper}_d(D) \iff \mathrm{MustSelect}_d(D)\land\neg\mathrm{MayPermit}_d(D)$, making all $\pi\in D$ deny $f$.
 (3)~$\mathrm{Block}_k(v)\Rightarrow\mathrm{Select}_k(v)$ yields $\neg\mathrm{MaySelect}_d(D)\Rightarrow\neg\mathrm{MayBlock}_d(D)$.
 \end{proof}
 
@@ -53,33 +53,30 @@ Separately, \texttt{CertificateChecker} validates each emitted certificate again
 \begin{figure*}[t]
 \centering
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{Algorithm 1: Joint ICEP Verification}\\
+\textbf{Algorithm 1: Joint ICEP Verification (Frozen Implementation)}\\
 \textbf{Input:} $(s_0, I, M_2, B)$ \quad \textbf{Output:} \textsc{Safe}$(\mathcal{C})$, \textsc{Unsafe}$(w)$, or \textsc{Unknown}\\
 \begin{tabular}{@{}rl@{}}
-1: & $\mathrm{Vis} \leftarrow \{s_0\};\ Q \leftarrow [s_0];\ \mathrm{Parent} \leftarrow \emptyset;\ \mathcal{C} \leftarrow []$ \\
+1: & $\mathrm{Vis} \leftarrow \{s_0\};\ Q \leftarrow \mathrm{deque}([s_0]);\ \mathrm{Parent} \leftarrow \emptyset;\ \mathcal{C} \leftarrow []$ \\
 2: & \textbf{if} $\neg I(s_0)$ \textbf{then return} \textsc{Unsafe}($s_0$) \\
 3: & \textbf{while} $Q \neq \emptyset$ \textbf{do} \\
 4: & \quad \textbf{if} budget $B$ exceeded \textbf{then return} \textsc{Unknown} \\
-5: & \quad pop $s$ from $Q$; build $D(s,e,k)$ \\
-6: & \quad \textbf{if} budget $B$ exceeded \textbf{then return} \textsc{Unknown} \\
-7: & \quad \textbf{if} $\mathrm{SafeEnv}(\mathrm{JointLower},\mathrm{Upper},D,I)$ \textbf{then} \\
-8: & \qquad append certificate to $\mathcal{C}$; \textbf{continue} \\
-9: & \quad \textbf{for each} $(a, s') \in \mathrm{Succ}_{M_2}(s)$ with $s' \notin \mathrm{Vis}$ \textbf{do} \\
-10: & \qquad \textbf{if} budget $B$ exceeded \textbf{then return} \textsc{Unknown} \\
-11: & \qquad $\mathrm{Vis} \leftarrow \mathrm{Vis} \cup \{s'\}$; $\mathrm{Parent}[s'] \leftarrow (s, a)$ \\
-12: & \qquad \textbf{if} $\neg I(s')$ \textbf{then return} \textsc{Unsafe}($\mathrm{Witness}(\mathrm{Parent}, s')$) \\
-13: & \qquad push $s'$ to $Q$ \\
-14: & \textbf{if} budget $B$ exceeded \textbf{then return} \textsc{Unknown} \\
-15: & \textbf{return} (\textsc{Safe}, $\mathcal{C}$)
+5: & \quad $s \leftarrow Q.\mathrm{popleft}()$; build $D(s,e,k)$ \\
+6: & \quad \textbf{if} $\mathrm{SafeEnv}(\mathrm{JointLower},\mathrm{Upper},D,I)$ \textbf{then} \\
+7: & \qquad append certificate to $\mathcal{C}$; \textbf{continue} \\
+8: & \quad \textbf{for each} $(a, s') \in \mathrm{Succ}_{M_2}(s)$ with $s' \notin \mathrm{Vis}$ \textbf{do} \\
+9: & \qquad $\mathrm{Vis} \leftarrow \mathrm{Vis} \cup \{s'\}$; $\mathrm{Parent}[s'] \leftarrow (s, a)$ \\
+10: & \qquad \textbf{if} $\neg I(s')$ \textbf{then return} \textsc{Unsafe}($\mathrm{Witness}(\mathrm{Parent}, s')$) \\
+11: & \qquad $Q.\mathrm{append}(s')$ \\
+12: & \textbf{return} (\textsc{Safe}, $\mathcal{C}$)
 \end{tabular}}}
-\caption{Joint ICEP search and safe-region certificate generation.}
+\caption{Joint ICEP FIFO BFS search and local safe-region certificate generation.}
 \label{fig:alg1}
 \end{figure*}
 
 \subsection{Complexity and Correctness}
-\textbf{Per-State Envelope Cost.} At any state $s$, building $D(s,e,k)$ scans $\mathrm{endpoint\_views}$, $\mathrm{pending\_events}$, and remaining operations in $O(|E|\cdot|K| + |\mathcal{Q}_s| + |O|)$ time. Evaluating $\mathrm{JointLower}_d$ and $\mathrm{Upper}_d$ over all invariant flows $f \in \mathcal{F}_{\mathrm{req}} \cup \mathcal{F}_{\mathrm{forb}}$ takes $O((|\mathcal{F}_{\mathrm{req}}| + |\mathcal{F}_{\mathrm{forb}}|) \cdot \sum_{k \in K} |D_{e,k}|)$ time, which is polynomial in the state description.
+\textbf{Per-State Envelope Cost.} In the frozen Python implementation (\texttt{version\_domains.py}), building $D(s,e,k)$ scans endpoint views, pending events, and remaining operations and sorts each domain, yielding structural upper bound $O(R + |O| + |E|(|E| + |K| + |\mathcal{Q}_s| + |O|) + \sum_{e,k} n_{e,k}\log n_{e,k})$, where $R$ is policy-registry size and $n_{e,k}=|D_{e,k}|$. Evaluating $\mathrm{JointLower}_d$ and $\mathrm{Upper}_d$ over $f \in \mathcal{F}_{\mathrm{req}} \cup \mathcal{F}_{\mathrm{forb}}$ performs $O((|\mathcal{F}_{\mathrm{req}}| + |\mathcal{F}_{\mathrm{forb}}|) \cdot \sum_{k \in K} |D_{e,k}|)$ local predicate evaluations (excluding selector/rule matching cost).
 
-\textbf{Global Search Correctness.} Because $(P,N)$, $K$, $V_k$, and $O$ are finite and each operation is submitted at most once, $\mathrm{Reach}_{M_2}(s_0)$ is finite. By Domain Containment and Theorem~\ref{thm:joint_exact}, any state pruned by $\mathrm{SafeEnv}$ has no reachable invariant violation in $\mathrm{Reach}_{M_2}(s)$; combined with visited-set deduplication over canonical state keys, Algorithm~1 never omits a reachable violation before returning \textsc{Safe}$(\mathcal{C})$ or \textsc{Unknown} on budget exhaustion.
+\textbf{Global Search Correctness.} Because $(P,N)$, $K$, $V_k$, and $O$ are finite and each operation is submitted at most once, $\mathrm{Reach}_{M_2}(s_0)$ is finite. By Domain Containment and Theorem~\ref{thm:joint_exact}, \textsc{Safe}$(\mathcal{C})$ establishes $I$ over $\mathrm{Reach}_{M_2}(s_0)$, \textsc{Unsafe}$(w)$ provides a reachable violating trace, and \textsc{Unknown} (on budget exhaustion) makes no definitive safety determination.
 
 \subsection{Illustrative Behavior: \texttt{S31} vs.\ Class~H}
 To see why Joint ICEP is both sound and precise, contrast \texttt{S31} (Fig.~\ref{fig:async_problem}) with Class~H (Fig.~\ref{fig:basic_vs_joint}). In \texttt{S31}, \texttt{prod/frontend} egress permits \texttt{prod/frontend} $\rightarrow$ \texttt{prod/database:5432} ($\mathrm{Upper}_{\mathrm{eg}}(D)=1$), and \texttt{prod/pol-a} can transition to $\bot$ via \texttt{DELETE(pol-a)} while \texttt{prod/pol-b} can still be $\bot$ before \texttt{CREATE(pol-b)} commits ($\mathrm{Upper}_{\mathrm{in}}(D)=1$). Thus the forbidden end-to-end flow cannot be certified safe at $s_0$, so Joint ICEP explores successor states and uncovers \texttt{SEC-001}. Conversely, in Class~H, for all required flows $f \in \mathcal{F}_{\mathrm{req}}$ and both directions $d \in \{\mathrm{egress}, \mathrm{ingress}\}$, every version $v \in D_{e,k}$ satisfies $\mathrm{Select}_k(v) \Rightarrow \mathrm{Permit}_k(v)$ ($\mathrm{Block}_k(v)=0$), giving $\mathrm{JointLower}_d(D)=1$, while forbidden flows satisfy $\neg(\mathrm{Upper}_{\mathrm{eg}} \land \mathrm{Upper}_{\mathrm{in}})$. Joint ICEP prunes the initial region at $s_0$ and emits a single checkable certificate.

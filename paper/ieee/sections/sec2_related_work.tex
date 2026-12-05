@@ -17,10 +17,10 @@ TemporalGuard bridges this gap by adapting abstract interpretation~\cite{cousot1
 \toprule
 \textbf{Approach} & \textbf{Async Endpoint Skew} & \textbf{Non-Monotonic Policy} & \textbf{Safe-Region Pruning} & \textbf{Checkable Certificates} \\
 \midrule
-Kano~\cite{li2020kano,li2022kano} & Snapshot / Incremental & Yes & No & No \\
-Verikube~\cite{kang2022verikube} & Snapshot & Yes & No & No \\
-NPV~\cite{dong2024npv} & Snapshot & Yes & No & No \\
-SDN Synthesis~\cite{reitblatt2012abstractions,mcclurg2015efficient,larsen2023allsynth} & Switch-level & Typically monotonic & No & No \\
+Kano~\cite{li2020kano,li2022kano} & Snapshot / Incremental & Yes & No (reviewed) & No (reviewed) \\
+Verikube~\cite{kang2022verikube} & Snapshot & Yes & No (reviewed) & No (reviewed) \\
+NPV~\cite{dong2024npv} & Snapshot & Yes & No (reviewed) & No (reviewed) \\
+SDN Synthesis~\cite{reitblatt2012abstractions,mcclurg2015efficient,larsen2023allsynth} & Switch-level & Problem-dependent & No (reviewed) & No (reviewed) \\
 \textbf{TemporalGuard (Joint ICEP)} & \textbf{Per-endpoint ($M_2$)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} \\
 \bottomrule
 \end{tabular}
