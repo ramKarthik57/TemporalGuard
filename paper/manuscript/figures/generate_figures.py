@@ -162,34 +162,29 @@ def make_fig3():
         ax1.text(xi, val * 0.62, f"{val:.2f}x",
                  ha="center", va="top", fontsize=5.8, color="#922B21")
 
-    # Panel B: Apples-to-apples Search+Cert Gen vs. Separate Cert Check
-    cats = ["Basic\nLocal", "Joint\nLocal", "Basic\nReprod.", "Joint\nReprod."]
+    # Panel B: Apples-to-apples Search+Cert Gen vs. Separate Cert Check (Developer Benchmark)
+    cats = ["Basic ICEP\n(Rev. v2)", "Joint ICEP\n(Rev. v2)"]
     search_cert = [
         e11["basic_median_search_only_ms"],
         e11["joint_median_search_only_ms"],
-        308.292,
-        0.332,
     ]
-    cert_check = [0.0, e11["joint_median_cert_validation_ms"], 0.0, 0.061]
-    colors = ["#922B21", "#1E8449", "#B03A2E", "#117864"]
-    bars_b = ax2.bar(range(len(cats)), search_cert, width=0.50, color=colors, label="Search + Cert Gen")
-    # Plot separate cert check as a side-by-side offset or distinct hatched top note
+    cert_check = [0.0, e11["joint_median_cert_validation_ms"]]
+    colors = ["#922B21", "#1E8449"]
+    bars_b = ax2.bar(range(len(cats)), search_cert, width=0.45, color=colors, label="Search + Cert Gen")
     ax2.set_yscale("log")
     ax2.set_ylim(0.05, 160000)
-    ax2.set_xlim(-0.6, 3.65)
+    ax2.set_xlim(-0.6, 1.6)
     ax2.set_xticks(range(len(cats)))
-    ax2.set_xticklabels(cats, fontsize=6.6)
+    ax2.set_xticklabels(cats, fontsize=7.2)
     ax2.set_ylabel("Search + Gen Time (ms)", fontsize=7.8)
     ax2.set_title("(b) Class H 3-Op (20 inst.)", fontsize=8.2)
     notes = [
-        f"{search_cert[0]:.1f}\n(3,410 st)",
-        f"{search_cert[1]:.3f}\n(+{cert_check[1]:.3f} chk)",
-        f"{search_cert[2]:.1f}\n(3,410 st)",
-        f"{search_cert[3]:.3f}\n(+{cert_check[3]:.3f} chk)",
+        f"{search_cert[0]:.3f} ms\n(3,410 states;\n1,610 certs)",
+        f"{search_cert[1]:.3f} ms\n(1 state; 1 cert;\n+{cert_check[1]:.3f} ms check)",
     ]
     for b, txt, val in zip(bars_b, notes, search_cert):
         ax2.text(b.get_x() + b.get_width() / 2, val * 1.25, txt,
-                 ha="center", va="bottom", fontsize=5.8)
+                 ha="center", va="bottom", fontsize=6.4)
 
     fig.tight_layout(pad=0.25)
     fig.savefig(OUT_DIR / "fig3_eval_performance.pdf", bbox_inches="tight")
