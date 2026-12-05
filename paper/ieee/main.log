@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.19)  5 DEC 2026 03:11
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.10.19)  5 DEC 2026 03:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -408,7 +408,10 @@ Underfull \hbox (badness 8075) in paragraph at lines 24--25
 les,
  []
 
-) (./sections/sec4_methodology.tex [2 <./figures/fig1_async_transition.pdf>]
+) (./sections/sec4_methodology.tex
+Underfull \vbox (badness 2865) has occurred while \output is active []
+
+ [2 <./figures/fig1_async_transition.pdf>]
 <figures/fig2_basic_vs_joint_icep.pdf, id=67, 352.13387pt x 147.12968pt>
 File: figures/fig2_basic_vs_joint_icep.pdf Graphic file (type pdf)
 <use figures/fig2_basic_vs_joint_icep.pdf>
@@ -495,6 +498,61 @@ Underfull \hbox (badness 2932) in paragraph at lines 49--50
 S/cmsy/m/n/10 F[]$ \T1/ptm/m/n/10 and
  []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+[]\T1/ptm/m/n/10 Separately, \T1/pcr/m/n/10 CertificateChecker \T1/ptm/m/n/10 v
+al-i-dates each
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+\T1/ptm/m/n/10 emit-ted \T1/pcr/m/n/10 SafetyCertificate \T1/ptm/m/n/10 (\T1/pc
+r/m/n/10 certificates.py\T1/ptm/m/n/10 )
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+\T1/ptm/m/n/10 against the trusted sce-nario, model, state, and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+\T1/ptm/m/n/10 in-vari-ant con-text (\T1/pcr/m/n/10 certificate_checker.py\T1/p
+tm/m/n/10 ).
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--52
+\T1/ptm/m/n/10 A cer-tifi-cate stores only a canonical-state hash
+ []
+
+
+Underfull \hbox (badness 5607) in paragraph at lines 51--52
+\T1/pcr/m/n/10 model_name\T1/ptm/m/n/10 ), cer-ti-fied in-vari-ant IDs, com-bin
+ed per-
+ []
+
+
+Underfull \hbox (badness 2635) in paragraph at lines 51--52
+\T1/pcr/m/n/10 upper_bound\T1/ptm/m/n/10 , \T1/pcr/m/n/10 is_safe\T1/ptm/m/n/10
+ ), and an un-keyed SHA-256
+ []
+
+
+Underfull \hbox (badness 2351) in paragraph at lines 51--52
+\T1/ptm/m/n/10 and di-rec-tional bounds ($[][]$, $[][]$) are not
+ []
+
+
+Underfull \hbox (badness 7759) in paragraph at lines 51--52
+\T1/ptm/m/n/10 re-con-structs them from the trusted con-text (whereas
+ []
+
+
+Underfull \hbox (badness 1609) in paragraph at lines 51--52
+\T1/pcr/m/n/10 check_integrity_only \T1/ptm/m/n/10 checks only the di-gest and
+ []
+
 [3]
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <10> not available
 (Font)              Font shape `T1/pcr/m/sl' tried instead on input line 81.
@@ -540,12 +598,18 @@ Underfull \hbox (badness 1424) in paragraph at lines 6--7
 
 [4 <./figures/fig2_basic_vs_joint_icep.pdf>] (./tables/table2_performance.tex))
 (./sections/sec6_results.tex
-<figures/fig3_eval_performance.pdf, id=121, 354.23724pt x 157.3179pt>
+<figures/fig3_eval_performance.pdf, id=120, 354.23724pt x 157.3179pt>
 File: figures/fig3_eval_performance.pdf Graphic file (type pdf)
 <use figures/fig3_eval_performance.pdf>
 Package pdftex.def Info: figures/fig3_eval_performance.pdf  used on input line 
 11.
 (pdftex.def)             Requested size: 443.76031pt x 197.08376pt.
+
+Underfull \hbox (badness 2884) in paragraph at lines 25--26
+\T1/ptm/m/n/10 ar-ti-facts (Re-vised v2, \T1/pcr/m/n/10 1dc8f59\T1/ptm/m/n/10 )
+ are pre-served lo-cally
+ []
+
 
 Underfull \hbox (badness 2173) in paragraph at lines 25--26
 \T1/ptm/m/n/10 Ev-i-dence, and Pa-per Sup-port) with \T1/pcr/m/n/10 SHA256SUMS.
@@ -553,25 +617,29 @@ txt
  []
 
 
-Underfull \hbox (badness 2469) in paragraph at lines 25--26
-\T1/ptm/m/n/10 (avail-able upon re-quest). In-de-pen-dent ex-e-cu-tion ex-tract
-s
- []
-
-
-Underfull \hbox (badness 3118) in paragraph at lines 25--26
-\T1/ptm/m/n/10 on the 83 CPU-only tests (6 prop-erty/dashboard tests
+Underfull \hbox (badness 5548) in paragraph at lines 25--26
+\T1/ptm/m/n/10 ex-e-cu-tion ex-tracts all three archives into a com-mon
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 25--26
-\T1/ptm/m/n/10 ex-cluded), plus the 20 Class H in-stances and 20
+\T1/ptm/m/n/10 only tests (6 prop-erty/dashboard tests ex-cluded due
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 25--26
-\T1/ptm/m/n/10 val-i-dated cer-tifi-cates. For ex-am-ple, \T1/pcr/m/n/10 tempor
-alguard
+\T1/ptm/m/n/10 to un-avail-able op-tional de-pen-den-cies), along-side the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 25--26
+\T1/ptm/m/n/10 20 re-pro-duced Class H in-stances and 20 val-i-dated
+ []
+
+
+Underfull \hbox (badness 1783) in paragraph at lines 25--26
+\T1/ptm/m/n/10 Joint ICEP cer-tifi-cates. For ex-am-ple, \T1/pcr/m/n/10 tempora
+lguard
  []
 
 
@@ -584,7 +652,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 25--26
 \T1/pcr/m/n/10 --algorithm env-joint --output s31_out.json
  []
 
-
+[5]
 Underfull \hbox (badness 1990) in paragraph at lines 32--33
 []\T1/ptm/b/n/10 Conclusion: \T1/ptm/m/n/10 Un-equal $\OML/cmm/m/it/10 E[]=E[]$
  \T1/ptm/m/n/10 rep-e-ti-tions (5 vs. 1),
@@ -629,13 +697,16 @@ Underfull \hbox (badness 3343) in paragraph at lines 4--5
 TP, pod churn) and
  []
 
-[5]) (./main.bbl
+
+Underfull \vbox (badness 1205) has occurred while \output is active []
+
+) [6 <./figures/fig3_eval_performance.pdf>] (./main.bbl
 Underfull \hbox (badness 2809) in paragraph at lines 25--28
 []\T1/ptm/m/n/8 Kubernetes Doc-u-men-ta-tion, ``Net-work poli-cies,'' $https : 
 / / kubernetes .
  []
 
-[6 <./figures/fig3_eval_performance.pdf>])
+)
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -658,7 +729,7 @@ L3 programming layer <2026-01-19>
 Here is how much of TeX's memory you used:
  4263 strings out of 469514
  66139 string characters out of 5470071
- 488290 words of memory out of 5000000
+ 482713 words of memory out of 5000000
  32829 multiletter control sequences out of 15000+600000
  752249 words of font info for 172 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
@@ -686,7 +757,7 @@ share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texmf-dist/font
 s/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/tim
 es/utmri8a.pfb>
-Output written on main.pdf (7 pages, 420828 bytes).
+Output written on main.pdf (7 pages, 421588 bytes).
 PDF statistics:
  254 PDF objects out of 1000 (max. 8388607)
  149 compressed objects within 2 object streams
