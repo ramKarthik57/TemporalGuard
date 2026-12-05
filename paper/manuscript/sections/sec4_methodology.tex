@@ -2,20 +2,20 @@
 \label{sec:methodology}
 
 \subsection{Future-Version Domains and Directional Envelopes}
-At state $s$, \emph{Joint ICEP} constructs conservative future-version domains $D_{e,k} = D(s,e,k) \subseteq V_k \cup \{\bot\}$ from three sources: (1)~current view $\mathrm{views}_s[e][k]$, (2)~queued $\mathrm{pending\_events}_s$ for $(e,k)$, and (3)~target versions (or $\bot$ for \texttt{DELETE}) of all relevant unsubmitted operations for $k$ that may become enabled in future states (not just currently enabled ones). Because $M_2$ mutates $\mathrm{endpoint\_views}[e][k]$ only via queued or future-operation events, every $t \in \mathrm{Reach}_{M_2}(s)$ satisfies $\mathrm{views}_t[e][k] \in D(s,e,k)$ (\emph{Domain Containment}).
+At state $s$, \emph{Joint ICEP} constructs conservative future-version domains $D_{e,k} = D(s,e,k) \subseteq V_k \cup \{\bot\}$ from three sources: (1)~current view $\mathcal{E}_s[e][k]$, (2)~queued pending events in $\mathcal{Q}_s$ for $(e,k)$, and (3)~target versions (or $\bot$ for \texttt{DELETE}) of all unsubmitted operations affecting policy identity $k$, conservatively including potentially unreachable candidate versions without first solving reachability. Because $M_2$ mutates $\mathcal{E}_s[e][k]$ only via queued or future-operation events, every $t \in \mathrm{Reach}_{M_2}(s)$ satisfies $\mathcal{E}_t[e][k] \in D(s,e,k)$ (\emph{Domain Containment}).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig2_basic_vs_joint_icep.pdf}
+\includegraphics[width=0.45\linewidth]{figures/fig2_basic_vs_joint_icep.pdf}
 \caption{Basic ICEP versus Joint ICEP. Decoupled aggregation yields an inconclusive lower bound at $s_0$ (requiring continued exploration), whereas correlating per-version $\mathrm{Block}_k(v) = \mathrm{Select}_k(v) \land \neg\mathrm{Permit}_k(v)$ certifies safety immediately.}
 \label{fig:basic_vs_joint}
 \end{figure}
 
 Over each nonempty $D_{e,k}$ for direction $d$ and flow $f$, define:
 \begin{align}
-\mathrm{MaySelect}_d(D) &= \bigvee_{k \in K} \exists v \in D_{e,k}: \mathrm{Select}_k(v), \\
+\mathrm{MaySelect}_d(D) &= \bigvee_{k \in K} \exists v \in D_{e,k}: \mathrm{Select}_k(v), &
 \mathrm{MustSelect}_d(D) &= \bigvee_{k \in K} \forall v \in D_{e,k}: \mathrm{Select}_k(v), \\
-\mathrm{MayPermit}_d(D) &= \bigvee_{k \in K} \exists v \in D_{e,k}: \mathrm{Permit}_k(v), \\
+\mathrm{MayPermit}_d(D) &= \bigvee_{k \in K} \exists v \in D_{e,k}: \mathrm{Permit}_k(v), &
 \mathrm{MustPermit}_d(D) &= \bigvee_{k \in K} \forall v \in D_{e,k}: \mathrm{Permit}_k(v).
 \end{align}
 \emph{Basic ICEP} decouples selection and permission via
@@ -23,10 +23,10 @@ Over each nonempty $D_{e,k}$ for direction $d$ and flow $f$, define:
 \mathrm{BasicLower}_d(D) = \neg\mathrm{MaySelect}_d(D) \lor \mathrm{MustPermit}_d(D)
 \end{equation}
 (Fig.~\ref{fig:basic_vs_joint}). \emph{Joint ICEP} tracks per-version blocking $\mathrm{Block}_k(v) = \mathrm{Select}_k(v) \land \neg\mathrm{Permit}_k(v)$ and $\mathrm{MayBlock}_d(D) = \bigvee_k \exists v \in D_{e,k}: \mathrm{Block}_k(v)$:
-\begin{align}
-\mathrm{JointLower}_d(D) &= \mathrm{MustPermit}_d(D) \lor \neg\mathrm{MayBlock}_d(D), \\
-\mathrm{Upper}_d(D) &= \neg\mathrm{MustSelect}_d(D) \lor \mathrm{MayPermit}_d(D).
-\end{align}
+\begin{equation}
+\mathrm{JointLower}_d(D) = \mathrm{MustPermit}_d(D) \lor \neg\mathrm{MayBlock}_d(D), \quad
+\mathrm{Upper}_d(D) = \neg\mathrm{MustSelect}_d(D) \lor \mathrm{MayPermit}_d(D).
+\end{equation}
 
 \begin{theorem}[Product-Domain Exactness and Precision Dominance]
 \label{thm:joint_exact}
@@ -36,22 +36,22 @@ For any nonempty independent product domain $D = \prod_{k\in K} D_{e,k}$:\\
 (3)~$\mathrm{BasicLower}_d(D) \Rightarrow \mathrm{JointLower}_d(D)$.
 \end{theorem}
 \begin{proof}
-(1)~$(\Rightarrow)$ $\mathrm{MustPermit}_d(D)$ gives a permitting $k^\star$ on $D_{e,k^\star}$; $\neg\mathrm{MayBlock}_d(D)$ ensures $\mathrm{Select}_k(v)$ implies $\mathrm{Permit}_k(v)$, so $\mathrm{DirAllowed}_d(\pi,f)=1$. $(\Leftarrow)$ If $\neg\mathrm{MustPermit}_d(D)\land\mathrm{MayBlock}_d(D)$, pick blocking $v_{k^\star}$ and nonpermitting $v_k$ ($k\neq k^\star$); by independence $\pi\in D$ denies $f$.
-(2)~$(\Rightarrow)$ $\mathrm{MayPermit}_d(D)$ gives permitting $v_{k^\star}$, or $\neg\mathrm{MustSelect}_d(D)$ gives nonselecting $v_k$ for all $k$; independence yields an allowing $\pi\in D$. $(\Leftarrow)$ Otherwise $\neg\mathrm{Upper}_d(D) \iff \mathrm{MustSelect}_d(D)\land\neg\mathrm{MayPermit}_d(D)$, making all $\pi\in D$ deny $f$.
+(1)~$(\Rightarrow)$ $\mathrm{MustPermit}_d(D)$ gives a permitting $k^\star$ on $D_{e,k^\star}$; $\neg\mathrm{MayBlock}_d(D)$ ensures $\mathrm{Select}_k(v)\Rightarrow\mathrm{Permit}_k(v)$, so $\mathrm{DirAllowed}_d(\pi,f)=1$. $(\Leftarrow)$ If $\neg\mathrm{MustPermit}_d(D)\land\mathrm{MayBlock}_d(D)$, pick blocking $v_{k^\star}$ and nonpermitting $v_k$ ($k\neq k^\star$); by independence $\pi\in D$ denies $f$.
+(2)~$(\Rightarrow)$ $\mathrm{MayPermit}_d(D)$ or $\neg\mathrm{MustSelect}_d(D)$ yields an allowing $\pi\in D$ by independence. $(\Leftarrow)$ Otherwise $\mathrm{MustSelect}_d(D)\land\neg\mathrm{MayPermit}_d(D)$ makes all $\pi\in D$ deny $f$.
 (3)~$\mathrm{Block}_k(v)\Rightarrow\mathrm{Select}_k(v)$ yields $\neg\mathrm{MaySelect}_d(D)\Rightarrow\neg\mathrm{MayBlock}_d(D)$. \qed
 \end{proof}
 
-Though exact over independent $D(s)$, $\mathrm{JointLower}_d$ and $\mathrm{Upper}_d$ remain conservative over correlated $\Pi_{\mathcal{E}}(\mathrm{Reach}_{M_2}(s)) \subseteq D(s)$ (projection onto effective endpoint policy-version assignments) and do not establish Kubernetes-wide correctness.
+Though exact over the independent directional product domain $D = \prod_{k \in K} D_{e,k}$ (distinct from the full system-wide product domain over all $(e,k)$), $\mathrm{JointLower}_d$ and $\mathrm{Upper}_d$ remain conservative over the correlated reachable projection $\Pi_{\mathcal{E}}(\mathrm{Reach}_{M_2}(s))$ and do not establish Kubernetes-wide correctness. Avoiding explicit Cartesian-product enumeration, directional envelope evaluation requires $O(\sum_{f \in \mathcal{F}} \sum_{k \in K} [|D_{e_{\mathrm{src}}(f), k}| + |D_{e_{\mathrm{dst}}(f), k}|])$ local predicate evaluations across invariant flows $\mathcal{F}$ (excluding domain construction and individual selector/rule evaluation costs).
 
-\subsection{Safe-Region Pruning, Certificates, and Complementary Methods}
-If $\mathrm{JointLower}_{\mathrm{eg}}\land\mathrm{JointLower}_{\mathrm{in}}$ holds on $\mathcal{F}_{\mathrm{req}}$ and $\neg(\mathrm{Upper}_{\mathrm{eg}}\land\mathrm{Upper}_{\mathrm{in}})$ holds on $\mathcal{F}_{\mathrm{forb}}$, Domain Containment guarantees no $t\in\mathrm{Reach}_{M_2}(s)$ violates $I$; Joint ICEP prunes the sub-tree and emits a certificate (Fig.~\ref{fig:alg1}).
+\subsection{Safe-Region Pruning, Certificates, and Search Coverage}
+If $\mathrm{JointLower}_{\mathrm{eg}}\land\mathrm{JointLower}_{\mathrm{in}}$ holds on $\mathcal{F}_{\mathrm{req}}$ and $\neg(\mathrm{Upper}_{\mathrm{eg}}\land\mathrm{Upper}_{\mathrm{in}})$ holds on $\mathcal{F}_{\mathrm{forb}}$, Domain Containment guarantees no $t\in\mathrm{Reach}_{M_2}(s)$ violates $I$; Joint ICEP prunes the sub-tree and emits a \texttt{SafetyCertificate} (Fig.~\ref{fig:alg1}) recording \texttt{state\_hash}, \texttt{scenario\_id}, \texttt{algorithm}, \texttt{model\_name}, \texttt{certified\_invariants}, \texttt{flow\_proofs} (\texttt{FlowBoundProof} records: \texttt{flow\_key}, \texttt{invariant\_id}, \texttt{invariant\_type}, \texttt{lower\_bound}, \texttt{upper\_bound}, \texttt{is\_safe}), and an unkeyed SHA-256 \texttt{integrity\_digest}. Because an unkeyed digest does not authenticate the producer or establish semantic correctness, \texttt{CertificateChecker.check\_certificate} validates each certificate by reconstructing $D(s,e,k)$, $\mathrm{JointLower}_d$, and $\mathrm{Upper}_d$ from trusted context.
 
-Separately, \texttt{CertificateChecker} validates each emitted certificate against the trusted scenario, model, state, and invariant context using separate validation logic (sharing core model/predicate implementations) that recomputes $D(s,e,k)$, $\mathrm{JointLower}_d$, and $\mathrm{Upper}_d$. A valid local certificate guarantees safety only for its pruned region; global \textsc{Safe} requires all unexplored regions to be covered. TemporalGuard also includes \texttt{TG-IPOR}, \texttt{TG-HYBRID}, and experimental \texttt{BMRUP} ($M_4$).
+Fig.~\ref{fig:alg1} is an abstract BFS presentation. The frozen verifier uses \texttt{queue: deque[CanonicalState]} with \texttt{queue.popleft()}, \texttt{visited: set[CanonicalState]} (not hash strings), eager successor invariant evaluation before deduplication, and queue-iteration budget checks (so one work unit may exceed the threshold before the next check). Under empty queue exhaustion, global \textsc{Safe} follows by induction: initialize with $s_0$, check successors for violations, preserve coverage under canonical-state deduplication, prune only envelope-certified sub-trees, and return \textsc{Safe} on exhaustion. TemporalGuard also includes \texttt{TG-IPOR}, \texttt{TG-HYBRID}, and experimental \texttt{BMRUP} ($M_4$).
 
 \begin{figure}[t]
 \centering
-\fbox{\parbox{0.96\linewidth}{\small
-\textbf{Algorithm 1: Joint ICEP Verification}\\
+\fbox{\parbox{0.96\linewidth}{\scriptsize\renewcommand{\arraystretch}{0.85}
+\textbf{Joint ICEP Verification (Abstract BFS Presentation)}\\
 \textbf{Input:} $(s_0, I, M_2, B)$ \quad \textbf{Output:} \textsc{Safe}$(\mathcal{C})$, \textsc{Unsafe}$(w)$, or \textsc{Unknown}\\
 \begin{tabular}{@{}rl@{}}
 1: & $\mathrm{Vis} \leftarrow \{s_0\};\ Q \leftarrow [s_0];\ \mathrm{Parent} \leftarrow \emptyset;\ \mathcal{C} \leftarrow []$ \\
@@ -70,9 +70,9 @@ Separately, \texttt{CertificateChecker} validates each emitted certificate again
 14: & \textbf{if} budget $B$ exceeded \textbf{then return} \textsc{Unknown} \\
 15: & \textbf{return} (\textsc{Safe}, $\mathcal{C}$)
 \end{tabular}}}
-\caption{Joint ICEP search and safe-region certificate generation.}
+\caption{Abstract BFS presentation of Joint ICEP search and safe-region certificate generation.}
 \label{fig:alg1}
 \end{figure}
 
 \subsection{Illustrative Behavior: \texttt{S31} vs.\ Class~H}
-To see why Joint ICEP is both sound and precise, contrast \texttt{S31} (Fig.~\ref{fig:async_problem}) with Class~H (Fig.~\ref{fig:basic_vs_joint}). In \texttt{S31}, \texttt{prod/frontend} egress permits \texttt{prod/frontend} $\rightarrow$ \texttt{prod/database:5432} ($\mathrm{Upper}_{\mathrm{eg}}(D)=1$), and \texttt{prod/pol-a} can transition to $\bot$ via \texttt{DELETE(pol-a)} while \texttt{prod/pol-b} can still be $\bot$ before \texttt{CREATE(pol-b)} commits ($\mathrm{Upper}_{\mathrm{in}}(D)=1$). Thus the forbidden end-to-end flow cannot be certified safe at $s_0$, so Joint ICEP explores successor states and uncovers \texttt{SEC-001}. Conversely, in Class~H, for all required flows $f \in \mathcal{F}_{\mathrm{req}}$ and both directions $d \in \{\mathrm{egress}, \mathrm{ingress}\}$, every version $v \in D_{e,k}$ satisfies $\mathrm{Select}_k(v) \Rightarrow \mathrm{Permit}_k(v)$ ($\mathrm{Block}_k(v)=0$), giving $\mathrm{JointLower}_d(D)=1$, while forbidden flows satisfy $\neg(\mathrm{Upper}_{\mathrm{eg}} \land \mathrm{Upper}_{\mathrm{in}})$. Joint ICEP prunes the initial region at $s_0$ and emits a single checkable certificate.
+In \texttt{S31} (Fig.~\ref{fig:async_problem}), \texttt{prod/frontend} egress permits the flow ($\mathrm{Upper}_{\mathrm{eg}}(D)=1$), while \texttt{prod/pol-a} can become $\bot$ via \texttt{DELETE(pol-a)} before \texttt{CREATE(pol-b)} commits ($\mathrm{Upper}_{\mathrm{in}}(D)=1$); thus Joint ICEP cannot certify $s_0$ and uncovers \texttt{SEC-001}. Conversely, Class~H (20 instances, 3 pods, 3 ops, seed~3027: 1 policy replacement and 2 irrelevant-policy creations) has only a required-connectivity invariant (\texttt{SecurityInvariantSet.create(..., [inv\_req])}; forbidden-flow condition vacuous). Every $v \in D_{e,k}$ either does not select the endpoint or selects and permits $f$ ($\mathrm{Block}_k(v)=0$, $\mathrm{JointLower}_d(D)=1$), so Joint ICEP prunes $s_0$ with one checkable certificate.

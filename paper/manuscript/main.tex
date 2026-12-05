@@ -20,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-\texttt{NetworkPolicy} updates in Kubernetes propagate asynchronously across per-endpoint views, creating intermediate states where required traffic may be blocked or forbidden traffic exposed even when initial and target snapshots are safe. Existing cluster-policy verifiers focus on converged or incremental snapshot reachability rather than per-endpoint asynchronous interleavings, while exact exploration suffers from combinatorial explosion. We formalize an asynchronous endpoint-view model ($M_2$) for Layer~4 TCP \texttt{NetworkPolicy} rollouts and introduce \emph{Joint ICEP} (Invariant-Guided Connectivity Envelope Pruning), which builds conservative future-version domains and correlates per-policy selection and permission via $\mathrm{Block}_k = \mathrm{Select}_k \land \neg\mathrm{Permit}_k$ and $\mathrm{JointLower} = \mathrm{MustPermit} \lor \neg\mathrm{MayBlock}$ to prune safe sub-trees with checkable certificates. Across 20 targeted three-operation Class~H instances, Joint ICEP reduces discovered states from 3,410 (Basic ICEP) to 1 (99.97\%, independently reproduced) with 20/20 validated Joint ICEP certificates. Within our fixed-inventory TCP model, historical evaluation (9,390 CPU runs) also yields a 986.40$\times$ median paired speedup over \texttt{TG-EXACT} on safe workloads and a 0.75$\times$ median paired speedup, indicating a slowdown, on unsafe workloads.
+\texttt{NetworkPolicy} updates in Kubernetes propagate asynchronously across per-endpoint views, creating intermediate states where required traffic may be blocked or forbidden traffic exposed even when initial and target snapshots are safe. Existing cluster-policy verifiers focus on converged or incremental snapshot reachability rather than per-endpoint asynchronous interleavings, while exact exploration suffers from combinatorial explosion. We formalize an asynchronous endpoint-view model ($M_2$) for Layer~4 TCP \texttt{NetworkPolicy} rollouts and introduce \emph{Joint ICEP} (Invariant-Guided Connectivity Envelope Pruning), which builds conservative future-version domains and correlates per-policy selection and permission via $\mathrm{Block}_k = \mathrm{Select}_k \land \neg\mathrm{Permit}_k$ and $\mathrm{JointLower} = \mathrm{MustPermit} \lor \neg\mathrm{MayBlock}$ to prune safe sub-trees with checkable certificates. Across 20 targeted, template-generated three-operation Class~H precision-benchmark instances, Joint ICEP reduces discovered states from 3,410 (Basic ICEP) to 1 (99.97\%, independently reproduced) with 20/20 validated Joint ICEP certificates. Within our fixed-inventory TCP model, historical evaluation across 9,390 CPU-only experimental executions (including budget-limited \textsc{Unknown} outcomes) over 120 safe and 80 unsafe instances yielded median paired speedups of 986.40$\times$ and 0.75$\times$ (indicating a slowdown), respectively, relative to \texttt{TG-EXACT}.
 \keywords{Kubernetes \and NetworkPolicy \and Asynchronous Verification \and Safe-Region Pruning}
 \end{abstract}
 
@@ -32,7 +32,9 @@
 \input{sections/sec6_results.tex}
 \input{sections/sec7_conclusion.tex}
 
+{\footnotesize
 \bibliographystyle{splncs04}
 \bibliography{references}
+}
 
 \end{document}
