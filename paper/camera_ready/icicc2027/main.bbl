@@ -80,8 +80,8 @@ Reitblatt, M., Foster, N., Rexford, J., Schlesinger, C., Walker, D.:
 Saxena, D., Zhang, W., Pailoor, S., Dillig, I., Akella, A.: Copper and wire:
   Bridging expressiveness and performance for service mesh policies. In:
   Proceedings of the 30th ACM International Conference on Architectural Support
-  for Programming Languages and Operating Systems (ASPLOS '25). ACM (2025).
-  \doi{10.1145/3669940.3707257}
+  for Programming Languages and Operating Systems (ASPLOS '25). vol.~1, pp.
+  233--248. ACM (2025). \doi{10.1145/3669940.3707257}
 
 \bibitem{sissodiya2025formal}
 Sissodiya, A., Chiquito, E., Bodin, U., Kristiansson, J.: Formal verification
