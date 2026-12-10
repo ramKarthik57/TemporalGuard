@@ -18,6 +18,6 @@ All 17 references in `references.bib` are cited in the manuscript and formatted 
 | 12 | `mcclurg2015efficient` | 2015 | ACM PLDI | pp. 196–207, DOI `10.1145/2737924.2737980` |
 | 13 | `peled1993all` | 1993 | Springer CAV | LNCS vol. 697, pp. 409–423, DOI `10.1007/3-540-56922-7_34` |
 | 14 | `reitblatt2012abstractions` | 2012 | ACM SIGCOMM | pp. 323–334, DOI `10.1145/2342356.2342427` |
-| 15 | `saxena2025copper` | 2025 | ACM ASPLOS '25 | DOI `10.1145/3669940.3707257` |
+| 15 | `saxena2025copper` | 2025 | ACM ASPLOS '25 | vol. 1, pp. 233–248, DOI `10.1145/3669940.3707257` |
 | 16 | `sissodiya2025formal` | 2025 | IEEE Access | vol. 13, pp. 141798–141813, DOI `10.1109/ACCESS.2025.3597504` |
 | 17 | `wu2025vep` | 2025 | USENIX NSDI '25 | pp. 277–299 |

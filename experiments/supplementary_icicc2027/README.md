@@ -5,9 +5,16 @@
 - Required package: `numpy` (plus standard library)
 
 ## Reproduction Command
-Extract this archive preserving directory structure, then run from the extracted root:
+Extract this archive into a separate directory (to avoid overwriting the original `supplementary_results.json`), then run from the extracted root:
+
+**Linux / WSL:**
 ```bash
-PYTHONPATH=. python experiments/supplementary_icicc2027/run_supplementary.py
+PYTHONPATH=.:src python3 experiments/supplementary_icicc2027/run_supplementary.py
+```
+
+**Windows PowerShell:**
+```powershell
+$env:PYTHONPATH=".;src"; python experiments/supplementary_icicc2027/run_supplementary.py
 ```
 
 ## Expected Output
