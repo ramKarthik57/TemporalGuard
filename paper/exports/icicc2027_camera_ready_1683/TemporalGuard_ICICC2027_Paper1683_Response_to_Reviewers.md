@@ -14,7 +14,7 @@
 - **R2.3 (Recent Literature):** Added 5 verified 2024–2026 references (total 17) with complete metadata. **Addressed**.
 - **R2.4 (Limitations):** Added dedicated `Limitations and Threats to Validity` section before Conclusion. **Addressed**.
 - **R2.5 (10–12 Page Limit):** Formatted to **12 A4 pages** under `llncs.cls`. **Addressed**.
-- **R2.6 (Figures):** Enlarged vector PDF figures to `0.90\linewidth`. **Addressed**.
+- **R2.6 (Figures):** Enlarged vector PDF figures to `0.78\linewidth`. **Addressed**.
 - **R2.7 (Editable Tables):** All tables are native LaTeX (`booktabs`). **Addressed**.
 - **R2.8 (Equations):** All equations use native numbered LaTeX math environments. **Addressed**.
 - **R2.10 (Societal Impact):** Added dedicated `Societal Impact and Practical Implications` section. **Addressed**.
