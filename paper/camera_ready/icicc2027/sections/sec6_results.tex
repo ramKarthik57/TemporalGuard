@@ -1,0 +1,31 @@
+\section{Results and Discussion}
+\label{sec:results}
+
+\subsection{Correctness, Detection, and Lab Findings ($E_0,E_1,E_5,E_8$)}
+Historical runs (Baseline~v1) recorded 1,000/1,000 oracle matches ($E_0$), 28,224/28,224 containment checks (0 violations), 2,801/2,801 Boolean checks (26 strict Joint gains), 6,000 $E_8$ differential runs (5,000 optimized-vs-exact, 0 disagreements), and 3,204 witness replays. In $E_1$ (S01--S70), $M_0$ flagged 23 unsafe and $M_1$ 34, whereas $M_2$ found 59 (36 $M_0$-safe/$M_2$-unsafe; 25 $M_1$-safe/$M_2$-unsafe). At Revised~v2, 89/89 dev tests pass (83/83 independent CPU-only).
+
+In Kind v0.27.0 / K8s v1.32.2 / Cilium v1.17.0 ($E_5$), 24/24 static probes matched. Across 10 natural trials, 3,379 forbidden-flow attempts were logged at 28.1\,Hz ($\approx 35.6$\,ms mean interval) with no violations observed, and all 5,668 required-flow attempts succeeded. Finite-rate sampling cannot rule out brief transient windows or prove an $M_4$ barrier.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\linewidth]{figures/fig3_eval_performance.pdf}
+\caption{(a) Historical $E_2/E_3$ median paired speedup (Baseline~v1). (b) Targeted Class~H search plus certificate-generation time and separate \texttt{CertificateChecker} annotations (Revised~v2; checker timings are annotations rather than bar heights).}
+\label{fig:eval_perf}
+\end{figure}
+
+\subsection{Targeted Class H Precision (Revised~v2)}
+On 20 three-operation Class~H instances (Table~\ref{tab:performance}, Fig.~\ref{fig:eval_perf}b), Basic ICEP discovers 3,410 states and generates 1,610 certificates/instance (1,422.120\,ms search+gen; not individually re-checked in \texttt{benchmark\_\allowbreak cert\_\allowbreak validated.py}). Joint ICEP discovers \textbf{1 state} (\textbf{99.9707\%} reduction) and emits \textbf{1 certificate/instance}, with separate medians of 0.457\,ms search+generation and 0.201\,ms semantic certificate checking (20/20 valid). Independent reproduction confirmed 1 discovered state and 20/20 valid certificates.
+
+\subsection{Historical Performance, Slowdowns, and Complementary Methods}
+On SAFE\_120 (Baseline~v1), Joint ICEP cuts median states from 729 to 1 (99.86\%) and heap from 878.29 to 6.24\,KiB (986.40$\times$ speedup; 95\% CI $[945.04\times, 1016.64\times]$); in $E_7$, \texttt{TG-EXACT} hit 9/10 \textsc{Unknown} while \texttt{TG-ENV-JOINT} and \texttt{TG-HYBRID} returned \textsc{Safe}. On UNSAFE\_80, Joint ICEP yields \textbf{0.75$\times$ median paired speedup} (a slowdown: 7.88 vs.\ 6.39\,ms; median 17 states) due to early-violation envelope overhead. \texttt{TG-IPOR} reached 7.14$\times$ on SAFE\_120 (0.61$\times$ UNSAFE\_80), and \texttt{TG-HYBRID} reached 859$\times$ (0.38$\times$ UNSAFE\_80). Experimental \texttt{BMRUP} (Barrier-Minimal Robust Update Planning) matched 109 planning instances (83 feasible, 26 infeasible) under $M_4$ against a fixed-order exhaustive contiguous-batching reference.
+
+\subsection{Supplementary Scalability Sweep ($m \in \{2,3,4,5\}$)}
+To evaluate scalability beyond $m=3$ operations, we conducted a supplementary sweep (Table~\ref{tab:scalability}, isolated in \texttt{experiments/\allowbreak supplementary\_\allowbreak icicc2027/}) over $m \in \{2,3,4,5\}$ operations (5 Class~H instances per $m$, 1,000-state budget). At $m=2$, \texttt{TG-EXACT} and \texttt{TG-ENV-BASIC} discover 144 states (11.884\,ms and 12.766\,ms), whereas \texttt{TG-ENV-JOINT} certifies safety at 1 state (0.092\,ms). For $m \in \{3,4,5\}$, both \texttt{TG-EXACT} and \texttt{TG-ENV-BASIC} exhaust the 1,000-state budget on all 5/5 instances (\textsc{Unknown}), whereas \texttt{TG-ENV-JOINT} consistently certifies safety at 1 state in 0.111--0.121\,ms.
+
+\input{tables/table3_scalability.tex}
+
+\subsection{Reproducibility and Artifact Availability}
+Historical (Baseline~v1, \texttt{f69ab28}, SHA-256 \texttt{4790a0cd...}) and final (Revised~v2, \texttt{1dc8f59}) artifacts are preserved in three release archives with \texttt{SHA256SUMS.txt} (available on request). Per \texttt{docs/reproduction.md} (Python~3.11+, validated on 3.14.7): (1)~extract all three archives into a common directory (use a separate copy to protect historical evidence), create/activate a venv (\texttt{python -m venv .venv\_repro}; \texttt{source .venv\_\allowbreak repro/bin/\allowbreak activate} or \texttt{.venv\_\allowbreak repro\textbackslash Scripts\textbackslash \allowbreak activate}), \texttt{pip install setuptools wheel pyyaml pytest hypothesis numpy}, and run \texttt{pip install --no-build-isolation --no-deps -e .}; (2)~run the 83-test independent CPU-only subset of the 89-test developer suite via \texttt{pytest -ra --ignore=\allowbreak tests/property --ignore=\allowbreak tests/ui} (targeted \texttt{tests/\allowbreak differential/} suites provide narrower coverage); (3)~run \texttt{python scripts/\allowbreak benchmark\_\allowbreak cert\_\allowbreak validated.py} (writes \texttt{reports/\allowbreak final/\allowbreak cert\_\allowbreak validated\_\allowbreak e11\_\allowbreak benchmark.json}; Basic ICEP counts 1,610 certs/instance without re-checking; Joint ICEP validates 20/20 via \texttt{CertificateChecker.\allowbreak check\_\allowbreak certificate}) and CLI checks \texttt{temporalguard validate scenarios/\allowbreak s31/\allowbreak initial.yaml} and \texttt{temporalguard verify --scenario\allowbreak\ scenarios/s31 --model m2 --algorithm\allowbreak\ env-joint --output s31\_out.json} (\texttt{UNSAFE\_\allowbreak WITHIN\_\allowbreak MODEL}).
+
+\subsection{Threats to Validity}
+\textbf{Construct:} Fixed inventories, Layer~4 TCP semantics (excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, pod churn). \textbf{Internal:} Baseline~v1 reflects the campaign model rather than Revised~v2; bounded budgets. \textbf{External:} Template-generated workloads, abstract $M_2$, finite-rate CNI sampling, experimental \texttt{BMRUP}. \textbf{Conclusion:} Unequal $E_2/E_3$ repetitions (5 vs.\ 1), template dependence in bootstrap CIs, 99.86\% as ratio of cohort medians.

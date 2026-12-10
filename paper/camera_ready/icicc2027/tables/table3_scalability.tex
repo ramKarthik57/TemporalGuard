@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Supplementary Scalability Sweep ($m \in \{2,3,4,5\}$ Operations, 5 Class~H Instances per $m$, 1,000-State Budget).}
+\label{tab:scalability}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+\textbf{Ops ($m$)} & \textbf{Algorithm} & \textbf{Median States} & \textbf{Median Time (ms)} & \textbf{\textsc{Unknown} (of 5)} \\
+\midrule
+2 & \texttt{TG-EXACT} & 144 & 11.884 & 0 \\
+2 & \texttt{TG-ENV-BASIC} & 144 & 12.766 & 0 \\
+2 & \textbf{\texttt{TG-ENV-JOINT}} & \textbf{1} & \textbf{0.092} & \textbf{0} \\
+\midrule
+3 & \texttt{TG-EXACT} / \texttt{TG-ENV-BASIC} & 1,000 / 0$^\dagger$ & 77.545 / 78.255 & 5 / 5 \\
+3 & \textbf{\texttt{TG-ENV-JOINT}} & \textbf{1} & \textbf{0.114} & \textbf{0} \\
+\midrule
+4 & \texttt{TG-EXACT} / \texttt{TG-ENV-BASIC} & 1,000 / 0$^\dagger$ & 56.545 / 60.185 & 5 / 5 \\
+4 & \textbf{\texttt{TG-ENV-JOINT}} & \textbf{1} & \textbf{0.111} & \textbf{0} \\
+\midrule
+5 & \texttt{TG-EXACT} / \texttt{TG-ENV-BASIC} & 1,000 / 0$^\dagger$ & 47.753 / 53.054 & 5 / 5 \\
+5 & \textbf{\texttt{TG-ENV-JOINT}} & \textbf{1} & \textbf{0.121} & \textbf{0} \\
+\bottomrule
+\multicolumn{5}{@{}p{11.5cm}@{}}{\scriptsize $^\dagger$\texttt{TG-ENV-BASIC} reports 0 discovered states in metrics upon hitting the 1,000-state budget.}
+\end{tabular}
+\end{table}

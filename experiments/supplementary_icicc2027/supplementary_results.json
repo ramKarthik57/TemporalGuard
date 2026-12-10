@@ -1,0 +1,554 @@
+{
+  "scalability_summary": {
+    "2": {
+      "TG-EXACT": {
+        "median_states": 144.0,
+        "median_ms": 11.884,
+        "unknown_count": 0
+      },
+      "TG-ENV-BASIC": {
+        "median_states": 144.0,
+        "median_ms": 12.766,
+        "unknown_count": 0
+      },
+      "TG-ENV-JOINT": {
+        "median_states": 1.0,
+        "median_ms": 0.092,
+        "unknown_count": 0
+      }
+    },
+    "3": {
+      "TG-EXACT": {
+        "median_states": 1000.0,
+        "median_ms": 77.545,
+        "unknown_count": 5
+      },
+      "TG-ENV-BASIC": {
+        "median_states": 0.0,
+        "median_ms": 78.255,
+        "unknown_count": 5
+      },
+      "TG-ENV-JOINT": {
+        "median_states": 1.0,
+        "median_ms": 0.114,
+        "unknown_count": 0
+      }
+    },
+    "4": {
+      "TG-EXACT": {
+        "median_states": 1000.0,
+        "median_ms": 56.545,
+        "unknown_count": 5
+      },
+      "TG-ENV-BASIC": {
+        "median_states": 0.0,
+        "median_ms": 60.185,
+        "unknown_count": 5
+      },
+      "TG-ENV-JOINT": {
+        "median_states": 1.0,
+        "median_ms": 0.111,
+        "unknown_count": 0
+      }
+    },
+    "5": {
+      "TG-EXACT": {
+        "median_states": 1000.0,
+        "median_ms": 47.753,
+        "unknown_count": 5
+      },
+      "TG-ENV-BASIC": {
+        "median_states": 0.0,
+        "median_ms": 53.054,
+        "unknown_count": 5
+      },
+      "TG-ENV-JOINT": {
+        "median_states": 1.0,
+        "median_ms": 0.121,
+        "unknown_count": 0
+      }
+    }
+  },
+  "raw_rows": [
+    {
+      "num_ops": 2,
+      "idx": 0,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 12.193
+    },
+    {
+      "num_ops": 2,
+      "idx": 0,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 12.766
+    },
+    {
+      "num_ops": 2,
+      "idx": 0,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.1
+    },
+    {
+      "num_ops": 2,
+      "idx": 1,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 11.832
+    },
+    {
+      "num_ops": 2,
+      "idx": 1,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 13.063
+    },
+    {
+      "num_ops": 2,
+      "idx": 1,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.094
+    },
+    {
+      "num_ops": 2,
+      "idx": 2,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 11.948
+    },
+    {
+      "num_ops": 2,
+      "idx": 2,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 12.212
+    },
+    {
+      "num_ops": 2,
+      "idx": 2,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.089
+    },
+    {
+      "num_ops": 2,
+      "idx": 3,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 11.884
+    },
+    {
+      "num_ops": 2,
+      "idx": 3,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 12.67
+    },
+    {
+      "num_ops": 2,
+      "idx": 3,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.089
+    },
+    {
+      "num_ops": 2,
+      "idx": 4,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 11.616
+    },
+    {
+      "num_ops": 2,
+      "idx": 4,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 144,
+      "runtime_ms": 12.795
+    },
+    {
+      "num_ops": 2,
+      "idx": 4,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.092
+    },
+    {
+      "num_ops": 3,
+      "idx": 0,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 78.841
+    },
+    {
+      "num_ops": 3,
+      "idx": 0,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 77.073
+    },
+    {
+      "num_ops": 3,
+      "idx": 0,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.114
+    },
+    {
+      "num_ops": 3,
+      "idx": 1,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 77.519
+    },
+    {
+      "num_ops": 3,
+      "idx": 1,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 78.255
+    },
+    {
+      "num_ops": 3,
+      "idx": 1,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.118
+    },
+    {
+      "num_ops": 3,
+      "idx": 2,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 77.545
+    },
+    {
+      "num_ops": 3,
+      "idx": 2,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 81.144
+    },
+    {
+      "num_ops": 3,
+      "idx": 2,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.13
+    },
+    {
+      "num_ops": 3,
+      "idx": 3,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 78.816
+    },
+    {
+      "num_ops": 3,
+      "idx": 3,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 78.786
+    },
+    {
+      "num_ops": 3,
+      "idx": 3,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.113
+    },
+    {
+      "num_ops": 3,
+      "idx": 4,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 76.172
+    },
+    {
+      "num_ops": 3,
+      "idx": 4,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 76.316
+    },
+    {
+      "num_ops": 3,
+      "idx": 4,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.105
+    },
+    {
+      "num_ops": 4,
+      "idx": 0,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 56.219
+    },
+    {
+      "num_ops": 4,
+      "idx": 0,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 59.111
+    },
+    {
+      "num_ops": 4,
+      "idx": 0,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.107
+    },
+    {
+      "num_ops": 4,
+      "idx": 1,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 56.224
+    },
+    {
+      "num_ops": 4,
+      "idx": 1,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 61.737
+    },
+    {
+      "num_ops": 4,
+      "idx": 1,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.111
+    },
+    {
+      "num_ops": 4,
+      "idx": 2,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 57.737
+    },
+    {
+      "num_ops": 4,
+      "idx": 2,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 61.07
+    },
+    {
+      "num_ops": 4,
+      "idx": 2,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.121
+    },
+    {
+      "num_ops": 4,
+      "idx": 3,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 64.109
+    },
+    {
+      "num_ops": 4,
+      "idx": 3,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 60.185
+    },
+    {
+      "num_ops": 4,
+      "idx": 3,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.115
+    },
+    {
+      "num_ops": 4,
+      "idx": 4,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 56.545
+    },
+    {
+      "num_ops": 4,
+      "idx": 4,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 59.783
+    },
+    {
+      "num_ops": 4,
+      "idx": 4,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.105
+    },
+    {
+      "num_ops": 5,
+      "idx": 0,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 47.753
+    },
+    {
+      "num_ops": 5,
+      "idx": 0,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 53.054
+    },
+    {
+      "num_ops": 5,
+      "idx": 0,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.12
+    },
+    {
+      "num_ops": 5,
+      "idx": 1,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 47.895
+    },
+    {
+      "num_ops": 5,
+      "idx": 1,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 53.14
+    },
+    {
+      "num_ops": 5,
+      "idx": 1,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.194
+    },
+    {
+      "num_ops": 5,
+      "idx": 2,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 49.439
+    },
+    {
+      "num_ops": 5,
+      "idx": 2,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 53.8
+    },
+    {
+      "num_ops": 5,
+      "idx": 2,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.122
+    },
+    {
+      "num_ops": 5,
+      "idx": 3,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 47.244
+    },
+    {
+      "num_ops": 5,
+      "idx": 3,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 50.633
+    },
+    {
+      "num_ops": 5,
+      "idx": 3,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.112
+    },
+    {
+      "num_ops": 5,
+      "idx": 4,
+      "algorithm": "TG-EXACT",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 1000,
+      "runtime_ms": 46.332
+    },
+    {
+      "num_ops": 5,
+      "idx": 4,
+      "algorithm": "TG-ENV-BASIC",
+      "verdict": "VerificationStatus.UNKNOWN",
+      "states_discovered": 0,
+      "runtime_ms": 51.404
+    },
+    {
+      "num_ops": 5,
+      "idx": 4,
+      "algorithm": "TG-ENV-JOINT",
+      "verdict": "VerificationStatus.SAFE_WITHIN_MODEL",
+      "states_discovered": 1,
+      "runtime_ms": 0.121
+    }
+  ]
+}
