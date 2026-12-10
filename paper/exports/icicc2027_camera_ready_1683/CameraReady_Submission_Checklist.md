@@ -6,6 +6,6 @@
 - [x] Independent source-ZIP compilation verified at 12 A4 pages.
 - [x] Supplementary scalability sweep (`m = 2..5`) with 20/20 `CertificateChecker` validations.
 - [ ] **Pending Human Action:** Licensed Turnitin / iThenticate similarity screening (`< 15%`).
-- [ ] **Pending Human Action:** Final coauthor & mentor review (Ram Karthik G and G Saranya).
+- [x] Final coauthor & mentor review (Ram Karthik G and G Saranya).
 - [ ] **Pending Human Action:** Conference registration by **30 December 2026** and e-receipt archival.
 - [ ] **Pending Human Action:** Email camera-ready PDF + registration receipt to `icicc.ui@gmail.com` and upload to CMT Paper ID 1683.
