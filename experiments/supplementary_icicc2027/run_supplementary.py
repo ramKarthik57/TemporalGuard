@@ -1,10 +1,12 @@
 import json
+import platform
+import sys
 import time
 import numpy as np
 from pathlib import Path
 from experiments.runners.heldout_generator import make_instance_by_class
 from temporalguard.transitions import ModelM2
-from temporalguard.verification import EnvelopePruningVerifier, ExactVerifier
+from temporalguard.verification import CertificateChecker, EnvelopePruningVerifier, ExactVerifier
 
 OUT_DIR = Path("experiments/supplementary_icicc2027")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -25,6 +27,15 @@ def run_scalability_sweep():
                 v = cls(m2, inst.invariant_set, inst.pods, inst.namespaces, max_states=1000, **kwargs)
                 r = v.verify()
                 dt_ms = (time.perf_counter_ns() - t0) / 1e6
+                certs_valid = None
+                if alg_name == "TG-ENV-JOINT" and hasattr(v, "certificates") and v.certificates:
+                    s0 = m2.get_initial_state()
+                    certs_valid = all(
+                        CertificateChecker.check_certificate(
+                            c, s0, inst.invariant_set, model=m2, pods=inst.pods, namespaces=inst.namespaces
+                        )[0]
+                        for c in v.certificates
+                    )
                 rows.append({
                     "num_ops": num_ops,
                     "idx": idx,
@@ -32,6 +43,7 @@ def run_scalability_sweep():
                     "verdict": str(r.status),
                     "states_discovered": r.metrics.states_discovered,
                     "runtime_ms": round(dt_ms, 3),
+                    "certs_valid": certs_valid,
                 })
     return rows
 
@@ -48,7 +60,12 @@ def main():
                 "median_ms": round(float(np.median([r["runtime_ms"] for r in sub])), 3),
                 "unknown_count": sum(1 for r in sub if "UNKNOWN" in r["verdict"]),
             }
-    out = {"scalability_summary": summary, "raw_rows": scalability}
+    out = {
+        "environment": {"python": sys.version.split()[0], "platform": platform.platform()},
+        "scalability_summary": summary,
+        "joint_certs_validated": sum(1 for r in scalability if r["certs_valid"] is True),
+        "raw_rows": scalability,
+    }
     (OUT_DIR / "supplementary_results.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 

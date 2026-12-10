@@ -1,10 +1,10 @@
 \section{Societal Impact and Practical Implications}
 \label{sec:societal}
-In cloud-native and multi-tenant infrastructure, transient \texttt{NetworkPolicy} exposures during rolling updates can briefly expose sensitive databases or internal control-plane services to unauthorized lateral traffic. Pre-rollout verification under $M_2$ provides operators and security engineers with a systematic mechanism to screen candidate policy diffs before deployment, reducing operational risk and supporting data protection in critical digital services. These benefits apply to the modeled Layer~4 TCP transition system and complement, rather than replace, runtime CNI observability.
+In multi-tenant cloud-native infrastructure, transient \texttt{NetworkPolicy} exposures during rolling updates can briefly expose sensitive services to unauthorized lateral traffic. Pre-rollout verification under $M_2$ helps operators screen candidate policy diffs before deployment, reducing operational risk and supporting data protection in critical digital services (complementing runtime CNI observability).
 
 \section{Limitations and Threats to Validity}
 \label{sec:limitations}
-Our model is restricted to fixed-inventory Layer~4 TCP \texttt{NetworkPolicy} rollouts with additive allow rules, excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, pod churn, established connection tracking, and CNI-specific dataplane internals. Resource limits are checked at queue-iteration boundaries, and \textsc{Unknown} makes no definitive safety determination. On unsafe workloads, domain construction and envelope evaluation introduce overhead (0.75$\times$ median paired speedup) when \texttt{TG-EXACT} finds early violations. Finally, 109 \texttt{BMRUP} instances compare against a fixed-order reference rather than all deployment permutations, and finite-rate CNI sampling cannot prove dataplane equivalence.
+Our model covers fixed-inventory Layer~4 TCP rollouts with additive allow rules, excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, pod churn, established connection tracking, and CNI internals. Budget checks occur at queue-iteration boundaries (\textsc{Unknown} makes no safety claim). On unsafe workloads, domain/envelope overhead yields a 0.75$\times$ median speedup when \texttt{TG-EXACT} finds early violations (an algorithmic interpretation). \texttt{BMRUP} compares against a fixed-order reference, and finite-rate CNI sampling cannot prove dataplane equivalence.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -12,4 +12,4 @@ Our model is restricted to fixed-inventory Layer~4 TCP \texttt{NetworkPolicy} ro
 Asynchronous skew ($M_2$) admits transient \texttt{NetworkPolicy} violations missed by snapshots. Joint ICEP correlates selection and permission over future-version domains to prove sound bounds and prune safe regions with checkable certificates (Class~H: 3,410 to 1 state, 99.97\%, reproduced). Unsafe workloads incur overhead (0.75$\times$ median paired speedup, indicating a slowdown), explicit-state search hits limits, and finite-rate CNI sampling cannot prove dataplane equivalence. Future work extends expressiveness (\texttt{ipBlock}, UDP/SCTP, pod churn) and validates barrier-aware synthesis.
 
 \subsubsection*{AI-Use Disclosure.}
-ChatGPT and Google Antigravity assisted with ideation, mathematical formulation, implementation support, and drafting. Both authors have independently reviewed and approved the manuscript and accept full responsibility for its scientific content and conclusions.
+ChatGPT and Google Antigravity assisted with ideation, mathematical formulation, implementation support, and drafting. Coauthor and mentor review of this final camera-ready revision is pending prior to submission.

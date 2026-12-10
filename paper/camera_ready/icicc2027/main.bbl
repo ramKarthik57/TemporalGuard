@@ -28,7 +28,7 @@ Foerster, K.T., Schmid, S., Vissicchio, S.: Survey of consistent
 \bibitem{galletta2026bpfence}
 Galletta, L.: Enforcement of in-kernel stateful security policies via {eBPF}.
   In: Proceedings of the ACM SIGSAC Conference on Computer and Communications
-  Security (CCS '26). ACM (2026). \doi{10.1145/3830454.3846689}
+  Security (CCS '26). pp. 3175--3189. ACM (2026). \doi{10.1145/3830454.3846689}
 
 \bibitem{kang2022verikube}
 Kang, H., Shin, S.: Verikube: Automatic and efficient verification for
@@ -57,8 +57,8 @@ Li, Y., Jia, C., Hu, X., Li, J.: Kano: Efficient container network policy
 
 \bibitem{liu2024kivi}
 Liu, B., Lim, G., Beckett, R., Godfrey, P.B.: Kivi: Verification for cluster
-  management. In: 2024 USENIX Annual Technical Conference (USENIX ATC 24).
-  USENIX Association (2024)
+  management. In: 2024 USENIX Annual Technical Conference (USENIX ATC 24). pp.
+  509--527. USENIX Association (2024)
 
 \bibitem{mcclurg2015efficient}
 McClurg, J., Hojjat, H., Cern{\'y}, P., Foster, N.: Efficient synthesis of
@@ -86,12 +86,13 @@ Saxena, D., Zhang, W., Pailoor, S., Dillig, I., Akella, A.: Copper and wire:
 \bibitem{sissodiya2025formal}
 Sissodiya, A., Chiquito, E., Bodin, U., Kristiansson, J.: Formal verification
   for preventing misconfigured access policies in kubernetes clusters. IEEE
-  Access  (2025). \doi{10.1109/ACCESS.2025.3597504}
+  Access  \textbf{13},  141798--141813 (2025).
+  \doi{10.1109/ACCESS.2025.3597504}
 
 \bibitem{wu2025vep}
 Wu, X., Feng, Y., Huang, T., Lu, X., Lin, S., Xie, L., Zhao, S., Cao, Q.:
   {VEP}: A two-stage verification toolchain for full {eBPF} programmability.
   In: 22nd USENIX Symposium on Networked Systems Design and Implementation
-  (NSDI 25). USENIX Association (2025)
+  (NSDI 25). pp. 277--299. USENIX Association (2025)
 
 \end{thebibliography}

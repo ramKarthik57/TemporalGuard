@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Technical Scope Comparison with Related Verification Approaches.}
+\label{tab:comparison}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{3.9cm}p{3.9cm}@{}}
+\toprule
+\textbf{Approach} & \textbf{Primary Verification Scope} & \textbf{Distinction from TemporalGuard} \\
+\midrule
+Kano~\cite{li2020kano,li2022kano} & Kubernetes/container policy snapshot & Incremental/snapshot reachability, not $M_2$ skew \\
+Verikube~\cite{kang2022verikube} & Container-policy graph + SMT & Converged snapshot checking, not per-endpoint FIFO \\
+NPV~\cite{dong2024npv} & Cloud-native NetworkPolicy snapshot & Parallelized snapshot verification, not rollout skew \\
+Kivi~\cite{liu2024kivi} & Kubernetes controller interleavings & General controller state-machine model checking \\
+AllSynth~\cite{larsen2023allsynth} & SDN network-update synthesis & Synthesizes switch schedules; not K8s selectors \\
+\textbf{TemporalGuard} & Modeled endpoint-local $M_2$ rollout & Correlated directional envelopes + certificates \\
+\bottomrule
+\end{tabular}
+\end{table}
