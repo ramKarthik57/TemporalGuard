@@ -4,7 +4,7 @@ In multi-tenant cloud-native infrastructure, transient \texttt{NetworkPolicy} ex
 
 \section{Limitations and Threats to Validity}
 \label{sec:limitations}
-Our model covers fixed-inventory Layer~4 TCP rollouts with additive allow rules, excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, pod churn, established connection tracking, and CNI internals. Budget checks occur at queue-iteration boundaries (\textsc{Unknown} makes no safety claim). On unsafe workloads, domain/envelope overhead yields a 0.75$\times$ median speedup when \texttt{TG-EXACT} finds early violations (an algorithmic interpretation). \texttt{BMRUP} compares against a fixed-order reference, and finite-rate CNI sampling cannot prove dataplane equivalence.
+Our model covers fixed-inventory Layer~4 TCP rollouts with additive allow rules, excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, pod churn, connection tracking, and CNI internals. Budget checks occur at queue-iteration boundaries (\textsc{Unknown} makes no safety claim). On unsafe workloads, domain/envelope overhead yields a 0.75$\times$ median speedup (an algorithmic interpretation). \texttt{BMRUP} uses a fixed-order reference, and finite-rate CNI sampling cannot prove dataplane equivalence.
 
 \section{Conclusion}
 \label{sec:conclusion}
