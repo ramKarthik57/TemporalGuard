@@ -61,28 +61,28 @@ def make_fig1():
 
     draw_box(ax, 0.10, 1.50, 3.20, 1.55,
              "Initial $C_0$ (SAFE)\npol-a isolates db\nfrontend $\\rightarrow$ db\ndenied",
-             fc="#E8F4FD", ec="#1F618D", fontweight="bold", fontsize=6.8)
+             fc="#E8F4FD", ec="#1F618D", fontweight="bold", fontsize=8.8)
 
     draw_box(ax, 4.95, 3.15, 4.10, 1.25,
              "Atomic $M_0$ Check\nSees only $\\{C_0, C^\\star\\}$\nMisses intermediate skew",
-             fc="#F4F6F9", ec="#2C3E50", fontsize=6.7)
+             fc="#F4F6F9", ec="#2C3E50", fontsize=8.6)
     draw_arrow(ax, 3.34, 2.65, 4.91, 3.70, "", color="#2C3E50")
-    ax.text(3.85, 3.65, "Atomic jump", ha="center", va="center", fontsize=6.4, color="#2C3E50",
+    ax.text(3.85, 3.65, "Atomic jump", ha="center", va="center", fontsize=8.4, color="#2C3E50",
             bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
     draw_box(ax, 4.45, 0.25, 5.10, 1.75,
              "Modeled $M_2$ State (UNSAFE)\nDELETE(pol-a) commits on db\nbefore CREATE(pol-b) commits\nSEC-001: frontend $\\rightarrow$ db allowed",
-             fc="#FDEDEC", ec="#C0392B", lw=1.3, fontsize=6.6)
+             fc="#FDEDEC", ec="#C0392B", lw=1.3, fontsize=8.5)
     draw_arrow(ax, 3.34, 1.85, 4.41, 1.15, "", color="#C0392B")
-    ax.text(3.45, 0.72, "Async commit", ha="center", va="center", fontsize=6.3, color="#C0392B",
+    ax.text(3.45, 0.72, "Async commit", ha="center", va="center", fontsize=8.2, color="#C0392B",
             bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
     draw_box(ax, 10.70, 1.50, 3.20, 1.55,
              "Target $C^\\star$ (SAFE)\npol-b isolates db\nfrontend $\\rightarrow$ db\ndenied",
-             fc="#EAFAF1", ec="#1E8449", fontweight="bold", fontsize=6.8)
+             fc="#EAFAF1", ec="#1E8449", fontweight="bold", fontsize=8.8)
     draw_arrow(ax, 9.09, 3.70, 10.66, 2.65, "", color="#2C3E50")
     draw_arrow(ax, 9.59, 1.15, 10.66, 1.85, "", color="#1E8449")
-    ax.text(10.55, 0.72, "pol-b commits", ha="center", va="center", fontsize=6.3, color="#1E8449",
+    ax.text(10.55, 0.72, "pol-b commits", ha="center", va="center", fontsize=8.2, color="#1E8449",
             bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
     fig.tight_layout(pad=0.06)
@@ -98,27 +98,27 @@ def make_fig2():
 
     draw_box(ax, 0.10, 1.05, 3.30, 2.00,
              "Future Domain $D_{e,k}$\n$v_0$: $\\mathrm{Sel}=0, \\mathrm{Perm}=0$\n$v_1$: $\\mathrm{Sel}=1, \\mathrm{Perm}=1$\n$\\mathrm{Block}_k(v)=0$ for all $v$",
-             fc="#F4F6F9", ec="#2C3E50", fontsize=6.8)
+             fc="#F4F6F9", ec="#2C3E50", fontsize=8.8)
 
     draw_box(ax, 4.00, 2.25, 5.30, 1.55,
              "Basic ICEP (Decoupled)\n$\\mathrm{MaySelect}=1,\\; \\mathrm{MustPermit}=0$\n$\\mathrm{BasicLower}=\\neg 1 \\vee 0 = \\mathbf{False}$",
-             fc="#FDEDEC", ec="#C0392B", fontsize=6.5)
+             fc="#FDEDEC", ec="#C0392B", fontsize=8.4)
     draw_arrow(ax, 3.44, 2.35, 3.96, 3.00, "", color="#C0392B")
 
     draw_box(ax, 10.75, 2.25, 3.15, 1.55,
              "Class H Basic\n3,410 disc. states\n1,610 certificates\n(1,422.1 ms)",
-             fc="#F9EBEA", ec="#922B21", fontsize=6.4)
-    draw_arrow(ax, 9.34, 3.02, 10.71, 3.02, "Initial not\npruned", color="#922B21", dy=0.45, fontsize=6.0)
+             fc="#F9EBEA", ec="#922B21", fontsize=8.4)
+    draw_arrow(ax, 9.34, 3.02, 10.71, 3.02, "Initial not\npruned", color="#922B21", dy=0.45, fontsize=8.0)
 
     draw_box(ax, 3.95, 0.20, 5.40, 1.60,
              "Joint ICEP (Per-Version Block)\n$\\mathrm{MayBlock}=0$ across $D_{e,k}$\n$\\mathrm{JointLower}=\\mathrm{MustPermit}\\vee\\neg 0=\\mathbf{True}$",
-             fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=6.0)
+             fc="#EAFAF1", ec="#1E8449", lw=1.3, fontsize=8.0)
     draw_arrow(ax, 3.44, 1.65, 3.91, 1.00, "", color="#1E8449")
 
     draw_box(ax, 10.55, 0.20, 3.35, 1.60,
              "Class H Joint\n1 disc. state\n1 certificate\n0.457 ms (+0.201 chk)",
-             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=6.3)
-    draw_arrow(ax, 9.39, 1.00, 10.51, 1.00, "Pruned", color="#117864", dy=0.40, fontsize=6.2)
+             fc="#E8F8F5", ec="#117864", lw=1.3, fontsize=8.2)
+    draw_arrow(ax, 9.39, 1.00, 10.51, 1.00, "Pruned", color="#117864", dy=0.40, fontsize=8.2)
 
     fig.tight_layout(pad=0.06)
     fig.savefig(OUT_DIR / "fig2_basic_vs_joint_icep.pdf", bbox_inches="tight")
@@ -150,17 +150,17 @@ def make_fig3():
     ax1.set_ylim(0.08, 300000)
     ax1.set_xlim(-0.5, 4.5)
     ax1.set_xticks(x)
-    ax1.set_xticklabels(labels, fontsize=6.8)
-    ax1.set_ylabel("Median Paired Speedup", fontsize=7.8)
-    ax1.set_title("(a) E2/E3 (Baseline v1)", fontsize=8.2)
-    ax1.legend(loc="upper right", frameon=True, handlelength=0.9, fontsize=6.0)
+    ax1.set_xticklabels(labels, fontsize=8.5)
+    ax1.set_ylabel("Median Paired Speedup", fontsize=9.2)
+    ax1.set_title("(a) E2/E3 (Baseline v1)", fontsize=9.6)
+    ax1.legend(loc="upper right", frameon=True, handlelength=0.9, fontsize=7.6)
     for xi, val in zip(x, safe_spd):
         ax1.text(xi, val * 1.45,
                  f"{val:.0f}x" if val > 20 else f"{val:.1f}x",
-                 ha="center", va="bottom", fontsize=5.8, color="#1F618D")
+                 ha="center", va="bottom", fontsize=7.6, color="#1F618D")
     for xi, val in zip(x, unsafe_spd):
         ax1.text(xi, val * 0.62, f"{val:.2f}x",
-                 ha="center", va="top", fontsize=5.8, color="#922B21")
+                 ha="center", va="top", fontsize=7.6, color="#922B21")
 
     # Panel B: Apples-to-apples Search+Cert Gen vs. Separate Cert Check (Developer Benchmark)
     cats = ["Basic ICEP\n(Rev. v2)", "Joint ICEP\n(Rev. v2)"]
@@ -175,16 +175,16 @@ def make_fig3():
     ax2.set_ylim(0.05, 160000)
     ax2.set_xlim(-0.6, 1.6)
     ax2.set_xticks(range(len(cats)))
-    ax2.set_xticklabels(cats, fontsize=7.2)
-    ax2.set_ylabel("Search + Gen Time (ms)", fontsize=7.8)
-    ax2.set_title("(b) Class H 3-Op (20 inst.)", fontsize=8.2)
+    ax2.set_xticklabels(cats, fontsize=8.5)
+    ax2.set_ylabel("Search + Gen Time (ms)", fontsize=9.2)
+    ax2.set_title("(b) Class H 3-Op (20 inst.)", fontsize=9.6)
     notes = [
         f"{search_cert[0]:.3f} ms\n(3,410 states;\n1,610 certs)",
         f"{search_cert[1]:.3f} ms\n(1 state; 1 cert;\n+{cert_check[1]:.3f} ms check)",
     ]
     for b, txt, val in zip(bars_b, notes, search_cert):
         ax2.text(b.get_x() + b.get_width() / 2, val * 1.25, txt,
-                 ha="center", va="bottom", fontsize=6.4)
+                 ha="center", va="bottom", fontsize=7.8)
 
     fig.tight_layout(pad=0.25)
     fig.savefig(OUT_DIR / "fig3_eval_performance.pdf", bbox_inches="tight")
