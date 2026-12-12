@@ -67,7 +67,7 @@ def make_fig1():
              "Atomic $M_0$ Check\nSees only $\\{C_0, C^\\star\\}$\nMisses intermediate skew",
              fc="#F4F6F9", ec="#2C3E50", fontsize=6.7)
     draw_arrow(ax, 3.34, 2.65, 4.91, 3.70, "", color="#2C3E50")
-    ax.text(3.85, 3.65, "Atomic jump", ha="center", va="center", fontsize=6.4, color="#2C3E50",
+    ax.text(3.65, 3.78, "Atomic jump", ha="center", va="center", fontsize=6.4, color="#2C3E50",
             bbox=dict(boxstyle="square,pad=0.06", facecolor="white", edgecolor="none", alpha=0.9))
 
     draw_box(ax, 4.45, 0.25, 5.10, 1.75,
