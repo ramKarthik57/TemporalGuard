@@ -1,15 +1,15 @@
 \section{Societal Impact and Practical Implications}
 \label{sec:societal}
-In multi-tenant cloud-native infrastructure, transient \texttt{NetworkPolicy} exposures during rolling updates can briefly expose sensitive services to unauthorized lateral traffic. Pre-rollout verification under $M_2$ helps operators screen candidate policy diffs before deployment, reducing operational risk and supporting data protection (complementing runtime CNI observability).
+Pre-rollout verification under $M_2$ screens candidate \texttt{NetworkPolicy} diffs before deployment, reducing operational risk from transient lateral exposures and complementing runtime CNI observability.
 
 \section{Limitations and Threats to Validity}
 \label{sec:limitations}
-Our model covers fixed-inventory Layer~4 TCP rollouts with additive allow rules, excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, pod churn, connection tracking, and CNI internals. Budget checks occur at queue-iteration boundaries (\textsc{Unknown} makes no safety claim). On unsafe workloads, domain/envelope overhead yields a 0.75$\times$ median speedup (an algorithmic interpretation). \texttt{BMRUP} uses a fixed-order reference, and finite-rate CNI sampling cannot prove dataplane equivalence.
+Our model covers fixed-inventory Layer~4 TCP rollouts with additive allow rules, excluding \texttt{ipBlock}, named ports, \texttt{endPort}, UDP/SCTP, pod churn, and CNI internals. Budget checks occur at queue-iteration boundaries (\textsc{Unknown} makes no safety claim). Unsafe workloads yield a 0.75$\times$ median paired speedup (an algorithmic slowdown). \texttt{BMRUP} uses a fixed-order reference, and finite-rate CNI sampling cannot prove dataplane equivalence.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Asynchronous skew ($M_2$) admits transient \texttt{NetworkPolicy} violations missed by snapshots. Joint ICEP correlates selection and permission over future-version domains to prove sound bounds and prune safe regions with checkable certificates (Class~H: 3,410 to 1 state, 99.97\%, reproduced). Unsafe workloads incur overhead (0.75$\times$ median paired speedup, indicating a slowdown), explicit-state search hits limits, and finite-rate CNI sampling cannot prove dataplane equivalence. Future work extends expressiveness (\texttt{ipBlock}, UDP/SCTP, pod churn) and validates barrier-aware synthesis.
+Asynchronous skew ($M_2$) admits transient \texttt{NetworkPolicy} violations missed by snapshots. Joint ICEP proves sound bounds and prunes safe regions with checkable certificates (Class~H: 3,410 to 1 state, 99.97\%). Future work extends expressiveness (\texttt{ipBlock}, UDP/SCTP, pod churn) and barrier-aware synthesis.
 
 \subsubsection*{Declaration of Generative AI Use.}
 During the preparation of this manuscript, the authors used ChatGPT to improve readability and language clarity. After using this tool, the authors thoroughly reviewed and edited the content as needed and take full responsibility for the accuracy and integrity of the published work.
