@@ -13,7 +13,7 @@ python -m venv .venv_repro
 .venv_repro\Scripts\activate
 pip install --no-build-isolation --no-deps -e .
 pip install pyyaml pytest hypothesis
-temporalguard validate --scenario scenarios/s31
+temporalguard validate scenarios/s31/initial.yaml
 temporalguard verify --scenario scenarios/s31 --model m2 --algorithm env-joint
 pytest -ra
 ```
